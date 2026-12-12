@@ -204,6 +204,7 @@ function Entry({ incident }: { incident: Incident }) {
             {incident.confidence ? `${incident.confidence} confidence` : "Scored in the paper"}
           </span>
         </span>
+        <span className="block text-sm font-medium">{getTier(result.tier).name}</span>
       </summary>
 
       <div className="space-y-4 border-t p-4">
