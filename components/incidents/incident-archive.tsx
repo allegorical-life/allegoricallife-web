@@ -2,12 +2,16 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 
 import { TierBadge } from "@/components/rubric/tier-badge";
+import { Button } from "@/components/ui/button";
 import { SETTINGS, rubricHref, type Incident } from "@/lib/incidents/incidents";
 import { DIMENSIONS, TIER_ORDER, getTier } from "@/lib/rubric/rubric";
 import { SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
+
+const PAGE_SIZE = 5;
 
 const SETTING_LABEL = { deployed: "Deployed", evaluation: "Evaluation", research: "Research" };
 
@@ -29,20 +33,34 @@ export function IncidentArchive({
   const [year, setYear] = useState("");
   const [tier, setTier] = useState("");
   const [setting, setSetting] = useState("");
+  const [page, setPage] = useState(0);
 
-  // A link to #incident-id opens that entry.
+  // A link to #incident-id turns to that entry's page and opens it.
   useEffect(() => {
     const openTarget = () => {
-      const target = document.getElementById(window.location.hash.slice(1));
+      const id = window.location.hash.slice(1);
+      const index = incidents.findIndex((i) => i.id === id);
+      if (index < 0) return;
+      // Render the right page first, so the entry exists to be opened.
+      flushSync(() => {
+        setYear("");
+        setTier("");
+        setSetting("");
+        setPage(Math.floor(index / PAGE_SIZE));
+      });
+      const target = document.getElementById(id);
       if (target instanceof HTMLDetailsElement) {
         target.open = true;
         target.scrollIntoView();
       }
     };
-    openTarget();
+    const frame = requestAnimationFrame(openTarget);
     window.addEventListener("hashchange", openTarget);
-    return () => window.removeEventListener("hashchange", openTarget);
-  }, []);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", openTarget);
+    };
+  }, [incidents]);
 
   const years = [...new Set(incidents.map((i) => i.date.slice(0, 4)))];
   const shown = incidents.filter(
@@ -51,6 +69,19 @@ export function IncidentArchive({
       (!tier || i.result.tier === tier) &&
       (!setting || i.setting === setting),
   );
+  const pageCount = Math.max(1, Math.ceil(shown.length / PAGE_SIZE));
+  const first = page * PAGE_SIZE;
+  const visible = shown.slice(first, first + PAGE_SIZE);
+
+  const filterBy = (set: (value: string) => void) => (value: string) => {
+    set(value);
+    setPage(0);
+  };
+
+  const turnTo = (next: number) => {
+    setPage(next);
+    document.getElementById("archive")?.scrollIntoView();
+  };
 
   return (
     <section id="archive" aria-labelledby="archive-heading" className="mt-16 scroll-mt-20 space-y-6">
@@ -70,21 +101,21 @@ export function IncidentArchive({
       </header>
 
       <div className="flex flex-wrap items-end gap-3">
-        <Filter label="Year" value={year} onChange={setYear}>
+        <Filter label="Year" value={year} onChange={filterBy(setYear)}>
           {years.map((y) => (
             <option key={y} value={y}>
               {y}
             </option>
           ))}
         </Filter>
-        <Filter label="Tier" value={tier} onChange={setTier}>
+        <Filter label="Tier" value={tier} onChange={filterBy(setTier)}>
           {TIER_ORDER.map((t) => (
             <option key={t} value={t}>
               {getTier(t).label}
             </option>
           ))}
         </Filter>
-        <Filter label="Setting" value={setting} onChange={setSetting}>
+        <Filter label="Setting" value={setting} onChange={filterBy(setSetting)}>
           {SETTINGS.map((s) => (
             <option key={s} value={s}>
               {SETTING_LABEL[s]}
@@ -92,17 +123,38 @@ export function IncidentArchive({
           ))}
         </Filter>
         <p role="status" className="pb-1.5 text-sm text-muted-foreground">
-          {shown.length} of {incidents.length} incidents
+          {shown.length === 0
+            ? "No incidents match these filters"
+            : `Showing ${first + 1}–${first + visible.length} of ${shown.length} incidents`}
         </p>
       </div>
 
       <ul className="space-y-3">
-        {shown.map((incident) => (
+        {visible.map((incident) => (
           <li key={incident.id}>
             <Entry incident={incident} />
           </li>
         ))}
       </ul>
+
+      {pageCount > 1 ? (
+        <nav aria-label="Archive pages" className="flex items-center justify-center gap-4">
+          <Button variant="outline" size="sm" onClick={() => turnTo(page - 1)} disabled={page === 0}>
+            Previous
+          </Button>
+          <span className="text-sm tabular-nums">
+            Page {page + 1} of {pageCount}
+          </span>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => turnTo(page + 1)}
+            disabled={page === pageCount - 1}
+          >
+            Next
+          </Button>
+        </nav>
+      ) : null}
     </section>
   );
 }
