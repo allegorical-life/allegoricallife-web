@@ -162,3 +162,20 @@ test("sitemap and robots are served", async ({ request }) => {
   const robots = await (await request.get("/robots.txt")).text();
   expect(robots).toContain("Disallow: /design-system");
 });
+
+test.describe("footer copyright", () => {
+  const notice = (years: string) =>
+    `© ${years} Shenole Latimer, doing business as AllegoricalLife.org. All rights reserved.`;
+
+  for (const [year, years] of [
+    [2026, "2026"],
+    [2027, "2026 – 2027"],
+    [2029, "2026 – 2029"],
+  ] as const) {
+    test(`reads ${years} when the year is ${year}`, async ({ page }) => {
+      await page.clock.install({ time: new Date(`${year}-06-15T12:00:00Z`) });
+      await page.goto("/");
+      await expect(page.getByRole("contentinfo")).toContainText(notice(years));
+    });
+  }
+});

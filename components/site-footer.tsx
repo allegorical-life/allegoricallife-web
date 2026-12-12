@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { CopyrightYears } from "@/components/copyright-years";
 import { SITE } from "@/lib/site";
 
 export function SiteFooter() {
@@ -17,7 +18,7 @@ export function SiteFooter() {
             deploy them.
           </p>
         </div>
-        <ul className="space-y-1.5">
+        <ul className="space-y-1.5 md:text-right">
           <li>
             <Link className="underline-offset-4 hover:underline" href="/paper">
               Read the paper
@@ -43,6 +44,12 @@ export function SiteFooter() {
             </Link>
           </li>
         </ul>
+      </div>
+      <div className="border-t">
+        <p className="mx-auto max-w-7xl px-4 py-5 text-center text-sm text-muted-foreground sm:px-6">
+          &copy; <CopyrightYears startYear={SITE.copyrightStartYear} /> {SITE.author}, doing business
+          as AllegoricalLife.org. All rights reserved.
+        </p>
       </div>
     </footer>
   );
