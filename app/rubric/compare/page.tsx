@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
+import { IncidentArchive } from "@/components/incidents/incident-archive";
 import { CompareTool } from "@/components/rubric/compare-tool";
+import { LAST_REVIEWED, getIncidents } from "@/lib/incidents/incidents";
 
 export const metadata: Metadata = {
   title: "Incident calibrator",
   description:
-    "Compare the paper's four worked cases side by side, and change individual rubric scores to see how specific behaviors move a system across governance tiers.",
+    "Compare the paper's four worked cases side by side, and change individual rubric scores to see how specific behaviors move a system across governance tiers, with an archive of reported agentic AI incidents since 2024.",
 };
 
 export default function ComparePage() {
@@ -27,6 +29,10 @@ export default function ComparePage() {
           <Link href="/rubric" className="text-theology-text underline underline-offset-4">
             rubric
           </Link>
+          . For reported events since 2024, see the{" "}
+          <a href="#archive" className="text-theology-text underline underline-offset-4">
+            incident archive
+          </a>
           .
         </p>
       </header>
@@ -35,6 +41,7 @@ export default function ComparePage() {
       >
         <CompareTool />
       </Suspense>
+      <IncidentArchive incidents={getIncidents()} lastReviewed={LAST_REVIEWED} />
     </main>
   );
 }

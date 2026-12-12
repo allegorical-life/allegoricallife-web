@@ -155,6 +155,29 @@ test.describe("compare", () => {
   });
 });
 
+test.describe("incident archive", () => {
+  test("filters by year and expands an entry that opens in the rubric", async ({ page }) => {
+    await page.goto("/rubric/compare");
+    const archive = page.getByRole("region", { name: "Incident archive" });
+    await expect(archive.getByRole("status")).toContainText(/(\d+) of \1 incidents/);
+    await archive.getByLabel("Year").selectOption("2024");
+    await expect(archive.getByRole("status")).toContainText(/^3 of /);
+
+    const entry = archive.locator("#sakana-ai-scientist");
+    await entry.locator("summary").click();
+    await expect(entry).toContainText("Metabolic autonomy");
+    await entry.getByRole("link", { name: "Open in rubric" }).click();
+    await expect(page).toHaveURL(/\/rubric\?v=1\.2&s=2120101121/);
+  });
+
+  test("a link to an entry opens it", async ({ page }) => {
+    await page.goto("/rubric/compare#hugging-face-intrusion");
+    const entry = page.locator("#hugging-face-intrusion");
+    await expect(entry).toHaveAttribute("open", "");
+    await expect(entry).toContainText("Tier 4");
+  });
+});
+
 test("sitemap and robots are served", async ({ request }) => {
   const sitemap = await (await request.get("/sitemap.xml")).text();
   expect(sitemap).toContain("https://allegoricallife.org/rubric");

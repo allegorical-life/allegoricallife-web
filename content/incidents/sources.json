@@ -1,0 +1,17 @@
+{
+  "$comment": "Outlets that satisfy the 'at least one news source' rule. Pages from these could be opened and checked by automated tools. Reuters, AP, BBC, The Guardian and others that block automated reading are not listed; add them if you read and cite them yourself.",
+  "outlets": [
+    "ABC News",
+    "CNBC",
+    "Euronews",
+    "Fortune",
+    "Irish Times",
+    "MIT Technology Review",
+    "NPR",
+    "Nature",
+    "RTÉ",
+    "Semafor",
+    "TIME",
+    "TechCrunch"
+  ]
+}
