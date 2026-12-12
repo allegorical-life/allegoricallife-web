@@ -1,26 +1,529 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
+
+/* -------------------------------------------------------------------------
+   allegoricallife.org design tokens
+
+   Pillar 1  Allegorical Life      "Biofilm Viridian"   (horizontal axis)
+   Pillar 2  Allegorical Theology  "Sovereign Indigo"   (vertical axis)
+   Bridge    Domestication <-> Feralization, through "Cobalt"
+
+   WCAG notes (measured, AA = 4.5:1 text, 3:1 large text and graphics):
+   - The brand hues are kept exactly as specified for graphics, borders, large
+     type and fills that already pass.
+   - Where a brand hue fails as small text or as a fill behind white text, a
+     paired AA-safe token is provided: --*-text for text on page surfaces,
+     --*-fill / --*-on-fill for solid fills and their label color.
+   - scripts/check-contrast.mjs re-verifies every pairing in both modes.
+   ------------------------------------------------------------------------- */
 
 @theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-heading: var(--font-serif);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Brand */
+  --color-life: var(--life);
+  --color-life-text: var(--life-text);
+  --color-life-fill: var(--life-fill);
+  --color-life-on-fill: var(--life-on-fill);
+  --color-life-tint: var(--life-tint);
+  --color-theology: var(--theology);
+  --color-theology-text: var(--theology-text);
+  --color-theology-fill: var(--theology-fill);
+  --color-theology-on-fill: var(--theology-on-fill);
+  --color-theology-tint: var(--theology-tint);
+  --color-bridge-mid: var(--bridge-mid);
+
+  /* Audit tiers */
+  --color-tier-1: var(--tier-1);
+  --color-tier-1-fill: var(--tier-1-fill);
+  --color-tier-1-on-fill: var(--tier-1-on-fill);
+  --color-tier-1-text: var(--tier-1-text);
+  --color-tier-2: var(--tier-2);
+  --color-tier-2-fill: var(--tier-2-fill);
+  --color-tier-2-on-fill: var(--tier-2-on-fill);
+  --color-tier-2-text: var(--tier-2-text);
+  --color-tier-3a: var(--tier-3a);
+  --color-tier-3a-fill: var(--tier-3a-fill);
+  --color-tier-3a-on-fill: var(--tier-3a-on-fill);
+  --color-tier-3a-text: var(--tier-3a-text);
+  --color-tier-3b: var(--tier-3b);
+  --color-tier-3b-fill: var(--tier-3b-fill);
+  --color-tier-3b-on-fill: var(--tier-3b-on-fill);
+  --color-tier-3b-text: var(--tier-3b-text);
+  --color-tier-4: var(--tier-4);
+  --color-tier-4-fill: var(--tier-4-fill);
+  --color-tier-4-on-fill: var(--tier-4-on-fill);
+  --color-tier-4-text: var(--tier-4-text);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ------------------------------ Light mode ------------------------------ */
+/* `.light` lets a subtree be pinned to light inside a dark page (design-system previews). */
+:root,
+.light {
+  --radius: 0.5rem;
+
+  /* Neutral surfaces: Alabaster canvas, white cards */
+  --background: #fafafa;
+  --foreground: #18181b;
+  --card: #ffffff;
+  --card-foreground: #18181b;
+  --popover: #ffffff;
+  --popover-foreground: #18181b;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #18181b;
+  --muted: #f4f4f5;
+  --muted-foreground: #52525b;
+  --accent: #f4f4f5;
+  --accent-foreground: #18181b;
+  --border: #e4e4e7;
+  --input: #e4e4e7;
+  --destructive: #dc2626;
+
+  /* Primary actions use Sovereign Indigo (white on it = 8.98:1); the focus
+     ring uses the bridge cobalt (4.95:1 on the canvas). */
+  --primary: #5b21b6;
+  --primary-foreground: #ffffff;
+  --ring: #2563eb;
+
+  /* Pillar 1: Allegorical Life */
+  --life: #0d9473; /* graphics, borders, large type (3.8:1) */
+  --life-text: #0b7a5f; /* small text on surfaces (>= 4.65:1, incl. tint) */
+  --life-fill: #0b7a5f; /* solid fill behind --life-on-fill */
+  --life-on-fill: #ffffff;
+  --life-tint: rgb(16 185 129 / 0.1);
+
+  /* Pillar 2: Allegorical Theology */
+  --theology: #5b21b6;
+  --theology-text: #5b21b6;
+  --theology-fill: #5b21b6;
+  --theology-on-fill: #ffffff;
+  --theology-tint: rgb(124 58 237 / 0.1);
+
+  /* Bridge midpoint */
+  --bridge-mid: #2563eb;
+
+  /* Audit tiers (Appendix A) */
+  --tier-1: #64748b;
+  --tier-1-fill: #64748b;
+  --tier-1-on-fill: #ffffff;
+  --tier-1-text: #64748b;
+  --tier-2: #2563eb;
+  --tier-2-fill: #2563eb;
+  --tier-2-on-fill: #ffffff;
+  --tier-2-text: #2563eb;
+  --tier-4: #dc2626;
+  --tier-4-fill: #dc2626;
+  --tier-4-on-fill: #ffffff;
+  --tier-4-text: #dc2626;
+
+  --chart-1: #0d9473;
+  --chart-2: #5b21b6;
+  --chart-3: #2563eb;
+  --chart-4: #64748b;
+  --chart-5: #dc2626;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #18181b;
+  --sidebar-primary: #5b21b6;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f4f4f5;
+  --sidebar-accent-foreground: #18181b;
+  --sidebar-border: #e4e4e7;
+  --sidebar-ring: #2563eb;
+}
+
+/* ------------------------------- Dark mode ------------------------------ */
+.dark {
+  /* Neutral surfaces: Obsidian canvas */
+  --background: #09090b;
+  --foreground: #f4f4f5;
+  --card: #111114;
+  --card-foreground: #f4f4f5;
+  --popover: #111114;
+  --popover-foreground: #f4f4f5;
+  --secondary: #18181b;
+  --secondary-foreground: #f4f4f5;
+  --muted: #18181b;
+  --muted-foreground: #a1a1aa;
+  --accent: #18181b;
+  --accent-foreground: #f4f4f5;
+  --border: #27272a;
+  --input: #27272a;
+  --destructive: #ef4444;
+
+  --primary: #7c3aed; /* white on it = 5.70:1 */
+  --primary-foreground: #ffffff;
+  --ring: #3b82f6;
+
+  --life: #10b981;
+  --life-text: #10b981; /* 7.4:1 on the card */
+  --life-fill: #10b981;
+  --life-on-fill: #09090b; /* white would be only 2.5:1 */
+  --life-tint: rgb(16 185 129 / 0.1);
+
+  --theology: #7c3aed;
+  --theology-text: #9864f1; /* #7c3aed is only 3.3:1 as text on the card */
+  --theology-fill: #7c3aed;
+  --theology-on-fill: #ffffff;
+  --theology-tint: rgb(124 58 237 / 0.1);
+
+  --bridge-mid: #3b82f6;
+
+  --tier-1: #64748b;
+  --tier-1-fill: #64748b;
+  --tier-1-on-fill: #ffffff;
+  --tier-1-text: #6d7e96;
+  --tier-2: #3b82f6;
+  --tier-2-fill: #3b82f6;
+  --tier-2-on-fill: #09090b;
+  --tier-2-text: #3b82f6;
+  --tier-4: #ef4444;
+  --tier-4-fill: #ef4444;
+  --tier-4-on-fill: #09090b;
+  --tier-4-text: #ef4444;
+
+  --chart-1: #10b981;
+  --chart-2: #9864f1;
+  --chart-3: #3b82f6;
+  --chart-4: #6d7e96;
+  --chart-5: #ef4444;
+  --sidebar: #111114;
+  --sidebar-foreground: #f4f4f5;
+  --sidebar-primary: #7c3aed;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #18181b;
+  --sidebar-accent-foreground: #f4f4f5;
+  --sidebar-border: #27272a;
+  --sidebar-ring: #3b82f6;
+}
+
+/* -------------------------- Derived tokens (all scopes) ------------------------
+   These alias other variables. A var() reference resolves on the element that
+   declares it, so aliases declared only on :root would hand a nested .dark or
+   .light subtree the root theme's values. Declaring them on every scope root
+   makes them re-resolve against that scope. */
+:root,
+.light,
+.dark {
+  --tier-3a: var(--life);
+  --tier-3a-fill: var(--life-fill);
+  --tier-3a-on-fill: var(--life-on-fill);
+  --tier-3a-text: var(--life-text);
+  --tier-3b: var(--theology);
+  --tier-3b-fill: var(--theology-fill);
+  --tier-3b-on-fill: var(--theology-on-fill);
+  --tier-3b-text: var(--theology-text);
+
+  /* Domestication <-> Feralization. Three stops so the midpoint is pinned to
+     cobalt; plain two-stop oklch interpolation passes through a lighter
+     cerulean instead. */
+  --gradient-bridge: linear-gradient(
+    in oklch to right,
+    var(--theology),
+    var(--bridge-mid),
+    var(--life)
+  );
+}
+
+/* ------------------------------- Utilities ------------------------------ */
+
+/* Gradient fill (bars, hero rules). */
+@utility bg-domestication-feralization {
+  background-image: var(--gradient-bridge);
+}
+
+/* Gradient text for large hero accents only (>= 24px, or 18.66px bold):
+   the viridian end is 3.8:1 on light surfaces. */
+@utility text-domestication-feralization {
+  background-image: var(--gradient-bridge);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Subtle 1px gradient border for callout cards; the inside keeps --card. */
+@utility border-domestication-feralization {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    var(--gradient-bridge) border-box;
+}
+
+/* Tier 4: crimson outer ring around a two-axis (theology | life) border. */
+@utility border-dual-axis {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    linear-gradient(135deg, var(--theology) 0 50%, var(--life) 50% 100%)
+      border-box;
+  box-shadow: 0 0 0 1px var(--tier-4);
+}
+
+/* ----------------------- Hero background: emergence ---------------------- *
+   Colonies bloom from seeds (transform and opacity only, so they stay on the
+   compositor) and then drift slowly; the branching network draws itself once.
+   The base styles below are the FINISHED picture, so reduced-motion visitors
+   (animation: none) see it fully grown and still. */
+.hero-bg {
+  --hero-colony-alpha: 24%;
+  --hero-line-opacity: 0.4;
+}
+.dark .hero-bg {
+  --hero-colony-alpha: 26%;
+  --hero-line-opacity: 0.5;
+}
+
+.hero-colony {
+  position: absolute;
+  width: 72vmax;
+  height: 72vmax;
+  border-radius: 50%;
+  animation: hero-emerge 7s cubic-bezier(0.22, 0.61, 0.36, 1) var(--emerge-delay, 0s) both;
+}
+.hero-colony > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--colony-color) var(--hero-colony-alpha), transparent),
+    color-mix(in oklab, var(--colony-color) calc(var(--hero-colony-alpha) * 0.4), transparent) 55%,
+    transparent 100%
+  );
+  animation: hero-drift var(--drift-dur, 32s) ease-in-out 5s infinite alternate;
+}
+.hero-colony--theology {
+  --colony-color: var(--theology);
+  left: -22%;
+  bottom: -46%;
+}
+.hero-colony--life {
+  --colony-color: var(--life);
+  right: -24%;
+  bottom: -52%;
+}
+.hero-colony--bridge {
+  --colony-color: var(--bridge-mid);
+  right: 14%;
+  top: -58%;
+  width: 60vmax;
+  height: 60vmax;
+}
+
+.hero-growth {
+  opacity: var(--hero-line-opacity);
+}
+.hero-branch {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: hero-grow var(--dur) cubic-bezier(0.4, 0, 0.2, 1) var(--delay) both;
+}
+.hero-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hero-node 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) var(--delay) both;
+}
+
+/* Smoky glass behind the hero copy: a translucent, softly blurred panel, so the
+   colonies and branches can be glimpsed through it as soft shapes while the text
+   stays AA-legible (verified against real rendered pixels in tests/e2e/hero.spec.ts).
+   `z-index: -1` puts it above the background layer (-10) and below the text. */
+.hero-copy {
+  --glass-alpha: 40%;
+  --glass-blur: 14px;
+}
+.dark .hero-copy {
+  --glass-alpha: 34%;
+}
+.hero-copy::before {
+  content: "";
+  position: absolute;
+  inset: -1.75rem -2.25rem;
+  z-index: -1;
+  border-radius: 2rem;
+  background:
+    linear-gradient(
+      150deg,
+      color-mix(in oklab, var(--foreground) 6%, transparent),
+      transparent 45%
+    ),
+    color-mix(in oklab, var(--background) var(--glass-alpha), transparent);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.15);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.15);
+  border: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--foreground) 8%, transparent),
+    0 18px 50px -20px color-mix(in oklab, var(--foreground) 28%, transparent);
+}
+
+/* Without backdrop blur, the art would show through unsoftened: make the glass
+   nearly opaque instead. The same for visitors who asked for less transparency. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .hero-copy,
+  .dark .hero-copy {
+    --glass-alpha: 94%;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .hero-copy,
+  .dark .hero-copy {
+    --glass-alpha: 96%;
+    --glass-blur: 0px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (max-width: 40rem) {
+  /* The copy nearly fills the width on phones: keep the panel inside the page margin. */
+  .hero-copy::before {
+    inset: -1rem -0.75rem;
+    border-radius: 1.5rem;
+  }
+}
+
+@keyframes hero-emerge {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes hero-drift {
+  from {
+    transform: translate3d(-4%, 3%, 0) scale(0.93);
+  }
+  to {
+    transform: translate3d(5%, -4%, 0) scale(1.08);
+  }
+}
+@keyframes hero-grow {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+@keyframes hero-node {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg *,
+  .hero-bg *::before,
+  .hero-bg *::after {
+    animation: none !important;
+  }
+}
+
+/* -------------------------------- Base ---------------------------------- */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-serif;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* -------------------------------- Print --------------------------------- */
+@media print {
+  @page {
+    margin: 16mm;
+  }
+  html {
+    font-size: 11pt;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
 }

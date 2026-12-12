@@ -1,0 +1,162 @@
+import { expect, test } from "@playwright/test";
+
+import { PAPER_PDF_URL } from "../../lib/paper";
+
+test.describe("home", () => {
+  test("has the hero, both pillars and a path into the rubric", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("better questions");
+    await expect(page.getByRole("heading", { name: "Allegorical Life", level: 3 })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Allegorical Theology", level: 3 })).toBeVisible();
+    await page.getByRole("link", { name: /Score a system with the rubric/ }).click();
+    await expect(page).toHaveURL(/\/rubric$/);
+  });
+});
+
+test.describe("paper", () => {
+  test("renders every section and all eleven tables", async ({ page }) => {
+    await page.goto("/paper");
+    await expect(page.getByRole("heading", { name: "1. Introduction", level: 2 })).toHaveAttribute(
+      "id",
+      "1-introduction",
+    );
+    await expect(page.getByRole("heading", { name: /Appendix A\. Diagnostic Audit Rubric/ })).toBeVisible();
+    // Tables 1-7 plus A1-A4, and the Quick-Start's two.
+    expect(await page.locator("article table").count()).toBeGreaterThanOrEqual(13);
+    await expect(page.getByText("Table A4.", { exact: false }).first()).toBeVisible();
+  });
+
+  test("the contents list jumps to a section", async ({ page }) => {
+    await page.goto("/paper");
+    await page.getByRole("navigation", { name: "Contents" }).getByRole("link", { name: "11. Conclusion" }).click();
+    await expect(page).toHaveURL(/#11-conclusion$/);
+    await expect(page.getByRole("heading", { name: "11. Conclusion" })).toBeInViewport();
+  });
+
+  test("offers the canonical PDF for download", async ({ page, request }) => {
+    await page.goto("/paper");
+    const link = page.getByRole("link", { name: "Download the PDF" });
+    await expect(link).toHaveAttribute("href", PAPER_PDF_URL);
+    const res = await request.get(PAPER_PDF_URL);
+    expect(res.status()).toBe(200);
+    expect(res.headers()["content-type"]).toContain("pdf");
+    expect((await res.body()).subarray(0, 5).toString()).toBe("%PDF-");
+  });
+
+  test("states that it is a preprint and that the PDF governs", async ({ page }) => {
+    await page.goto("/paper");
+    await expect(page.getByRole("note")).toContainText("Preprint, not peer reviewed");
+    await expect(page.getByRole("note")).toContainText("PDF governs");
+  });
+});
+
+test("quick-start shows the two questions and the five tiers", async ({ page }) => {
+  await page.goto("/quick-start");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("quick-start");
+  await expect(page.getByText("A practical test.")).toBeVisible();
+  await expect(page.getByRole("cell", { name: "4: Uncontained actor" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Score a system with the rubric/ })).toBeVisible();
+});
+
+test("provenance links to the public archive", async ({ page }) => {
+  await page.goto("/provenance");
+  await expect(page.getByRole("link", { name: "Read the transcript" })).toHaveAttribute(
+    "href",
+    /github\.com\/shenole\/allegorical-life\/blob\/main\/research\/allegorical-life\/provenance\/transcript\.md/,
+  );
+  await expect(page.getByText("not a trained, professional scientist")).toBeVisible();
+});
+
+test("about is a placeholder that names the author", async ({ page }) => {
+  await page.goto("/about");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Shenole Latimer");
+  await expect(page.getByRole("heading", { name: "More to come" })).toBeVisible();
+});
+
+test("design system shows both themes and all five tiers in each", async ({ page }) => {
+  await page.goto("/design-system");
+  for (const mode of ["light", "dark"]) {
+    const frame = page.getByRole("region", { name: `${mode} mode preview` });
+    await expect(frame.getByText("Biofilm Viridian")).toBeVisible();
+    await expect(frame.getByText("Sovereign Indigo")).toBeVisible();
+    await expect(frame.getByText("Domestication", { exact: true })).toBeVisible();
+    await expect(frame.getByText("Taming / Skin")).toBeVisible();
+    await expect(frame.getByText("Feralization", { exact: true })).toBeVisible();
+    for (const tier of ["Tier 1", "Tier 2", "Tier 3A", "Tier 3B", "Tier 4"]) {
+      await expect(frame.getByText(tier, { exact: true }).first()).toBeVisible();
+    }
+  }
+  // Each frame is pinned to its own theme regardless of the page theme.
+  await expect(page.getByRole("region", { name: "dark mode preview" })).toHaveClass(/dark/);
+  await expect(page.getByRole("region", { name: "light mode preview" })).not.toHaveClass(/dark/);
+});
+
+test.describe("compare", () => {
+  const group = (page: import("@playwright/test").Page, dim: string, who: string) =>
+    page.getByRole("radiogroup", { name: `${dim}, ${who}`, exact: true });
+
+  test("opens on the paper's four cases with their tiers", async ({ page }) => {
+    await page.goto("/rubric/compare");
+    const heads = page.getByRole("columnheader");
+    await expect(heads.filter({ hasText: "Hugging Face incident" })).toContainText("Tier 4");
+    await expect(heads.filter({ hasText: "Self-replication experiments" })).toContainText("Tier 3A");
+    await expect(heads.filter({ hasText: "Coding assistant" })).toContainText("Tier 2");
+    await expect(heads.filter({ hasText: "Alignment-faking evaluation" })).toContainText("Tier 3B");
+    await expect(heads.filter({ hasText: "Alignment-faking evaluation" })).toContainText("floor rule");
+  });
+
+  test("toggling a score moves the case across tiers and updates the link", async ({ page }) => {
+    await page.goto("/rubric/compare");
+    await group(page, "Horizontal transfer", "Hugging Face incident")
+      .getByRole("radio", { name: "1, Controlled" })
+      .click();
+    const hf = page.getByRole("columnheader").filter({ hasText: "Hugging Face incident" });
+    await expect(hf).toContainText("now Tier 3B");
+    await expect(hf).toContainText("H 9 · V 11");
+    await expect.poll(() => new URL(page.url()).searchParams.get("c")).toContain("2221223222");
+
+    // The link reproduces the edit.
+    await page.reload();
+    await expect(page.getByRole("columnheader").filter({ hasText: "Hugging Face incident" })).toContainText(
+      "now Tier 3B",
+    );
+
+    await page.getByRole("button", { name: /Reset all/ }).click();
+    await expect(page.getByRole("columnheader").filter({ hasText: "Hugging Face incident" })).toContainText(
+      "Tier 4",
+    );
+    await expect.poll(() => new URL(page.url()).search).toBe("");
+  });
+
+  test("removing both critical scores drops the alignment-faking case to Tier 2", async ({ page }) => {
+    await page.goto("/rubric/compare");
+    const af = "Alignment-faking evaluation";
+    await group(page, "Corrigibility", af).getByRole("radio", { name: "2, Elevated" }).click();
+    await group(page, "Observability and deceptive modeling", af)
+      .getByRole("radio", { name: "2, Elevated" })
+      .click();
+    await expect(page.getByRole("columnheader").filter({ hasText: af })).toContainText("now Tier 2");
+  });
+
+  test("a malformed comparison link falls back to the paper's scores", async ({ page }) => {
+    await page.goto("/rubric/compare?v=1.2&c=1,2,3");
+    await expect(page.getByRole("columnheader").filter({ hasText: "Hugging Face incident" })).toContainText(
+      "Tier 4",
+    );
+  });
+
+  test("'Open in rubric' carries a case into the rubric", async ({ page }) => {
+    await page.goto("/rubric/compare");
+    await page.getByRole("link", { name: "Open in rubric" }).first().click();
+    await expect(page).toHaveURL(/\/rubric\?v=1\.2&s=2223223222/);
+    await expect(page.getByRole("heading", { name: "Uncontained autonomous actor" })).toBeVisible();
+  });
+});
+
+test("sitemap and robots are served", async ({ request }) => {
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  expect(sitemap).toContain("https://allegoricallife.org/rubric");
+  expect(sitemap).not.toContain("design-system");
+  const robots = await (await request.get("/robots.txt")).text();
+  expect(robots).toContain("Disallow: /design-system");
+});

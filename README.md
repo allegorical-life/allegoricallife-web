@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# allegoricallife.org
 
-## Getting Started
+The website for *Allegorical Life and Allegorical Theology: A Two-Pillar Conceptual Framework for Analyzing Autonomous Artificial Intelligence Agents* (Shenole Latimer, manuscript v1.2, a preprint that has not been peer reviewed).
 
-First, run the development server:
+It has a full-page interactive **Diagnostic Audit Rubric** (the paper's Appendix A), an incident calibrator for the paper's four worked cases, the paper itself, a plain-language quick-start, a provenance page and a brand design system.
+
+The paper, its PDF and the archived ideation transcript live in the public provenance repository, [shenole/allegorical-life](https://github.com/shenole/allegorical-life). The PDF there is canonical; this site renders it.
+
+## Stack
+
+Next.js 16 (App Router, Cache Components, Turbopack), React 19, TypeScript 6, Tailwind CSS 4, shadcn/ui (Radix), Vitest and Playwright. Versions are pinned exactly in `package.json`.
+
+Two pins differ from each package's absolute latest, on purpose:
+
+- **TypeScript 6.0.3, not 7.** TypeScript 7 ships no JavaScript compiler API, which Next's build-time type check and `typescript-eslint` both need; `eslint-config-next` declares `typescript <6.1.0`.
+- **ESLint 9.39.5, not 10.** The React, import and jsx-a11y plugins bundled with `eslint-config-next` support ESLint up to 9.
+
+Revisit both when the tooling catches up.
+
+## Develop
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev                 # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Command | What it does |
+|---|---|
+| `pnpm check` | typecheck + lint + unit tests + contrast check |
+| `pnpm test` | Vitest unit tests (rubric engine, URL state, exports) |
+| `pnpm check:contrast` | WCAG AA check of every brand token pairing, both themes |
+| `pnpm build && pnpm test:e2e` | Playwright against the production server: functional, axe accessibility (every route, light and dark) and no-horizontal-scroll at 320/375/768px |
+| `pnpm sync:paper` | Copy the paper's Markdown and PDF from `../allegorical-life` and record SHA-256s in `content/v1.2/SOURCE.json` |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Stop any server on port 3100 before `pnpm test:e2e`; Playwright reuses a running one, and a stale server serves stale assets.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## How it is organized
 
-## Learn More
+```
+app/                    routes (all statically prerendered)
+components/rubric/      the rubric UI, matrix plot, calibrator, print layout
+components/paper/       Markdown renderer and contents list
+lib/rubric/             the scoring engine: pure TypeScript, no React
+content/v1.2/           the versioned paper (paper.md) and rubric data (rubric.json)
+scripts/                contrast checker, paper sync
+tests/unit, tests/e2e   Vitest and Playwright
+```
 
-To learn more about Next.js, take a look at the following resources:
+### The rubric engine
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`lib/rubric/` implements Appendix A with no framework dependency, so a scoring API can reuse it unchanged later:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `score.ts`: the totals-to-tier table (A3) and the floor rule. A score of 3 on corrigibility (V1) or observability (V3) means at least Tier 3B; a 3 on replication vector (H3) means at least Tier 3A; meeting both 3A and 3B conditions, by totals or floor, is Tier 4.
+- `url-state.ts`: scores live in the URL (`?v=1.2&s=2223223222`: ten digits, H1 to H5 then V1 to V5, `-` for unscored). Nothing is stored server-side.
+- `export.ts`: Markdown and JSON "Audit Snapshot" exports.
+- `presets.ts`: the four Table A4 cases, which are also the unit-test fixtures.
 
-## Deploy on Vercel
+The rubric is unvalidated, and every page, export and printout says so.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Brand tokens
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Colors live in `app/globals.css` as CSS variables for light and dark. Where a brand hue fails WCAG AA as small text or behind white text, a paired `-text` or `-fill` / `-on-fill` token is provided; `pnpm check:contrast` verifies all of them. See `/design-system`.
+
+Variables that alias others (`--tier-3a`, `--gradient-bridge`) are declared on every theme scope root; declared only on `:root` they would hand a nested `.dark` or `.light` subtree the page theme's values.
+
+## Roadmap
+
+Phase 1 (this repo): rubric, shareable snapshots and exports, incident calibrator, paper, design system.
+Phase 2: a hypothesis registry (H1 to H5) and an inter-rater calibration portal, which need a database and accounts.
+Phase 3: immutable versioned routes (`/v1.2`, `/v2.0`) with per-section citations, and a machine-readable rubric schema with a scoring API.
+
+Content is already versioned under `content/v1.2/` and shareable links carry `v=1.2`, so these are additive.
+
+## Deploy
+
+Intended for Vercel at `allegoricallife.org`. No environment variables are required.
