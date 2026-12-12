@@ -67,10 +67,12 @@ test("provenance links to the public archive", async ({ page }) => {
   await expect(page.getByText("not a trained, professional scientist")).toBeVisible();
 });
 
-test("about is a placeholder that names the author", async ({ page }) => {
+test("about shows the author biography", async ({ page }) => {
   await page.goto("/about");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Shenole Latimer");
-  await expect(page.getByRole("heading", { name: "More to come" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Biography" })).toBeVisible();
+  await expect(page.getByText("Stony Brook University Jazz Ensemble")).toBeVisible();
+  await expect(page.getByText("Rhodes Academy")).toBeVisible();
 });
 
 test("design system shows both themes and all five tiers in each", async ({ page }) => {
