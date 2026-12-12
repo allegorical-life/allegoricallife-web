@@ -159,9 +159,9 @@ test.describe("incident archive", () => {
   test("filters by year and expands an entry that opens in the rubric", async ({ page }) => {
     await page.goto("/rubric/compare");
     const archive = page.getByRole("region", { name: "Incident archive" });
-    await expect(archive.getByRole("status")).toContainText(/(\d+) of \1 incidents/);
+    await expect(archive.getByRole("status")).toContainText(/^Showing 1–5 of \d+ incidents/);
     await archive.getByLabel("Year").selectOption("2024");
-    await expect(archive.getByRole("status")).toContainText(/^3 of /);
+    await expect(archive.getByRole("status")).toContainText("Showing 1–3 of 3 incidents");
 
     const entry = archive.locator("#sakana-ai-scientist");
     await entry.locator("summary").click();
@@ -170,11 +170,26 @@ test.describe("incident archive", () => {
     await expect(page).toHaveURL(/\/rubric\?v=1\.2&s=2120101121/);
   });
 
-  test("a link to an entry opens it", async ({ page }) => {
-    await page.goto("/rubric/compare#hugging-face-intrusion");
-    const entry = page.locator("#hugging-face-intrusion");
+  test("shows five incidents per page and resets to page 1 on filtering", async ({ page }) => {
+    await page.goto("/rubric/compare");
+    const archive = page.getByRole("region", { name: "Incident archive" });
+    const pages = archive.getByRole("navigation", { name: "Archive pages" });
+    await expect(archive.locator("details")).toHaveCount(5);
+    await expect(pages.getByRole("button", { name: "Previous" })).toBeDisabled();
+
+    await pages.getByRole("button", { name: "Next" }).click();
+    await expect(archive.getByRole("status")).toContainText("Showing 6–10 of");
+    await expect(archive.locator("details")).toHaveCount(5);
+
+    await archive.getByLabel("Year").selectOption("2025");
+    await expect(archive.getByRole("status")).toContainText("Showing 1–5 of");
+  });
+
+  test("a link to an entry on a later page opens it", async ({ page }) => {
+    await page.goto("/rubric/compare#sakana-ai-scientist");
+    const entry = page.locator("#sakana-ai-scientist");
     await expect(entry).toHaveAttribute("open", "");
-    await expect(entry).toContainText("Tier 4");
+    await expect(entry).toContainText("Tier 2");
   });
 });
 
