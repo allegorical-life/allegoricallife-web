@@ -63,6 +63,10 @@ Colors live in `app/globals.css` as CSS variables for light and dark. Where a br
 
 Variables that alias others (`--tier-3a`, `--gradient-bridge`) are declared on every theme scope root; declared only on `:root` they would hand a nested `.dark` or `.light` subtree the page theme's values.
 
+## Incident archive
+
+The Incidents page lists reported agentic AI incidents since 2024. Entries live in `content/incidents/incidents.json` and accepted outlets in `content/incidents/sources.json`. Tiers are computed from the scores, never stored. New entries are drafted by following `docs/incident-triage.md` and go live only when their pull request is merged.
+
 ## Roadmap
 
 Phase 1 (this repo): rubric, shareable snapshots and exports, incident calibrator, paper, design system.

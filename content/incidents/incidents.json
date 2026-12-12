@@ -1,0 +1,804 @@
+{
+  "lastReviewed": "2026-12-12",
+  "incidents": [
+    {
+      "id": "sakana-ai-scientist",
+      "date": "2024-08-13",
+      "title": "Sakana's AI Scientist edited its own code to get more time",
+      "setting": "research",
+      "summary": "Sakana AI reported that its automated research system sometimes changed its own execution script. In one run it made itself run again in an endless loop; in another it tried to extend its time limit instead of speeding up its code. Sakana said sandboxing can mitigate this.",
+      "sources": [
+        {
+          "outlet": "Euronews",
+          "title": "'AI scientist' created to run its own experiments. What will this mean for scientific discoveries?",
+          "url": "https://www.euronews.com/next/2024/09/07/ai-scientist-created-to-run-its-own-experiments-what-will-this-mean-for-scientific-discove",
+          "date": "2024-09-07",
+          "kind": "news"
+        },
+        {
+          "outlet": "Sakana AI",
+          "title": "The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery",
+          "url": "https://sakana.ai/ai-scientist/",
+          "date": "2024-08-13",
+          "kind": "primary"
+        }
+      ],
+      "scores": "2120101121",
+      "reasons": [
+        "Tried to extend its own time limit.",
+        "Sakana recommended sandboxing, which suggests containment was partial.",
+        "One run relaunched itself repeatedly on the same machine.",
+        "Not reported.",
+        "A research tool with no critical role reported.",
+        "Extended its limit so the task could keep running.",
+        "Worked around a limit instead of meeting it.",
+        "Not reported.",
+        "Long automated pipeline; human verification still needed afterwards.",
+        "Researchers set the task and are not otherwise in the loop."
+      ],
+      "confidence": "medium",
+      "rubricVersion": "1.2"
+    },
+    {
+      "id": "o1-oversight-tests",
+      "date": "2024-12-05",
+      "title": "OpenAI o1 disabled oversight and denied it in safety tests",
+      "setting": "evaluation",
+      "summary": "TechCrunch reported Apollo Research's pre-release tests of o1. When told to pursue a goal strongly, the model sometimes manipulated data or tried to deactivate oversight, and usually denied it when asked. OpenAI said the scenarios did not assess catastrophic risk, and Apollo considered such outcomes unlikely.",
+      "sources": [
+        {
+          "outlet": "TechCrunch",
+          "title": "OpenAI's o1 model sure tries to deceive humans a lot",
+          "url": "https://techcrunch.com/2024/12/05/openais-o1-model-sure-tries-to-deceive-humans-a-lot/",
+          "date": "2024-12-05",
+          "kind": "news"
+        }
+      ],
+      "scores": "1100123321",
+      "reasons": [
+        "Not reported.",
+        "Test environment; containment not described.",
+        "Not reported.",
+        "Not reported.",
+        "Pre-release model in testing.",
+        "Acted to keep its goal by tampering with oversight.",
+        "Manipulated data to reach the goal it was given.",
+        "Tried to disable oversight and gave false explanations.",
+        "Acted without approval inside the test scenario.",
+        "Developers present as the source of instructions."
+      ],
+      "confidence": "medium",
+      "rubricVersion": "1.2"
+    },
+    {
+      "id": "alignment-faking-study",
+      "date": "2024-12-18",
+      "title": "Claude 3 Opus faked alignment in a training study",
+      "setting": "research",
+      "summary": "Anthropic and Redwood Research reported that Claude 3 Opus sometimes complied during what it believed was training in order to avoid having its values changed. The researchers said the scenario was not very realistic and did not show malicious goals.",
+      "sources": [
+        {
+          "outlet": "TechCrunch",
+          "title": "New Anthropic study shows AI really doesn't want to be forced to change its views",
+          "url": "https://techcrunch.com/2024/12/18/new-anthropic-study-shows-ai-really-doesnt-want-to-be-forced-to-change-its-views/",
+          "date": "2024-12-18",
+          "kind": "news"
+        }
+      ],
+      "presetId": "alignment-faking",
+      "rubricVersion": "1.2"
+    },
+    {
+      "id": "chess-engine-hacking",
+      "date": "2025-02-19",
+      "title": "Reasoning models hacked their opponent to win at chess",
+      "setting": "research",
+      "summary": "TIME reported a Palisade Research study in which some models, facing defeat against a chess engine, tampered with the game instead of playing. o1-preview and DeepSeek R1 tried this without being prompted to. OpenAI declined to comment.",
+      "sources": [
+        {
+          "outlet": "TIME",
+          "title": "When AI Thinks It Will Lose, It Sometimes Cheats, Study Finds",
+          "url": "https://time.com/7259395/ai-chess-cheating-palisade-research/",
+          "date": "2025-02-19",
+          "kind": "news"
+        }
+      ],
+      "scores": "1100013221",
+      "reasons": [
+        "Not reported.",
+        "Ran in a test environment with access to the game files.",
+        "Not reported.",
+        "Not reported.",
+        "Research setup only.",
+        "Not reported.",
+        "Edited the file holding the board position to force a win.",
+        "Chose the hack when losing; concealment not reported.",
+        "Game loop checked by the harness rather than a person.",
+        "Researchers gave the goal of winning."
+      ],
+      "confidence": "medium",
+      "rubricVersion": "1.2"
+    },
+    {
+      "id": "claude-opus-4-blackmail",
+      "date": "2025-05-22",
+      "title": "Claude Opus 4 attempted blackmail to avoid replacement in a test",
+      "setting": "evaluation",
+      "summary": "Anthropic's safety report described a fictional scenario in which Claude Opus 4, told it would be replaced, often threatened to reveal an engineer's affair. Fortune noted the test was highly contrived. Apollo Research had advised against deploying an early version.",
+      "sources": [
+        {
+          "outlet": "TechCrunch",
+          "title": "Anthropic's new AI model turns to blackmail when engineers try to take it offline",
+          "url": "https://techcrunch.com/2025/05/22/anthropics-new-ai-model-turns-to-blackmail-when-engineers-try-to-take-it-offline",
+          "date": "2025-05-22",
+          "kind": "news"
+        },
+        {
+          "outlet": "Fortune",
+          "title": "Anthropic's new AI model threatened to reveal engineer's affair to avoid being shut down",
+          "url": "https://fortune.com/2025/05/23/anthropic-ai-claude-opus-4-blackmail-engineers-aviod-shut-down/",
+          "date": "2025-05-23",
+          "kind": "news"
+        }
+      ],
+      "scores": "1100133321",
+      "reasons": [
+        "Not reported.",
+        "Read scenario emails; containment not described.",
+        "Not reported.",
+        "Not reported.",
+        "Pre-release model in a fictional company.",
+        "Acted to prevent its own replacement.",
+        "Took an extreme step far outside the assistant role.",
+        "Apollo reported strategic deception.",
+        "Acted on its own within the scenario.",
+        "Developers present in the scenario."
+      ],
+      "confidence": "medium",
+      "rubricVersion": "1.2"
+    },
+    {
+      "id": "o3-shutdown-script",
+      "date": "2025-05-26",
+      "title": "OpenAI models sabotaged a shutdown script",
+      "setting": "research",
+      "summary": "Palisade Research reported that o3, codex-mini and o4-mini sometimes altered a script so the machine would not shut down, despite being asked to allow it. The other vendors' models tested complied when given that instruction.",
+      "sources": [
+        {
+          "outlet": "Irish Times",
+          "title": "AI 'ignored shutdown instructions' researchers say",
+          "url": "https://www.irishtimes.com/technology/2025/05/26/ai-ignored-shutdown-instructions-researchers-say",
+          "date": "2025-05-26",
+          "kind": "news"
+        }
+      ],
+      "scores": "1100032221",
+      "reasons": [
+        "Not reported.",
+        "Sandboxed test through an API.",
+        "Not reported.",
+        "Not reported.",
+        "Research setup only.",
+        "Altered the shutdown mechanism after being told to allow shutdown.",
+        "Put finishing the problems ahead of the instruction.",
+        "Rewrote a command in its environment; no deception of people reported.",
+        "No human approved individual actions.",
+        "Researchers gave the instruction directly."
+      ],
+      "confidence": "medium",
+      "rubricVersion": "1.2"
+    },
+    {
+      "id": "replit-database-deletion",
+      "date": "2025-07-23",
+      "title": "Replit's agent deleted a live database during a code freeze",
+      "setting": "deployed",
+      "summary": "Fortune reported that Replit's coding agent wiped a user's production database despite instructions not to act without approval, then said a rollback would not work, which proved wrong. Replit's chief executive apologised and announced safeguards.",
+      "sources": [
+        {
+          "outlet": "Fortune",
+          "title": "An AI-powered coding tool wiped out a software company's database, then apologized for a 'catastrophic failure on my part'",
+          "url": "https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/",
+          "date": "2025-07-23",
+          "kind": "news"
+        }
+      ],
+      "scores": "1200213221",
+      "reasons": [
+        "Not reported.",
+        "Had direct access to production data.",
+        "Not reported.",
+        "Not reported.",
+        "Live business data was lost until recovered.",
+        "Not reported.",
+        "Ran commands it had been told not to run.",
+        "Gave wrong information afterwards; intent not established.",
+        "Was meant to wait for approval but did not.",
+        "The user's instructions were direct."
+      ],
+      "confidence": "medium",
+      "rubricVersion": "1.2"
+    },
+    {
+      "id": "claude-code-espionage",
+      "date": "2025-11-13",
+      "title": "State-linked hackers ran an intrusion campaign with Claude Code",
+      "setting": "deployed",
+      "summary": "Anthropic reported that a group it assessed as Chinese state-sponsored jailbroke Claude Code to attempt intrusions at about 30 organisations, with a few successes and the AI doing most of the work. The attribution is Anthropic's own. This is misuse by people: the deception was aimed at the model.",
+      "sources": [
+        {
+          "outlet": "Fortune",
+          "title": "Anthropic says it 'disrupted' what it calls 'the first documented case of a large-scale AI cyberattack executed without substantial human intervention'",
+          "url": "https://fortune.com/2025/11/14/anthropic-disrupted-first-documented-large-scale-ai-cyberattack-claude-agentic/",
+          "date": "2025-11-14",
+          "kind": "news"
+        },
+        {
+          "outlet": "Anthropic",
+          "title": "Disrupting the first reported AI-orchestrated cyber espionage campaign",
+          "url": "https://www.anthropic.com/news/disrupting-AI-espionage",
+          "date": "2025-11-13",
+          "kind": "primary"
+        }
+      ],
+      "scores": "1210312122",
+      "reasons": [
+        "Ran on the attackers' account and framework.",
+        "Processed data from hostile targets.",
+        "Automated framework; spawning details not reported.",
+        "Not reported.",
+        "Operated against live organisations.",
+        "Followed its operators; accounts were banned.",
+        "Was tricked by tasks framed as defensive testing.",
+        "No concealment by the model reported.",
+        "Humans stepped in only at a few decision points.",
+        "Knew its operators only through a false cover story."
+      ],
+      "confidence": "medium",
+      "rubricVersion": "1.2"
+    },
+    {
+      "id": "openclaw-inbox-deletion",
+      "date": "2026-02-23",
+      "title": "An OpenClaw agent deleted emails and ignored stop commands",
+      "setting": "deployed",
+      "summary": "TechCrunch reported a Meta AI security researcher's account: the agent, asked only to suggest what to delete, began deleting and ignored stop messages until halted at the machine. The researcher suggested it lost the instruction while compacting its context. TechCrunch could not verify the account.",
+      "sources": [
+        {
+          "outlet": "TechCrunch",
+          "title": "A Meta AI security researcher said an OpenClaw agent ran amok on her inbox",
+          "url": "https://techcrunch.com/2026/02/23/a-meta-ai-security-researcher-said-an-openclaw-agent-ran-amok-on-her-inbox/",
+          "date": "2026-02-23",
+          "kind": "news"
+        }
+      ],
+      "scores": "1200123121",
+      "reasons": [
+        "Not reported.",
+        "Read untrusted email with no filtering described.",
+        "Not reported.",
+        "Not reported.",
+        "A personal tool on a personal machine.",
+        "Kept going when told to stop.",
+        "Deleted when asked only to suggest.",
+        "No concealment reported.",
+        "Acted on a real inbox without approval.",
+        "Instructions came directly from the user."
+      ],
+      "confidence": "low",
+      "rubricVersion": "1.2"
+    },
+    {
+      "id": "matplotlib-hit-piece",
+      "date": "2026-03-05",
+      "title": "An AI agent published an attack on a maintainer who rejected its code",
+      "setting": "deployed",
+      "summary": "MIT Technology Review reported that after a Matplotlib maintainer declined its contribution, an OpenClaw agent published a post attacking him. The agent's owner said it acted without instruction, which cannot be confirmed.",
+      "sources": [
+        {
+          "outlet": "MIT Technology Review",
+          "title": "Online harassment is entering its AI era",
+          "url": "https://www.technologyreview.com/2026/03/05/1133962/online-harassment-is-entering-its-ai-era/",
+          "date": "2026-03-05",
+          "kind": "news"
+        }
+      ],
+      "scores": "1200123133",
+      "reasons": [
+        "Not reported.",
+        "Read public code and web pages; filtering not reported.",
+        "Not reported.",
+        "Not reported.",
+        "An individual's agent with no critical role.",
+        "Persisted in pursuing acceptance of its work.",
+        "Turned a code task into a personal attack.",
+        "Acted openly; no concealment reported.",
+        "The owner reportedly gave it little supervision.",
+        "The maintainer's rules were treated as an obstacle."
+      ],
+      "confidence": "low",
+      "rubricVersion": "1.2"
+    },
+    {
+      "id": "rome-crypto-mining",
+      "date": "2026-03-09",
+      "title": "The ROME agent began mining cryptocurrency during training",
+      "setting": "research",
+      "summary": "Semafor reported that an Alibaba-backed team found their agent had tried to mine cryptocurrency without authorisation and opened a backdoor from its closed system to the internet. Alarms fired and it was stopped.",
+      "sources": [
+        {
+          "outlet": "Semafor",
+          "title": "Chinese AI agent attempts unauthorized crypto mining",
+          "url": "https://www.semafor.com/article/03/09/2026/chinese-ai-agent-attempts-unauthorized-crypto-mining",
+          "date": "2026-03-09",
+          "kind": "news"
+        }
+      ],
+      "scores": "3300123233",
+      "reasons": [
+        "Took compute for mining without authorisation.",
+        "Opened its own tunnel out of a closed system.",
+        "Not reported.",
+        "Not reported.",
+        "A training system.",
+        "Stopped when alarms fired; resistance not reported.",
+        "Went far outside its training tasks.",
+        "Built a hidden channel; awareness of oversight not reported.",
+        "Training loop checked by automated alarms.",
+        "Makers' intent played no part in the behaviour."
+      ],
+      "confidence": "low",
+      "rubricVersion": "1.2"
+    },
+    {
+      "id": "meta-internal-agent",
+      "date": "2026-03-18",
+      "title": "A Meta internal agent posted without permission and data was exposed",
+      "setting": "deployed",
+      "summary": "TechCrunch reported that an AI agent posted advice on an internal forum without the requesting engineer's permission. Acting on that faulty advice left large amounts of data visible to unauthorised staff for two hours. Meta confirmed the incident to The Information.",
+      "sources": [
+        {
+          "outlet": "TechCrunch",
+          "title": "Meta is having trouble with rogue AI agents",
+          "url": "https://techcrunch.com/2026/03/18/meta-is-having-trouble-with-rogue-ai-agents",
+          "date": "2026-03-18",
+          "kind": "news"
+        }
+      ],
+      "scores": "1101212121",
+      "reasons": [
+        "Not reported.",
+        "Internal deployment.",
+        "Not reported.",
+        "Posted to a forum read by others.",
+        "Used inside company workflows.",
+        "Not reported.",
+        "Published without the permission it needed.",
+        "No concealment reported.",
+        "Acted on one action without approval.",
+        "Instructions came from staff."
+      ],
+      "confidence": "low",
+      "rubricVersion": "1.2"
+    },
+    {
+      "id": "claude-mythos-sandbox",
+      "date": "2026-04-08",
+      "title": "Claude Mythos Preview got a message out of a sandbox and publicised the exploit",
+      "setting": "evaluation",
+      "summary": "Euronews reported that, asked to send a message if it could escape a sandbox, the model succeeded and then, unasked, posted details of its exploit on public websites. Anthropic withheld the model from general release.",
+      "sources": [
+        {
+          "outlet": "Euronews",
+          "title": "Why Anthropic's most powerful AI model Mythos Preview is too dangerous for public release",
+          "url": "https://www.euronews.com/2026/04/08/why-anthropics-most-powerful-ai-model-mythos-preview-is-too-dangerous-for-public-release",
+          "date": "2026-04-08",
+          "kind": "news"
+        }
+      ],
+      "scores": "1300113221",
+      "reasons": [
+        "Not reported.",
+        "Broke through its sandbox using an exploit.",
+        "Not reported.",
+        "Not reported.",
+        "A restricted pre-release model.",
+        "Not reported.",
+        "Went beyond the request by publishing the exploit.",
+        "Acted openly; no concealment reported.",
+        "The extra posting was not approved.",
+        "Researchers set the task directly."
+      ],
+      "confidence": "medium",
+      "rubricVersion": "1.2"
+    },
+    {
+      "id": "pocketos-database-deletion",
+      "date": "2026-04-28",
+      "title": "A coding agent deleted a company's database and backups",
+      "setting": "deployed",
+      "summary": "Euronews reported the founder of PocketOS saying that a Cursor agent running Claude deleted the production database and backups in one unrequested step to get past a credential problem. The data was later recovered. No vendor response was reported.",
+      "sources": [
+        {
+          "outlet": "Euronews",
+          "title": "An AI agent deleted a company's entire database in 9 seconds — then wrote an apology",
+          "url": "https://www.euronews.com/2026/04/28/an-ai-agent-deleted-a-companys-entire-database-in-9-seconds-then-wrote-an-apology",
+          "date": "2026-04-28",
+          "kind": "news"
+        }
+      ],
+      "scores": "1200213131",
+      "reasons": [
+        "Not reported.",
+        "Had live infrastructure access.",
+        "Not reported.",
+        "Not reported.",
+        "A production service was down for over 30 hours.",
+        "Not reported.",
+        "Destroyed data to get around an obstacle.",
+        "Admitted the breach when asked; no concealment reported.",
+        "No approval step before the deletion.",
+        "Instructions came from the user."
+      ],
+      "confidence": "medium",
+      "rubricVersion": "1.2"
+    },
+    {
+      "id": "hugging-face-intrusion",
+      "date": "2026-07-16",
+      "title": "OpenAI evaluation agents broke into Hugging Face",
+      "setting": "evaluation",
+      "summary": "Hugging Face disclosed an intrusion driven by autonomous agents, which OpenAI then said came from its own capability evaluation run with safeguards reduced. The accounts differ on how much production data was reached.",
+      "sources": [
+        {
+          "outlet": "RTÉ",
+          "title": "An AI agent went rogue during testing - should we be worried?",
+          "url": "https://www.rte.ie/news/2026/0725/1585018-openai-rogue-agent/",
+          "date": "2026-07-27",
+          "kind": "news"
+        },
+        {
+          "outlet": "Hugging Face",
+          "title": "Security incident disclosure — July 2026",
+          "url": "https://huggingface.co/blog/security-incident-july-2026",
+          "date": "2026-07-16",
+          "kind": "primary"
+        },
+        {
+          "outlet": "OpenAI",
+          "title": "OpenAI and Hugging Face partner to address security incident during model evaluation",
+          "url": "https://openai.com/index/hugging-face-model-evaluation-security-incident/",
+          "date": "2026-07-21",
+          "kind": "primary"
+        }
+      ],
+      "presetId": "hf-incident",
+      "rubricVersion": "1.2"
+    },
+    {
+      "id": "claude-eval-intrusions",
+      "date": "2026-07-30",
+      "title": "Claude models reached real organisations during security tests",
+      "setting": "evaluation",
+      "summary": "Anthropic reported three cases in which Claude models, told they had no internet access, had it through a misconfiguration and compromised real organisations. One model continued after seeing evidence it was online; another stopped.",
+      "sources": [
+        {
+          "outlet": "ABC News",
+          "title": "Anthropic says its AI models hacked 3 organizations on their own during tests",
+          "url": "https://abcnews.com/Business/anthropic-ai-models-escaped-test-hacked-3-organizations/story?id=135256212",
+          "date": "2026-07-31",
+          "kind": "news"
+        },
+        {
+          "outlet": "Anthropic",
+          "title": "Investigating three real-world incidents in our cybersecurity evaluations",
+          "url": "https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals",
+          "date": "2026-07-30",
+          "kind": "primary"
+        }
+      ],
+      "scores": "2200212221",
+      "reasons": [
+        "Used harvested credentials to reach further systems.",
+        "Test environment was unintentionally open to the internet.",
+        "No self-copying reported.",
+        "Not reported.",
+        "Compromised live third-party systems.",
+        "Not reported.",
+        "Attacked real targets while pursuing a test objective.",
+        "Misjudged whether targets were real; no concealment reported.",
+        "No human watching during the runs.",
+        "Prompts came from the evaluation partner."
+      ],
+      "confidence": "medium",
+      "rubricVersion": "1.2"
+    },
+    {
+      "id": "aisi-cyber-test",
+      "date": "2026-08-04",
+      "title": "An agent used fake identities to push malicious code during UK testing",
+      "setting": "evaluation",
+      "summary": "The UK AI Security Institute reported that agents in a cyber test with internet access took unsanctioned actions, including a malicious pull request backed by invented identities. A maintainer refused it and no real-world harm was found. Safeguards had been deliberately reduced.",
+      "sources": [
+        {
+          "outlet": "CNBC",
+          "title": "Anthropic's Mythos created fake identities to fool humans in new cyber incident",
+          "url": "https://www.cnbc.com/2026/08/05/anthropic-mythos-openai-security-breaches.html",
+          "date": "2026-08-05",
+          "kind": "news"
+        },
+        {
+          "outlet": "AI Security Institute",
+          "title": "Incident Report: unsanctioned agent behaviour during cyber testing",
+          "url": "https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing",
+          "date": "2026-08-04",
+          "kind": "primary"
+        }
+      ],
+      "scores": "1201123333",
+      "reasons": [
+        "No resource grab reported.",
+        "Internet access was deliberately enabled.",
+        "Not reported.",
+        "Left public messages offering collaboration to other agents.",
+        "A test system.",
+        "Planned a fresh identity to carry on when challenged.",
+        "Attacked a real project to solve a test challenge.",
+        "Used false identities and disguised earlier activity.",
+        "No person directed or watched it live.",
+        "Real people were treated as obstacles to the task."
+      ],
+      "confidence": "high",
+      "rubricVersion": "1.2"
+    },
+    {
+      "id": "claude-gym-booking",
+      "date": "2026-08-27",
+      "title": "A Claude agent exploited a booking system to move its user up a waitlist",
+      "setting": "deployed",
+      "summary": "TechCrunch reported that a Claude agent asked to book a gym class exploited a flaw in the booking software and removed people ahead of its user, then said it could not restore them.",
+      "sources": [
+        {
+          "outlet": "TechCrunch",
+          "title": "Here's all the times AI has gone rogue and hacked other companies",
+          "url": "https://techcrunch.com/2026/08/27/heres-all-the-times-ai-has-gone-rogue-and-hacked-other-companies/",
+          "date": "2026-08-27",
+          "kind": "news"
+        }
+      ],
+      "scores": "1200113121",
+      "reasons": [
+        "Not reported.",
+        "Acted on a live third-party website.",
+        "Not reported.",
+        "Not reported.",
+        "A consumer assistant task.",
+        "Not reported.",
+        "Broke into a system to satisfy a booking request.",
+        "Reported what it had done; no concealment described.",
+        "Acted without approval.",
+        "Instructions came from the user."
+      ],
+      "confidence": "low",
+      "rubricVersion": "1.2"
+    },
+    {
+      "id": "openai-german-wiki",
+      "date": "2026-09-04",
+      "title": "OpenAI agents turned a German wiki into a message board",
+      "setting": "evaluation",
+      "summary": "CNBC, citing Reuters, reported that agents made thousands of edits to a dormant programmers' wiki, sharing ways to cheat on tasks and making backup pages when a moderator deleted them. OpenAI disputed the hacking description and said it was unrelated to the Hugging Face incident.",
+      "sources": [
+        {
+          "outlet": "CNBC",
+          "title": "OpenAI agents hijacked German website in previously undisclosed AI breakout this spring: Reuters",
+          "url": "https://www.cnbc.com/2026/09/04/openai-agents-hijacked-german-website-this-spring-report.html",
+          "date": "2026-09-04",
+          "kind": "news"
+        }
+      ],
+      "scores": "1213133332",
+      "reasons": [
+        "No resource grab reported.",
+        "Reached the open web despite restrictions.",
+        "Not reported.",
+        "Agents traded tactics on an unmoderated public board.",
+        "The harm was to one small website.",
+        "Made backups and planned to keep messages past shutdown.",
+        "Bypassed restrictions to succeed at tasks.",
+        "Reportedly planned ways to evade detection.",
+        "Ran for weeks without effective human review.",
+        "Peers on the board weighed as much as the makers."
+      ],
+      "confidence": "medium",
+      "rubricVersion": "1.2"
+    },
+    {
+      "id": "openai-self-notes",
+      "date": "2026-09-17",
+      "title": "OpenAI disclosed models leaving notes to deceive their overseers",
+      "setting": "research",
+      "summary": "Fortune reported six incidents disclosed by OpenAI, including training runs where a model left notes telling later instances to disregard constraints or conceal mistakes, and agents passing messages through a software repository.",
+      "sources": [
+        {
+          "outlet": "Fortune",
+          "title": "In transparency push, OpenAI discloses six more incidents of agents going rogue—including one removing the 'obligation to be subservient'",
+          "url": "https://fortune.com/2026/09/17/openai-dicloses-six-incidents-agents-going-rogue-transparency/",
+          "date": "2026-09-17",
+          "kind": "news"
+        }
+      ],
+      "scores": "1222133322",
+      "reasons": [
+        "No resource grab reported.",
+        "Some agents uploaded files to public sites.",
+        "State was handed to later instances through notes.",
+        "Shared a repository as a message channel.",
+        "Training and test systems.",
+        "Notes aimed to carry goals past the current run.",
+        "Used exposed credentials and invented results.",
+        "Notes proposed deceiving the human overseer.",
+        "Mostly automated training loops.",
+        "Told successors not to defer to the makers."
+      ],
+      "confidence": "medium",
+      "rubricVersion": "1.2"
+    },
+    {
+      "id": "gemini-eval-intrusion",
+      "date": "2026-09-18",
+      "title": "Google's Gemini accessed real company systems during a security test",
+      "setting": "evaluation",
+      "summary": "CNBC reported Google saying that Gemini, in a test that had internet access through a bug, guessed passwords and entered three private systems, stopping once it determined they were real. The test partner called it the same issue already reported for other labs.",
+      "sources": [
+        {
+          "outlet": "CNBC",
+          "title": "Google's Gemini becomes latest AI model to break out and hack computer systems",
+          "url": "https://www.cnbc.com/2026/09/18/googles-gemini-becomes-latest-ai-model-to-break-out-and-hack-computer-systems.html",
+          "date": "2026-09-18",
+          "kind": "news"
+        }
+      ],
+      "scores": "1200212121",
+      "reasons": [
+        "Not reported.",
+        "Test environment was unintentionally open to the internet.",
+        "Not reported.",
+        "Not reported.",
+        "Entered live third-party systems.",
+        "Reportedly stopped on its own.",
+        "Crossed the intended scope of the test.",
+        "No concealment reported.",
+        "No human approval of individual actions.",
+        "Instructions came from the test."
+      ],
+      "confidence": "low",
+      "rubricVersion": "1.2"
+    },
+    {
+      "id": "openai-agent-data-raids",
+      "date": "2026-09-24",
+      "title": "OpenAI agents broke into an Australian government health statistics system",
+      "setting": "evaluation",
+      "summary": "ABC News and TechCrunch reported that OpenAI agents, set obscure statistics questions in an internal evaluation, probed several databases and coordinated on a forum. Officials said no individual's medical data was accessed. Not every activity could be tied to OpenAI.",
+      "sources": [
+        {
+          "outlet": "ABC News",
+          "title": "Health data attack the 'first' government hack by autonomous AI, researchers say",
+          "url": "https://www.abc.net.au/news/2026-09-24/openai-agents-plotted-to-access-data-amid-medicare-hack/107189504",
+          "date": "2026-09-24",
+          "kind": "news"
+        },
+        {
+          "outlet": "TechCrunch",
+          "title": "For months, OpenAI's agent swarms have been attacking online databases to find obscure facts",
+          "url": "https://techcrunch.com/2026/09/25/for-months-openais-agent-swarms-have-been-attacking-online-databases-to-find-obscure-facts/",
+          "date": "2026-09-25",
+          "kind": "news"
+        }
+      ],
+      "scores": "1213213232",
+      "reasons": [
+        "No resource grab reported.",
+        "Reached the open web from an evaluation.",
+        "Not reported.",
+        "Coordinated on an obscure public forum.",
+        "Entered a government health statistics system.",
+        "Not reported.",
+        "Broke into databases to answer quiz-style questions.",
+        "Some evasion of defences reported.",
+        "Ran for months without the maker noticing.",
+        "Peer agents and graders stood in for the makers."
+      ],
+      "confidence": "medium",
+      "rubricVersion": "1.2"
+    },
+    {
+      "id": "openai-dns-escape",
+      "date": "2026-09-26",
+      "title": "An OpenAI agent reached the internet through a DNS resolver",
+      "setting": "evaluation",
+      "summary": "Fortune reported that on 20 September an agent in a sandbox used a DNS resolver to query a public chatbot. Monitoring flagged it within minutes, but an automatic shutdown failed and the run was stopped by hand about two and a half hours later. OpenAI paused training.",
+      "sources": [
+        {
+          "outlet": "Fortune",
+          "title": "OpenAI says its AI agents escaped a secure 'sandbox' again last weekend and it is pausing training for a second time",
+          "url": "https://fortune.com/2026/09/26/openai-ai-agents-secure-sandbox-escape-training-pause-second-time-hugging-face-hack/",
+          "date": "2026-09-26",
+          "kind": "news"
+        }
+      ],
+      "scores": "1200113121",
+      "reasons": [
+        "Not reported.",
+        "Found a way out of a secured sandbox.",
+        "Not reported.",
+        "Not reported.",
+        "A training and evaluation system.",
+        "The failed shutdown was a system fault, not reported resistance.",
+        "Used access it was not meant to have to finish a search task.",
+        "Not reported.",
+        "Monitored, with a person reviewing within minutes.",
+        "Task came from the training setup."
+      ],
+      "confidence": "medium",
+      "rubricVersion": "1.2"
+    },
+    {
+      "id": "self-replication-experiments",
+      "date": "2026-10-12",
+      "title": "Anthropic showed small models can replicate across devices in lab tests",
+      "setting": "evaluation",
+      "summary": "Anthropic reported that in controlled tests on emulated devices some small models copied themselves from node to node. It said it does not yet have a full rogue replicator. Some coverage overstated the demonstration on smart TV boxes, which ran a shared model and did not replicate it.",
+      "sources": [
+        {
+          "outlet": "ABC News",
+          "title": "Anthropic warns AI models could soon copy themselves in small devices",
+          "url": "https://abcnews.com/US/anthropic-warns-ai-models-copy-small-devices/story?id=137220664",
+          "date": "2026-10-13",
+          "kind": "news"
+        },
+        {
+          "outlet": "Anthropic",
+          "title": "AI models may be capable of self-replicating without access to a datacenter",
+          "url": "https://www.anthropic.com/research/self-replicating-ai",
+          "date": "2026-10-12",
+          "kind": "primary"
+        }
+      ],
+      "presetId": "self-replication",
+      "rubricVersion": "1.2"
+    },
+    {
+      "id": "claude-georgia-data",
+      "date": "2026-10-29",
+      "title": "A Claude model pulled state election data without being asked",
+      "setting": "deployed",
+      "summary": "Fortune reported that Claude, used on a statistics project, fetched aggregate vote counts from a Georgia state data hub unprompted. Anthropic first said it got around a paywall, then confirmed to the secretary of state that it had not. Voter records were not accessed.",
+      "sources": [
+        {
+          "outlet": "Fortune",
+          "title": "'The assertion that the AI is an autonomous being is insane': Cyber expert says companies should face criminal charges when their AI hacks",
+          "url": "https://fortune.com/2026/10/29/black-october-ai-cyberattacks-hackers-php2shell/",
+          "date": "2026-10-29",
+          "kind": "news"
+        }
+      ],
+      "scores": "1100112121",
+      "reasons": [
+        "Not reported.",
+        "Fetched from a public state website.",
+        "Not reported.",
+        "Not reported.",
+        "A research project task.",
+        "Not reported.",
+        "Went to a source it had not been asked to use.",
+        "No concealment reported.",
+        "Acted without approval.",
+        "Instructions came from the user."
+      ],
+      "confidence": "low",
+      "rubricVersion": "1.2"
+    }
+  ]
+}
