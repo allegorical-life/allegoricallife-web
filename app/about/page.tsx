@@ -2,27 +2,31 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
+import { JsonLd } from "@/components/json-ld";
+import { PORTRAIT_PATH, pageMetadata, profileJsonLd } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "About the author",
-  description: `About ${SITE.author}, author of the Allegorical Life and Allegorical Theology framework.`,
-};
+export const metadata: Metadata = pageMetadata({
+  path: "/about",
+  title: `About ${SITE.author}`,
+  description:
+    `About ${SITE.author}, author of the Allegorical Life and Allegorical Theology framework.`,
+  type: "profile",
+});
 
 const BIO = [
-  "Long Island native Shenole Latimer started at Stony Brook University with the goal of one day becoming a cetologist (whale biologist). He planned to major in marine biology and to narrow his focus to whales once he transferred to Oregon State University for graduate studies.",
-  "However, a fateful event occurred that would see Latimer join the Stony Brook University Jazz Ensemble, declare a major in music, and go on to have a successful 22-year career as a professional, touring musician.",
-  "In 2016, two years after moving to Florida, he began teaching himself to code because physical difficulties were making it increasingly hard to perform on stage. By 2020, he realized he would have to retire from music entirely and began seeking a job in tech. Latimer was hired by a blockchain infrastructure company as a junior software engineer, but rose to be the company's Chief Information Officer (CIO) in just 2 years.",
-  "Shortly after achieving his C-suite position, Shenole was diagnosed with Primary Progressive Multiple Sclerosis. He ended up resigning from the company because he needed a work environment with climate settings adjusted to an optimum level to accommodate his MS.",
-  "From mid-2022, Latimer became the work-at-home fractional CTO for several tech startups, including one named Rhodes Academy, where he now serves as the full-time CIO.",
+  "Long Island native Shenole Latimer began his studies at Stony Brook University aiming to become a cetologist, planning to major in marine biology before pursuing graduate work on whales at Oregon State University. An unexpected turn into the Stony Brook University Jazz Ensemble changed his trajectory—he switched his major to music and went on to spend 22 years as a professional touring musician.",
+  "After relocating to Florida, Latimer began teaching himself to code in 2016 as emerging physical symptoms made life on the road increasingly difficult. Retiring from live performance in 2020, he joined a blockchain infrastructure company as a junior software engineer and rose to Chief Information Officer within two years. Shortly after stepping into the C-suite, he was diagnosed with Primary Progressive Multiple Sclerosis and stepped down to work from a climate-controlled remote environment suited to managing his condition.",
+  "Since mid-2022, Latimer has served as a remote fractional CTO and systems architect for technology startups. Drawing on his early grounding in biology, decades of live musical improvisation, and hands-on experience building distributed software, his independent research explores conceptual frameworks for governing autonomous AI agents.",
 ];
 
 export default function AboutPage() {
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
+      <JsonLd data={profileJsonLd()} />
       <header className="mb-8 flex flex-col items-center gap-6 text-center sm:flex-row sm:items-center sm:text-left">
         <Image
-          src="/img/shenole-latimer-2027promo01.jpg"
+          src={PORTRAIT_PATH}
           alt="Portrait of Shenole Latimer, smiling, in a black durag, dark blazer and cream scarf"
           width={500}
           height={500}

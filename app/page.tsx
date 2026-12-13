@@ -1,4 +1,5 @@
 import { ArrowRightIcon, BookOpenIcon, ChevronDownIcon } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { BridgeBar } from "@/components/brand/bridge-bar";
@@ -6,7 +7,17 @@ import { HeroBackground } from "@/components/brand/hero-background";
 import { TierCard } from "@/components/rubric/tier-card";
 import { Button } from "@/components/ui/button";
 import { TIER_ORDER } from "@/lib/rubric/rubric";
+import { pageMetadata } from "@/lib/seo";
 import { SITE } from "@/lib/site";
+
+export const metadata: Metadata = {
+  ...pageMetadata({
+    path: "/",
+    title: `${SITE.name} & Allegorical Theology`,
+    description: SITE.description,
+  }),
+  title: { absolute: `${SITE.name} & Allegorical Theology: a two-pillar framework for AI agents` },
+};
 
 export default function HomePage() {
   return (

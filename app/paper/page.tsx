@@ -1,15 +1,30 @@
 import { DownloadIcon, ExternalLinkIcon } from "lucide-react";
 import type { Metadata } from "next";
 
+import { JsonLd } from "@/components/json-ld";
+import { PAPER_PUBLISHED, absoluteUrl, pageMetadata, paperJsonLd } from "@/lib/seo";
 import { Markdown } from "@/components/paper/markdown";
 import { TocNav } from "@/components/paper/toc-nav";
 import { Button } from "@/components/ui/button";
-import { PAPER_PDF_URL, getPaperBody, getToc } from "@/lib/paper";
+import { PAPER_PDF_URL, getKeywords, getPaperBody, getToc } from "@/lib/paper";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "The paper",
-  description: `${SITE.paperTitle} (manuscript v${SITE.paperVersion}). Read it online or download the PDF.`,
+  ...pageMetadata({
+    path: "/paper",
+    title: "Allegorical Life and Allegorical Theology (full paper)",
+    description: `${SITE.paperTitle} (manuscript v${SITE.paperVersion}). Read it online or download the PDF.`,
+    type: "article",
+  }),
+  keywords: getKeywords(),
+  // Highwire Press tags, which Google Scholar and other academic indexes read.
+  other: {
+    citation_title: SITE.paperTitle,
+    citation_author: SITE.author,
+    citation_publication_date: PAPER_PUBLISHED.replace("-", "/"),
+    citation_pdf_url: absoluteUrl(PAPER_PDF_URL),
+    citation_language: "en",
+  },
 };
 
 export default function PaperPage() {
@@ -18,6 +33,7 @@ export default function PaperPage() {
 
   return (
     <main className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
+      <JsonLd data={paperJsonLd()} />
       <header className="mb-10 max-w-4xl space-y-5">
         <p className="text-sm font-medium tracking-wide text-muted-foreground uppercase">
           Theoretical perspective · Conceptual framework · Manuscript v{SITE.paperVersion}

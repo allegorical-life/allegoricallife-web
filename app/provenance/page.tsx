@@ -2,14 +2,16 @@ import { ExternalLinkIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { pageMetadata } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/provenance",
   title: "Provenance",
   description:
-    "How the Allegorical Life and Allegorical Theology framework was developed: the author's brainstorming, the AI-assisted drafting, what was checked, and where the transcript is archived.",
-};
+    "How the Allegorical Life and Allegorical Theology framework was developed: the author's brainstorming, AI-assisted drafting, checks made and archived transcript.",
+});
 
 const REPO_FILES = `${SITE.repo}/tree/main/research/allegorical-life/provenance`;
 const TRANSCRIPT = `${SITE.repo}/blob/main/research/allegorical-life/provenance/transcript.md`;

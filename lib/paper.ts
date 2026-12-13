@@ -24,6 +24,19 @@ export function getPaperBody(): string {
   return parts.slice(1).join("\n---\n").trim();
 }
 
+/** The abstract as plain text, without its label. */
+export function getAbstract(): string {
+  const m = /^\*\*Abstract\.\*\*\s+(.+)$/m.exec(getPaperBody());
+  if (!m) throw new Error("Abstract not found in paper.md");
+  return plain(m[1]);
+}
+
+export function getKeywords(): string[] {
+  const m = /^\*\*Keywords:\*\*\s+(.+)$/m.exec(getPaperBody());
+  if (!m) throw new Error("Keywords not found in paper.md");
+  return m[1].split(";").map((k) => k.trim());
+}
+
 /** The plain-language Quick-Start section, without its own heading. */
 export function getQuickStart(): string {
   const body = getPaperBody();

@@ -1,11 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Inter, Newsreader } from "next/font/google";
 
+import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { getKeywords } from "@/lib/paper";
+import { siteJsonLd } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -28,7 +31,18 @@ export const metadata: Metadata = {
   },
   description: SITE.description,
   applicationName: SITE.name,
-  authors: [{ name: SITE.author }],
+  authors: [{ name: SITE.author, url: "/about" }],
+  creator: SITE.author,
+  publisher: SITE.author,
+  keywords: getKeywords(),
+  // Let search and answer engines quote at length and show large previews.
+  robots: {
+    index: true,
+    follow: true,
+    "max-snippet": -1,
+    "max-image-preview": "large",
+    "max-video-preview": -1,
+  },
   openGraph: {
     type: "website",
     siteName: SITE.name,
@@ -54,6 +68,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={cn("antialiased", inter.variable, newsreader.variable, geistMono.variable)}
     >
       <body className="flex min-h-dvh flex-col font-sans">
+        <JsonLd data={siteJsonLd()} />
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <TooltipProvider delayDuration={150}>
             <a

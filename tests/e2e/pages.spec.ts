@@ -72,7 +72,7 @@ test("about shows the author biography", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Shenole Latimer");
   await expect(page.getByRole("heading", { name: "Biography" })).toBeVisible();
   await expect(page.getByText("Stony Brook University Jazz Ensemble")).toBeVisible();
-  await expect(page.getByText("Rhodes Academy")).toBeVisible();
+  await expect(page.getByText("fractional CTO and systems architect")).toBeVisible();
 });
 
 test("design system shows both themes and all five tiers in each", async ({ page }) => {
@@ -191,6 +191,24 @@ test.describe("incident archive", () => {
     await expect(entry).toHaveAttribute("open", "");
     await expect(entry).toContainText("Tier 2");
   });
+});
+
+test("pages carry their own canonical, social tags and structured data", async ({ page }) => {
+  await page.goto("/paper");
+  const canonical = "https://allegoricallife.org/paper";
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", canonical);
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", canonical);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /opengraph-image/);
+  await expect(page.locator('meta[name="citation_pdf_url"]')).toHaveAttribute("content", /\.pdf$/);
+  const types = await page
+    .locator('script[type="application/ld+json"]')
+    .evaluateAll((nodes) => nodes.map((n) => JSON.parse(n.textContent ?? "")["@type"]));
+  expect(types).toContain("ScholarlyArticle");
+});
+
+test("llms.txt and the full text are served", async ({ request }) => {
+  expect(await (await request.get("/llms.txt")).text()).toContain("not been peer reviewed");
+  expect(await (await request.get("/llms-full.txt")).text()).toContain("## 11. Conclusion");
 });
 
 test("sitemap and robots are served", async ({ request }) => {

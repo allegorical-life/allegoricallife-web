@@ -2,15 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
+import { pageMetadata } from "@/lib/seo";
 import { IncidentArchive } from "@/components/incidents/incident-archive";
 import { CompareTool } from "@/components/rubric/compare-tool";
 import { LAST_REVIEWED, getIncidents } from "@/lib/incidents/incidents";
 
-export const metadata: Metadata = {
-  title: "Incident calibrator",
+export const metadata: Metadata = pageMetadata({
+  path: "/rubric/compare",
+  title: "Agentic AI incidents and case calibrator",
   description:
-    "Compare the paper's four worked cases side by side, and change individual rubric scores to see how specific behaviors move a system across governance tiers, with an archive of reported agentic AI incidents since 2024.",
-};
+    "An archive of reported agentic AI incidents since 2024, and four worked cases scored side by side to show what moves a system between governance tiers.",
+});
 
 export default function ComparePage() {
   return (
