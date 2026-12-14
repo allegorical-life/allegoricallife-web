@@ -17,7 +17,7 @@ export const metadata: Metadata = pageMetadata({
 const BIO = [
   "Long Island native Shenole Latimer began his studies at Stony Brook University aiming to become a cetologist, planning to major in marine biology before pursuing graduate work on whales at Oregon State University. An unexpected turn into the Stony Brook University Jazz Ensemble changed his trajectory—he switched his major to music and went on to spend 22 years as a professional touring musician.",
   "After relocating to Florida, Latimer began teaching himself to code in 2016 as emerging physical symptoms made life on the road increasingly difficult. Retiring from live performance in 2020, he joined a blockchain infrastructure company as a junior software engineer and rose to Chief Information Officer within two years. Shortly after stepping into the C-suite, he was diagnosed with Primary Progressive Multiple Sclerosis and stepped down to work from a climate-controlled remote environment suited to managing his condition.",
-  "Since mid-2022, Latimer has served as a remote fractional CTO and systems architect for technology startups. Drawing on his early grounding in biology, decades of live musical improvisation, and hands-on experience building distributed software, his independent research explores conceptual frameworks for governing autonomous AI agents.",
+  "Since mid-2022, Latimer has served as a remote fractional CTO and systems architect for technology startups. Combining biological models, live improvisation, and distributed systems, his independent research explores conceptual frameworks for governing autonomous AI agents.",
 ];
 
 export default function AboutPage() {
