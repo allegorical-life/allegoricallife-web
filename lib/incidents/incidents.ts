@@ -24,6 +24,10 @@ export interface Source {
 export interface IncidentRecord {
   id: string;
   date: string;
+  /** The day the entry was added to the archive. */
+  published: string;
+  /** The day of the last substantive change, if any. */
+  updated?: string;
   title: string;
   setting: Setting;
   summary: string;
@@ -69,6 +73,8 @@ export function validateRecords(records: readonly IncidentRecord[], lastReviewed
     if (!isDate(r.date) || r.date < ARCHIVE_START || r.date > lastReviewed) {
       fail(`date must be between ${ARCHIVE_START} and lastReviewed`);
     }
+    if (!isDate(r.published ?? "") || r.published < r.date) fail("needs a published date, not before date");
+    if (r.updated && (!isDate(r.updated) || r.updated < r.published)) fail("bad updated date");
     if (!SETTINGS.includes(r.setting)) fail("unknown setting");
     if (!r.title || !r.summary) fail("title and summary are required");
     if (r.rubricVersion !== RUBRIC.version) fail(`scored against rubric ${r.rubricVersion}`);
@@ -111,6 +117,31 @@ function resolve(record: IncidentRecord): Incident {
 export function getIncidents(): Incident[] {
   return RECORDS.map(resolve).sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
 }
+
+export function getIncident(id: string): Incident | undefined {
+  return getIncidents().find((i) => i.id === id);
+}
+
+export const SETTING_LABEL: Record<Setting, string> = {
+  deployed: "Deployed",
+  evaluation: "Evaluation",
+  research: "Research",
+};
+
+export function formatDate(iso: string): string {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+export function incidentPath(id: string): string {
+  return `/incidents/${id}`;
+}
+
+export const FEED_PATH = "/incidents/feed.xml";
 
 export function rubricHref(incident: Incident): string {
   const name = encodeURIComponent(incident.title.slice(0, 60));

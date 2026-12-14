@@ -7,6 +7,7 @@ const ROUTES = [
   // A scored state exercises selected tiles, gauges, floor callouts and the matrix.
   "/rubric?v=1.2&s=0100131311&n=Axe",
   "/rubric/compare",
+  "/incidents/sakana-ai-scientist",
   "/paper",
   "/quick-start",
   "/provenance",

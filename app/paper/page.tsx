@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     citation_title: SITE.paperTitle,
     citation_author: SITE.author,
     citation_publication_date: PAPER_PUBLISHED.replace("-", "/"),
+    citation_doi: SITE.paperDoi,
     citation_pdf_url: absoluteUrl(PAPER_PDF_URL),
     citation_language: "en",
   },
@@ -47,6 +48,16 @@ export default function PaperPage() {
         <p className="text-muted-foreground">
           <span className="font-medium text-foreground">{SITE.author}</span> · Independent
           contributor; no institutional affiliation · December 2026
+        </p>
+        <p className="text-sm text-muted-foreground">
+          DOI:{" "}
+          <a
+            className="break-all underline underline-offset-4"
+            href={SITE.paperDoiUrl}
+            rel="noopener noreferrer"
+          >
+            {SITE.paperDoi}
+          </a>
         </p>
         <p
           role="note"

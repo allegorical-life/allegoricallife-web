@@ -113,7 +113,7 @@ export function PrintSnapshot({ scores, label, link, generatedAt }: PrintSnapsho
         <p>Reopen this exact scoring: {link}</p>
         <p>
           Source: {SITE.author}, {SITE.paperTitle}, manuscript v{SITE.paperVersion} (preprint, not
-          peer reviewed). {SITE.url}
+          peer reviewed). {SITE.paperDoiUrl} · {SITE.url}
         </p>
       </footer>
     </article>

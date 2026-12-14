@@ -121,7 +121,7 @@ export function buildSnapshotMarkdown(input: SnapshotInput): string {
   lines.push("---");
   lines.push("");
   lines.push(
-    "Source: Shenole Latimer, *Allegorical Life and Allegorical Theology: A Two-Pillar Conceptual Framework for Analyzing Autonomous Artificial Intelligence Agents*, manuscript v1.2 (preprint, not peer reviewed). https://allegoricallife.org",
+    "Source: Shenole Latimer, *Allegorical Life and Allegorical Theology: A Two-Pillar Conceptual Framework for Analyzing Autonomous Artificial Intelligence Agents*, manuscript v1.2 (preprint, not peer reviewed). https://doi.org/10.5281/zenodo.25179112 · https://allegoricallife.org",
   );
   lines.push("");
   return lines.join("\n");

@@ -156,40 +156,64 @@ test.describe("compare", () => {
 });
 
 test.describe("incident archive", () => {
-  test("filters by year and expands an entry that opens in the rubric", async ({ page }) => {
+  test("filters by year and opens an entry's page, which opens in the rubric", async ({ page }) => {
     await page.goto("/rubric/compare");
     const archive = page.getByRole("region", { name: "Incident archive" });
     await expect(archive.getByRole("status")).toContainText(/^Showing 1–5 of \d+ incidents/);
     await archive.getByLabel("Year").selectOption("2024");
     await expect(archive.getByRole("status")).toContainText("Showing 1–3 of 3 incidents");
 
-    const entry = archive.locator("#sakana-ai-scientist");
-    await entry.locator("summary").click();
-    await expect(entry).toContainText("Metabolic autonomy");
-    await entry.getByRole("link", { name: "Open in rubric" }).click();
+    await archive.locator('a[href="/incidents/sakana-ai-scientist"]').click();
+    await expect(page).toHaveURL(/\/incidents\/sakana-ai-scientist$/);
+    await expect(page.getByRole("main")).toContainText("Metabolic autonomy");
+    await page.getByRole("link", { name: "Open in rubric" }).click();
     await expect(page).toHaveURL(/\/rubric\?v=1\.2&s=2120101121/);
   });
 
-  test("shows five incidents per page and resets to page 1 on filtering", async ({ page }) => {
+  test("shows five incidents per page but links to all of them", async ({ page }) => {
     await page.goto("/rubric/compare");
     const archive = page.getByRole("region", { name: "Incident archive" });
     const pages = archive.getByRole("navigation", { name: "Archive pages" });
-    await expect(archive.locator("details")).toHaveCount(5);
+    await expect(archive.getByRole("article")).toHaveCount(5);
+    expect(await archive.locator('a[href^="/incidents/"]:not([href$=".xml"])').count()).toBeGreaterThan(5);
     await expect(pages.getByRole("button", { name: "Previous" })).toBeDisabled();
 
     await pages.getByRole("button", { name: "Next" }).click();
     await expect(archive.getByRole("status")).toContainText("Showing 6–10 of");
-    await expect(archive.locator("details")).toHaveCount(5);
+    await expect(archive.getByRole("article")).toHaveCount(5);
 
     await archive.getByLabel("Year").selectOption("2025");
     await expect(archive.getByRole("status")).toContainText("Showing 1–5 of");
   });
 
-  test("a link to an entry on a later page opens it", async ({ page }) => {
+  test("an old #entry link goes to the entry's page", async ({ page }) => {
     await page.goto("/rubric/compare#sakana-ai-scientist");
-    const entry = page.locator("#sakana-ai-scientist");
-    await expect(entry).toHaveAttribute("open", "");
-    await expect(entry).toContainText("Tier 2");
+    await expect(page).toHaveURL(/\/incidents\/sakana-ai-scientist$/);
+  });
+
+  test("an entry's page has its own metadata", async ({ page, request }) => {
+    await page.goto("/incidents/sakana-ai-scientist");
+    const url = "https://allegoricallife.org/incidents/sakana-ai-scientist";
+    await expect(page).toHaveTitle(/\| Allegorical Life$/);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", url);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /.{50,160}/);
+    await expect(page.locator('meta[property="og:type"]')).toHaveAttribute("content", "article");
+    await expect(page.locator('meta[property="article:published_time"]')).toHaveAttribute("content", "2026-12-12");
+    for (const name of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
+      await expect(page.locator(name)).toHaveAttribute("content", /sakana-ai-scientist\/opengraph-image/);
+    }
+    const image = await request.get("/incidents/sakana-ai-scientist/opengraph-image");
+    expect(image.headers()["content-type"]).toContain("image/png");
+  });
+
+  test("feed, sitemap and redirect cover the entries", async ({ page, request }) => {
+    const feed = await (await request.get("/incidents/feed.xml")).text();
+    expect(feed).toContain("<rss");
+    expect(feed).toContain("/incidents/sakana-ai-scientist");
+    expect(await (await request.get("/sitemap.xml")).text()).toContain("/incidents/sakana-ai-scientist");
+    expect((await request.get("/incidents/no-such-incident")).status()).toBe(404);
+    await page.goto("/incidents");
+    await expect(page).toHaveURL(/\/rubric\/compare#archive$/);
   });
 });
 

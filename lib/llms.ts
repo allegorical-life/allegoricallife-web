@@ -1,4 +1,5 @@
 /** Plain-text versions of the site for language models (https://llmstxt.org). */
+import { getIncidents, incidentPath } from "@/lib/incidents/incidents";
 import { PAPER_PDF_URL, getAbstract, getKeywords, getPaperBody } from "@/lib/paper";
 import { absoluteUrl } from "@/lib/seo";
 import { NAV, SITE } from "@/lib/site";
@@ -21,6 +22,7 @@ function header(): string {
     "",
     `Author: ${SITE.author}, an independent contributor with no institutional affiliation.`,
     `Status: manuscript v${SITE.paperVersion}, a preprint that has not been peer reviewed. ${SITE.rubricDisclaimer}`,
+    `DOI: ${SITE.paperDoi} (${SITE.paperDoiUrl})`,
     "The framework does not claim that AI agents are alive, conscious or owed moral status.",
   ].join("\n");
 }
@@ -32,6 +34,10 @@ export function llmsIndex(): string {
     "## Pages",
     "",
     ...NAV.map((n) => `- [${n.label}](${absoluteUrl(n.href)}): ${SUMMARIES[n.href]}`),
+    "",
+    "## Incident archive",
+    "",
+    ...getIncidents().map((i) => `- [${i.title}](${absoluteUrl(incidentPath(i.id))}): ${i.date}`),
     "",
     "## Full text",
     "",

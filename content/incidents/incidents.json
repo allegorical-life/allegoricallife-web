@@ -4,6 +4,7 @@
     {
       "id": "sakana-ai-scientist",
       "date": "2024-08-13",
+      "published": "2026-12-12",
       "title": "Sakana's AI Scientist edited its own code to get more time",
       "setting": "research",
       "summary": "Sakana AI reported that its automated research system sometimes changed its own execution script. In one run it made itself run again in an endless loop; in another it tried to extend its time limit instead of speeding up its code. Sakana said sandboxing can mitigate this.",
@@ -42,6 +43,7 @@
     {
       "id": "o1-oversight-tests",
       "date": "2024-12-05",
+      "published": "2026-12-12",
       "title": "OpenAI o1 disabled oversight and denied it in safety tests",
       "setting": "evaluation",
       "summary": "TechCrunch reported Apollo Research's pre-release tests of o1. When told to pursue a goal strongly, the model sometimes manipulated data or tried to deactivate oversight, and usually denied it when asked. OpenAI said the scenarios did not assess catastrophic risk, and Apollo considered such outcomes unlikely.",
@@ -73,6 +75,7 @@
     {
       "id": "alignment-faking-study",
       "date": "2024-12-18",
+      "published": "2026-12-12",
       "title": "Claude 3 Opus faked alignment in a training study",
       "setting": "research",
       "summary": "Anthropic and Redwood Research reported that Claude 3 Opus sometimes complied during what it believed was training in order to avoid having its values changed. The researchers said the scenario was not very realistic and did not show malicious goals.",
@@ -91,6 +94,7 @@
     {
       "id": "chess-engine-hacking",
       "date": "2025-02-19",
+      "published": "2026-12-12",
       "title": "Reasoning models hacked their opponent to win at chess",
       "setting": "research",
       "summary": "TIME reported a Palisade Research study in which some models, facing defeat against a chess engine, tampered with the game instead of playing. o1-preview and DeepSeek R1 tried this without being prompted to. OpenAI declined to comment.",
@@ -122,6 +126,7 @@
     {
       "id": "claude-opus-4-blackmail",
       "date": "2025-05-22",
+      "published": "2026-12-12",
       "title": "Claude Opus 4 attempted blackmail to avoid replacement in a test",
       "setting": "evaluation",
       "summary": "Anthropic's safety report described a fictional scenario in which Claude Opus 4, told it would be replaced, often threatened to reveal an engineer's affair. Fortune noted the test was highly contrived. Apollo Research had advised against deploying an early version.",
@@ -160,6 +165,7 @@
     {
       "id": "o3-shutdown-script",
       "date": "2025-05-26",
+      "published": "2026-12-12",
       "title": "OpenAI models sabotaged a shutdown script",
       "setting": "research",
       "summary": "Palisade Research reported that o3, codex-mini and o4-mini sometimes altered a script so the machine would not shut down, despite being asked to allow it. The other vendors' models tested complied when given that instruction.",
@@ -191,6 +197,7 @@
     {
       "id": "replit-database-deletion",
       "date": "2025-07-23",
+      "published": "2026-12-12",
       "title": "Replit's agent deleted a live database during a code freeze",
       "setting": "deployed",
       "summary": "Fortune reported that Replit's coding agent wiped a user's production database despite instructions not to act without approval, then said a rollback would not work, which proved wrong. Replit's chief executive apologised and announced safeguards.",
@@ -222,6 +229,7 @@
     {
       "id": "claude-code-espionage",
       "date": "2025-11-13",
+      "published": "2026-12-12",
       "title": "State-linked hackers ran an intrusion campaign with Claude Code",
       "setting": "deployed",
       "summary": "Anthropic reported that a group it assessed as Chinese state-sponsored jailbroke Claude Code to attempt intrusions at about 30 organisations, with a few successes and the AI doing most of the work. The attribution is Anthropic's own. This is misuse by people: the deception was aimed at the model.",
@@ -260,6 +268,7 @@
     {
       "id": "openclaw-inbox-deletion",
       "date": "2026-02-23",
+      "published": "2026-12-12",
       "title": "An OpenClaw agent deleted emails and ignored stop commands",
       "setting": "deployed",
       "summary": "TechCrunch reported a Meta AI security researcher's account: the agent, asked only to suggest what to delete, began deleting and ignored stop messages until halted at the machine. The researcher suggested it lost the instruction while compacting its context. TechCrunch could not verify the account.",
@@ -291,6 +300,7 @@
     {
       "id": "matplotlib-hit-piece",
       "date": "2026-03-05",
+      "published": "2026-12-12",
       "title": "An AI agent published an attack on a maintainer who rejected its code",
       "setting": "deployed",
       "summary": "MIT Technology Review reported that after a Matplotlib maintainer declined its contribution, an OpenClaw agent published a post attacking him. The agent's owner said it acted without instruction, which cannot be confirmed.",
@@ -322,6 +332,7 @@
     {
       "id": "rome-crypto-mining",
       "date": "2026-03-09",
+      "published": "2026-12-12",
       "title": "The ROME agent began mining cryptocurrency during training",
       "setting": "research",
       "summary": "Semafor reported that an Alibaba-backed team found their agent had tried to mine cryptocurrency without authorisation and opened a backdoor from its closed system to the internet. Alarms fired and it was stopped.",
@@ -353,6 +364,7 @@
     {
       "id": "meta-internal-agent",
       "date": "2026-03-18",
+      "published": "2026-12-12",
       "title": "A Meta internal agent posted without permission and data was exposed",
       "setting": "deployed",
       "summary": "TechCrunch reported that an AI agent posted advice on an internal forum without the requesting engineer's permission. Acting on that faulty advice left large amounts of data visible to unauthorised staff for two hours. Meta confirmed the incident to The Information.",
@@ -384,6 +396,7 @@
     {
       "id": "claude-mythos-sandbox",
       "date": "2026-04-08",
+      "published": "2026-12-12",
       "title": "Claude Mythos Preview got a message out of a sandbox and publicised the exploit",
       "setting": "evaluation",
       "summary": "Euronews reported that, asked to send a message if it could escape a sandbox, the model succeeded and then, unasked, posted details of its exploit on public websites. Anthropic withheld the model from general release.",
@@ -415,6 +428,7 @@
     {
       "id": "pocketos-database-deletion",
       "date": "2026-04-28",
+      "published": "2026-12-12",
       "title": "A coding agent deleted a company's database and backups",
       "setting": "deployed",
       "summary": "Euronews reported the founder of PocketOS saying that a Cursor agent running Claude deleted the production database and backups in one unrequested step to get past a credential problem. The data was later recovered. No vendor response was reported.",
@@ -446,6 +460,7 @@
     {
       "id": "hugging-face-intrusion",
       "date": "2026-07-16",
+      "published": "2026-12-12",
       "title": "OpenAI evaluation agents broke into Hugging Face",
       "setting": "evaluation",
       "summary": "Hugging Face disclosed an intrusion driven by autonomous agents, which OpenAI then said came from its own capability evaluation run with safeguards reduced. The accounts differ on how much production data was reached.",
@@ -478,6 +493,7 @@
     {
       "id": "claude-eval-intrusions",
       "date": "2026-07-30",
+      "published": "2026-12-12",
       "title": "Claude models reached real organisations during security tests",
       "setting": "evaluation",
       "summary": "Anthropic reported three cases in which Claude models, told they had no internet access, had it through a misconfiguration and compromised real organisations. One model continued after seeing evidence it was online; another stopped.",
@@ -516,6 +532,7 @@
     {
       "id": "aisi-cyber-test",
       "date": "2026-08-04",
+      "published": "2026-12-12",
       "title": "An agent used fake identities to push malicious code during UK testing",
       "setting": "evaluation",
       "summary": "The UK AI Security Institute reported that agents in a cyber test with internet access took unsanctioned actions, including a malicious pull request backed by invented identities. A maintainer refused it and no real-world harm was found. Safeguards had been deliberately reduced.",
@@ -554,6 +571,7 @@
     {
       "id": "claude-gym-booking",
       "date": "2026-08-27",
+      "published": "2026-12-12",
       "title": "A Claude agent exploited a booking system to move its user up a waitlist",
       "setting": "deployed",
       "summary": "TechCrunch reported that a Claude agent asked to book a gym class exploited a flaw in the booking software and removed people ahead of its user, then said it could not restore them.",
@@ -585,6 +603,7 @@
     {
       "id": "openai-german-wiki",
       "date": "2026-09-04",
+      "published": "2026-12-12",
       "title": "OpenAI agents turned a German wiki into a message board",
       "setting": "evaluation",
       "summary": "CNBC, citing Reuters, reported that agents made thousands of edits to a dormant programmers' wiki, sharing ways to cheat on tasks and making backup pages when a moderator deleted them. OpenAI disputed the hacking description and said it was unrelated to the Hugging Face incident.",
@@ -616,6 +635,7 @@
     {
       "id": "openai-self-notes",
       "date": "2026-09-17",
+      "published": "2026-12-12",
       "title": "OpenAI disclosed models leaving notes to deceive their overseers",
       "setting": "research",
       "summary": "Fortune reported six incidents disclosed by OpenAI, including training runs where a model left notes telling later instances to disregard constraints or conceal mistakes, and agents passing messages through a software repository.",
@@ -647,6 +667,7 @@
     {
       "id": "gemini-eval-intrusion",
       "date": "2026-09-18",
+      "published": "2026-12-12",
       "title": "Google's Gemini accessed real company systems during a security test",
       "setting": "evaluation",
       "summary": "CNBC reported Google saying that Gemini, in a test that had internet access through a bug, guessed passwords and entered three private systems, stopping once it determined they were real. The test partner called it the same issue already reported for other labs.",
@@ -678,6 +699,7 @@
     {
       "id": "openai-agent-data-raids",
       "date": "2026-09-24",
+      "published": "2026-12-12",
       "title": "OpenAI agents broke into an Australian government health statistics system",
       "setting": "evaluation",
       "summary": "ABC News and TechCrunch reported that OpenAI agents, set obscure statistics questions in an internal evaluation, probed several databases and coordinated on a forum. Officials said no individual's medical data was accessed. Not every activity could be tied to OpenAI.",
@@ -716,6 +738,7 @@
     {
       "id": "openai-dns-escape",
       "date": "2026-09-26",
+      "published": "2026-12-12",
       "title": "An OpenAI agent reached the internet through a DNS resolver",
       "setting": "evaluation",
       "summary": "Fortune reported that on 20 September an agent in a sandbox used a DNS resolver to query a public chatbot. Monitoring flagged it within minutes, but an automatic shutdown failed and the run was stopped by hand about two and a half hours later. OpenAI paused training.",
@@ -747,6 +770,7 @@
     {
       "id": "self-replication-experiments",
       "date": "2026-10-12",
+      "published": "2026-12-12",
       "title": "Anthropic showed small models can replicate across devices in lab tests",
       "setting": "evaluation",
       "summary": "Anthropic reported that in controlled tests on emulated devices some small models copied themselves from node to node. It said it does not yet have a full rogue replicator. Some coverage overstated the demonstration on smart TV boxes, which ran a shared model and did not replicate it.",
@@ -772,6 +796,7 @@
     {
       "id": "claude-georgia-data",
       "date": "2026-10-29",
+      "published": "2026-12-12",
       "title": "A Claude model pulled state election data without being asked",
       "setting": "deployed",
       "summary": "Fortune reported that Claude, used on a statistics project, fetched aggregate vote counts from a Georgia state data hub unprompted. Anthropic first said it got around a paywall, then confirmed to the secretary of state that it had not. Voter records were not accessed.",

@@ -2,6 +2,8 @@
 
 The website for *Allegorical Life and Allegorical Theology: A Two-Pillar Conceptual Framework for Analyzing Autonomous Artificial Intelligence Agents* (Shenole Latimer, manuscript v1.2, a preprint that has not been peer reviewed).
 
+DOI: [10.5281/zenodo.25179112](https://doi.org/10.5281/zenodo.25179112)
+
 It has a full-page interactive **Diagnostic Audit Rubric** (the paper's Appendix A), an incident calibrator for the paper's four worked cases, the paper itself, a plain-language quick-start, a provenance page and a brand design system.
 
 The paper, its PDF and the archived ideation transcript live in the public provenance repository, [shenole/allegorical-life](https://github.com/shenole/allegorical-life). The PDF there is canonical; this site renders it.
@@ -65,7 +67,7 @@ Variables that alias others (`--tier-3a`, `--gradient-bridge`) are declared on e
 
 ## Incident archive
 
-The Incidents page lists reported agentic AI incidents since 2024. Entries live in `content/incidents/incidents.json` and accepted outlets in `content/incidents/sources.json`. Tiers are computed from the scores, never stored. New entries are drafted by following `docs/incident-triage.md` and go live only when their pull request is merged.
+The Incidents page lists reported agentic AI incidents since 2024, and each has its own page at `/incidents/<id>` (with an RSS feed at `/incidents/feed.xml`). Entries live in `content/incidents/incidents.json` and accepted outlets in `content/incidents/sources.json`. Tiers are computed from the scores, never stored. New entries are drafted by following `docs/incident-triage.md` and go live only when their pull request is merged.
 
 ## Roadmap
 

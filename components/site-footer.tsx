@@ -17,6 +17,16 @@ export function SiteFooter() {
             owed moral status; responsibility stays with the people and organizations who build and
             deploy them.
           </p>
+          <p>
+            DOI:{" "}
+            <a
+              className="break-all underline underline-offset-4"
+              href={SITE.paperDoiUrl}
+              rel="noopener noreferrer"
+            >
+              {SITE.paperDoi}
+            </a>
+          </p>
         </div>
         <ul className="space-y-1.5 md:text-right">
           <li>

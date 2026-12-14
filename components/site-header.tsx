@@ -18,6 +18,7 @@ import { cn } from "@/lib/utils";
 
 function isActive(pathname: string, href: string) {
   if (href === "/" || href === "/rubric") return pathname === href;
+  if (href === "/rubric/compare" && pathname.startsWith("/incidents/")) return true;
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 

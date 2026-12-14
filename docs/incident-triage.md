@@ -20,6 +20,9 @@ Events where an AI system acted on its own: escaped limits, deceived overseers, 
 - Attribute claims ("Fortune reported..."). Include disputes, denials and limits of the finding.
 - One entry per event. Add follow-up coverage to the existing entry's `sources`.
 - `date` is the date of the earliest cited source.
+- `published` is the day the entry is added. Set `updated` when you later change an entry in substance.
+- `id` becomes the entry's address, `/incidents/<id>`. Never change it once published.
+- `title` is the page's headline and search title; the summary's opening is its search description.
 
 ## Scoring
 

@@ -4,19 +4,27 @@ import { Suspense } from "react";
 
 import { pageMetadata } from "@/lib/seo";
 import { IncidentArchive } from "@/components/incidents/incident-archive";
+import { JsonLd } from "@/components/json-ld";
 import { CompareTool } from "@/components/rubric/compare-tool";
 import { LAST_REVIEWED, getIncidents } from "@/lib/incidents/incidents";
+import { FEED_ALTERNATES, archiveJsonLd } from "@/lib/incidents/seo";
 
-export const metadata: Metadata = pageMetadata({
+const base = pageMetadata({
   path: "/rubric/compare",
   title: "Agentic AI incidents and case calibrator",
   description:
     "An archive of reported agentic AI incidents since 2024, and four worked cases scored side by side to show what moves a system between governance tiers.",
 });
 
+export const metadata: Metadata = {
+  ...base,
+  alternates: { ...base.alternates, types: FEED_ALTERNATES },
+};
+
 export default function ComparePage() {
   return (
     <main className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
+      <JsonLd data={archiveJsonLd()} />
       <header className="mb-8 max-w-3xl space-y-4">
         <p className="text-sm font-medium tracking-wide text-muted-foreground uppercase">
           Table A4 · Worked cases

@@ -56,10 +56,10 @@ export function pageMetadata({
 }
 
 const PERSON_ID = `${SITE.url}/about#author`;
-const WEBSITE_ID = `${SITE.url}/#website`;
+export const WEBSITE_ID = `${SITE.url}/#website`;
 const PAPER_ID = `${SITE.url}/paper#article`;
 
-const PERSON_REF = { "@id": PERSON_ID };
+export const PERSON_REF = { "@id": PERSON_ID };
 
 export function siteJsonLd() {
   return {
@@ -112,7 +112,8 @@ export function paperJsonLd() {
       encodingFormat: "application/pdf",
       contentUrl: absoluteUrl(PAPER_PDF_URL),
     },
-    sameAs: SITE.repo,
+    identifier: { "@type": "PropertyValue", propertyID: "DOI", value: SITE.paperDoi },
+    sameAs: [SITE.paperDoiUrl, SITE.repo],
   };
 }
 
