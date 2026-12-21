@@ -8,6 +8,13 @@ const nextConfig: NextConfig = {
   redirects: async () => [
     { source: "/incidents", destination: "/rubric/compare#archive", permanent: false },
   ],
+  // Superseded paper PDFs stay downloadable for old links but leave search results.
+  headers: async () => [
+    {
+      source: "/paper/allegorical-life-and-allegorical-theology-conceptual-framework-v1.2.pdf",
+      headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+    },
+  ],
   turbopack: {
     rules: {
       "*.css": {

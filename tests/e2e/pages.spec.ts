@@ -268,3 +268,10 @@ test("a v1.2 comparison link stays v1.2 until switched", async ({ page }) => {
   await page.getByRole("button", { name: "Switch to v1.3.1" }).click();
   await expect(page.getByText("Depth (experimental):")).toHaveCount(4);
 });
+
+test("the superseded v1.2 PDF still downloads but is kept out of search", async ({ request }) => {
+  const old = "/paper/allegorical-life-and-allegorical-theology-conceptual-framework-v1.2.pdf";
+  const res = await request.get(old);
+  expect(res.status()).toBe(200);
+  expect(res.headers()["x-robots-tag"]).toBe("noindex");
+});

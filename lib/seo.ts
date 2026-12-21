@@ -4,6 +4,7 @@
  */
 import type { Metadata } from "next";
 
+import source from "@/content/v1.3.1/SOURCE.json";
 import { PAPER_PDF_URL, getAbstract, getKeywords } from "@/lib/paper";
 import { SITE } from "@/lib/site";
 
@@ -11,6 +12,8 @@ export const PORTRAIT_PATH = "/img/shenole-latimer-2027promo01.jpg";
 
 /** Month precision, matching the manuscript's "December 2026". */
 export const PAPER_PUBLISHED = "2026-12";
+/** The day the current version was synced into the site. */
+export const PAPER_MODIFIED = source.syncedAt.slice(0, 10);
 
 const OG_IMAGE = {
   url: "/opengraph-image",
@@ -101,6 +104,7 @@ export function paperJsonLd() {
     keywords: getKeywords(),
     author: PERSON_REF,
     datePublished: PAPER_PUBLISHED,
+    dateModified: PAPER_MODIFIED,
     version: SITE.paperVersion,
     creativeWorkStatus: "Preprint, not peer reviewed",
     inLanguage: "en",

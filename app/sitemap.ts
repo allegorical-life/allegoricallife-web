@@ -1,18 +1,17 @@
 import type { MetadataRoute } from "next";
 
-import source from "@/content/v1.3.1/SOURCE.json";
 import { LAST_REVIEWED, getIncidents, incidentPath } from "@/lib/incidents/incidents";
 import { PAPER_PDF_URL } from "@/lib/paper";
-import { absoluteUrl } from "@/lib/seo";
+import { PAPER_MODIFIED, absoluteUrl } from "@/lib/seo";
 import { NAV } from "@/lib/site";
 
 /** Dates are listed only where the content records one. */
-const PAPER_SYNCED = source.syncedAt.slice(0, 10);
 const LAST_MODIFIED: Record<string, string> = {
-  "/paper": PAPER_SYNCED,
-  "/quick-start": PAPER_SYNCED,
+  "/rubric": PAPER_MODIFIED,
+  "/paper": PAPER_MODIFIED,
+  "/quick-start": PAPER_MODIFIED,
   "/rubric/compare": LAST_REVIEWED,
-  [PAPER_PDF_URL]: PAPER_SYNCED,
+  [PAPER_PDF_URL]: PAPER_MODIFIED,
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {

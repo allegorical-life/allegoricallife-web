@@ -32,10 +32,16 @@ export default function OpenGraphImage() {
             A conceptual framework for AI agents
           </div>
           <div style={{ fontSize: 88, fontWeight: 700, lineHeight: 1.05, display: "flex", flexWrap: "wrap" }}>
-            <span>Allegorical&nbsp;</span>
-            <span style={{ color: "#0B7A5F" }}>Life</span>
-            <span>&nbsp;&amp;&nbsp;</span>
-            <span style={{ color: "#5B21B6" }}>Theology</span>
+            {/* Two whole halves, so the title breaks between them. */}
+            <div style={{ display: "flex" }}>
+              <span>Allegorical&nbsp;</span>
+              <span style={{ color: "#0B7A5F" }}>Life</span>
+              <span>&nbsp;&amp;&nbsp;</span>
+            </div>
+            <div style={{ display: "flex" }}>
+              <span>Allegorical&nbsp;</span>
+              <span style={{ color: "#5B21B6" }}>Theology</span>
+            </div>
           </div>
           <div style={{ fontSize: 36, color: "#52525B" }}>
             Two questions: how could it spread, and how does it stand toward its makers&apos; intent?
