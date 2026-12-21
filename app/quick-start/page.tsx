@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/quick-start",
   title: "AI agent governance quick-start",
   description:
-    "A plain-language overview for policymakers, security leaders and practitioners: two questions to ask about any AI agent, a practical test and five governance tiers.",
+    "A plain-language overview for policymakers, security leaders and practitioners: two questions to ask about any AI agent, a practical test, five governance tiers and an optional depth axis.",
   type: "article",
 });
 
