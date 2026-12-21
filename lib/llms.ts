@@ -10,6 +10,7 @@ const SUMMARIES: Record<(typeof NAV)[number]["href"], string> = {
   "/rubric/compare": "The paper's four worked cases, and an archive of reported agentic AI incidents since 2024.",
   "/paper": "The full paper, with a PDF download.",
   "/quick-start": "Plain-language overview for policymakers and practitioners.",
+  "/developers": "Open-source tools for scoring on the rubric: a scoring package, a command-line tool and a planned GitHub Action (coming soon).",
   "/provenance": "How the framework was developed, including the AI assistance used.",
   "/about": `Biography of the author, ${SITE.author}.`,
 };

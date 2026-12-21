@@ -25,6 +25,7 @@ export const NAV = [
   { href: "/rubric/compare", label: "Incidents" },
   { href: "/paper", label: "Paper" },
   { href: "/quick-start", label: "Quick-Start" },
+  { href: "/developers", label: "Developers" },
   { href: "/provenance", label: "Provenance" },
   { href: "/about", label: "About" },
 ] as const;

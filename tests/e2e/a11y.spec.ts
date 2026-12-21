@@ -11,6 +11,7 @@ const ROUTES = [
   "/incidents/sakana-ai-scientist",
   "/paper",
   "/quick-start",
+  "/developers",
   "/provenance",
   "/about",
   "/design-system",
