@@ -97,7 +97,9 @@ describe("rubric versions", () => {
 
 describe("archived incidents", () => {
   it("stay labeled v1.2, without depth, and link to v1.2", () => {
-    for (const incident of getIncidents()) {
+    const earlier = getIncidents().filter((i) => i.published < "2026-12-21");
+    expect(earlier).toHaveLength(25);
+    for (const incident of earlier) {
       expect(incident.rubricVersion).toBe("1.2");
       expect(incident.depth).toBeNull();
       expect(rubricHref(incident).startsWith("/rubric?v=1.2&s=")).toBe(true);
