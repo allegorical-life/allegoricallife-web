@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 import { formatDate, getIncident, getIncidents } from "@/lib/incidents/incidents";
-import { getTier } from "@/lib/rubric/rubric";
+import { getTier } from "@allegoricallife/rubric";
 
 export const alt = "An entry in the Allegorical Life archive of agentic AI incidents";
 export const size = { width: 1200, height: 630 };

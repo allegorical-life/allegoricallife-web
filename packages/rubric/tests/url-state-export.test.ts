@@ -1,17 +1,20 @@
 import { describe, expect, it } from "vitest";
 
-import { buildSnapshotJson, buildSnapshotMarkdown, SNAPSHOT_SCHEMA } from "@/lib/rubric/export";
-import { PRESETS } from "@/lib/rubric/presets";
-import { DIMENSIONS, RUBRIC } from "@/lib/rubric/rubric";
-import { emptyScores } from "@/lib/rubric/score";
 import {
   buildQuery,
+  buildSnapshotJson,
+  buildSnapshotMarkdown,
   decodeScores,
+  DIMENSIONS,
+  emptyScores,
   encodeScores,
   LABEL_MAX,
   parseState,
+  PRESETS,
+  RUBRIC,
   sanitizeLabel,
-} from "@/lib/rubric/url-state";
+  SNAPSHOT_SCHEMA,
+} from "../src/index";
 
 describe("rubric data", () => {
   it("has 10 dimensions: 5 horizontal then 5 vertical, 4 levels each", () => {

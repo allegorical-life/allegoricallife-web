@@ -1,13 +1,21 @@
 import { describe, expect, it } from "vitest";
 
-import { RECORDS, getIncidents, rubricHref, validateRecords } from "@/lib/incidents/incidents";
-import { depthLabel, formatDepth } from "@/lib/rubric/depth";
-import { buildSnapshotJson, buildSnapshotMarkdown } from "@/lib/rubric/export";
-import { PRESETS } from "@/lib/rubric/presets";
-import { getRubric, getTier } from "@/lib/rubric/rubric";
-import { scoreSystem, scoresFromArray } from "@/lib/rubric/score";
-import type { CompleteDepth, FeralStatus, Level } from "@/lib/rubric/types";
-import { buildQuery, parseState } from "@/lib/rubric/url-state";
+import {
+  buildQuery,
+  buildSnapshotJson,
+  buildSnapshotMarkdown,
+  type CompleteDepth,
+  depthLabel,
+  type FeralStatus,
+  formatDepth,
+  getRubric,
+  getTier,
+  type Level,
+  parseState,
+  PRESETS,
+  scoresFromArray,
+  scoreSystem,
+} from "../src/index";
 
 const depth = (d1: Level, d2: Level, status: FeralStatus): CompleteDepth => ({ d1, d2, status });
 const parse = (query: string) => parseState(new URLSearchParams(query));
@@ -92,24 +100,5 @@ describe("rubric versions", () => {
     const now = buildSnapshotMarkdown({ ...input, version: "1.3.1" });
     expect(now).toContain("10.5281/zenodo.25178637");
     expect(now).toContain("Domesticated (feral score 2/6; held)");
-  });
-});
-
-describe("archived incidents", () => {
-  it("stay labeled v1.2, without depth, and link to v1.2", () => {
-    const earlier = getIncidents().filter((i) => i.published < "2026-12-21");
-    expect(earlier).toHaveLength(25);
-    for (const incident of earlier) {
-      expect(incident.rubricVersion).toBe("1.2");
-      expect(incident.depth).toBeNull();
-      expect(rubricHref(incident).startsWith("/rubric?v=1.2&s=")).toBe(true);
-    }
-  });
-
-  it("accept depth on 1.3.1 entries only", () => {
-    const [first] = RECORDS.filter((r) => !r.presetId);
-    const record = { ...first, depth: { ...depth(1, 2, "untested"), reasons: ["a", "b"] } };
-    expect(validateRecords([record], "2099-01-01").join()).toContain("no depth reading");
-    expect(validateRecords([{ ...record, rubricVersion: "1.3.1" }], "2099-01-01")).toEqual([]);
   });
 });

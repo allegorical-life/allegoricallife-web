@@ -1,16 +1,16 @@
 import { describe, expect, it } from "vitest";
 
-import { PRESETS } from "@/lib/rubric/presets";
 import {
   answeredCount,
   emptyScores,
   isComplete,
-  scoreSystem,
+  type Level,
+  PRESETS,
   scoresFromArray,
+  scoreSystem,
   tierFromTotals,
   totals,
-} from "@/lib/rubric/score";
-import type { Level } from "@/lib/rubric/types";
+} from "../src/index";
 
 /** Ten scores in H1..H5, V1..V5 order. */
 const s = (...v: number[]) => scoresFromArray(v as Level[]);

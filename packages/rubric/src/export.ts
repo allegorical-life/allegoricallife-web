@@ -3,7 +3,7 @@ import { CURRENT_VERSION, DEPTH, getCitation, getDimension, getTier, RUBRIC } fr
 import { scoreSystem } from "./score";
 import type { CompleteScores, DepthState, DimensionId, Level, RubricVersion, ScoringMode } from "./types";
 import { DIMENSION_IDS } from "./types";
-import { SITE } from "@/lib/site";
+import { PAPER } from "./citation";
 
 export interface SnapshotInput {
   scores: CompleteScores;
@@ -24,7 +24,7 @@ function levelLabel(value: Level): string {
   return RUBRIC.levels[value].label;
 }
 
-/** Machine-readable snapshot (stable shape; see `content/v1.3.1/` schema notes). */
+/** Machine-readable snapshot (stable shape; see the package README). */
 export function buildSnapshotJson(input: SnapshotInput) {
   const result = scoreSystem(input.scores);
   const version = input.version ?? CURRENT_VERSION;
@@ -163,7 +163,7 @@ export function buildSnapshotMarkdown(input: SnapshotInput): string {
   lines.push("---");
   lines.push("");
   lines.push(
-    `Source: ${SITE.author}, *${SITE.paperTitle}*, manuscript v${version} (preprint, not peer reviewed). ${getCitation(version).url} · ${SITE.url}`,
+    `Source: ${PAPER.author}, *${PAPER.title}*, manuscript v${version} (preprint, not peer reviewed). ${getCitation(version).url} · ${PAPER.siteUrl}`,
   );
   lines.push("");
   return lines.join("\n");

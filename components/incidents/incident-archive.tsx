@@ -14,7 +14,7 @@ import {
   incidentPath,
   type Incident,
 } from "@/lib/incidents/incidents";
-import { TIER_ORDER, getTier } from "@/lib/rubric/rubric";
+import { getTier, TIER_ORDER } from "@allegoricallife/rubric";
 import { SITE } from "@/lib/site";
 
 const PAGE_SIZE = 5;

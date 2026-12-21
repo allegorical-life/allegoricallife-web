@@ -2,9 +2,7 @@
 
 import { useState } from "react";
 
-import { isDepthEmpty } from "@/lib/rubric/depth";
-import { DEPTH } from "@/lib/rubric/rubric";
-import type { DepthState, FeralStatus } from "@/lib/rubric/types";
+import { DEPTH, type DepthState, type FeralStatus, isDepthEmpty } from "@allegoricallife/rubric";
 
 import { DimensionCard } from "./dimension-card";
 

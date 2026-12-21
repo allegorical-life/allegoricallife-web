@@ -2,8 +2,7 @@ import Link from "next/link";
 
 import { TierBadge } from "@/components/rubric/tier-badge";
 import { formatDate, rubricHref, type Incident } from "@/lib/incidents/incidents";
-import { formatDepth } from "@/lib/rubric/depth";
-import { DIMENSIONS, getTier } from "@/lib/rubric/rubric";
+import { DIMENSIONS, formatDepth, getTier } from "@allegoricallife/rubric";
 import { SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 

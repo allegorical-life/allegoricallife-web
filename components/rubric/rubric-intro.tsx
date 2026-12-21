@@ -1,5 +1,4 @@
-import { CURRENT_VERSION, RUBRIC } from "@/lib/rubric/rubric";
-import type { RubricVersion } from "@/lib/rubric/types";
+import { CURRENT_VERSION, RUBRIC, type RubricVersion } from "@allegoricallife/rubric";
 
 import { HowScoringWorks } from "./how-scoring-works";
 

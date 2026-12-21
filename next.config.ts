@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // The rubric package ships TypeScript source inside this workspace.
+  transpilePackages: ["@allegoricallife/rubric"],
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,

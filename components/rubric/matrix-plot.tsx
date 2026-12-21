@@ -2,9 +2,7 @@
 
 import { useId } from "react";
 
-import { getTier } from "@/lib/rubric/rubric";
-import { tierFromTotals } from "@/lib/rubric/score";
-import type { TierId } from "@/lib/rubric/types";
+import { getTier, tierFromTotals, type TierId } from "@allegoricallife/rubric";
 import { cn } from "@/lib/utils";
 
 import { TIER_STYLES } from "./tier-styles";

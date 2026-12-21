@@ -3,8 +3,7 @@
 import { RadioGroup as RadioGroupPrimitive } from "radix-ui";
 import { useId } from "react";
 
-import { RUBRIC } from "@/lib/rubric/rubric";
-import type { DepthDimension, Dimension, Level } from "@/lib/rubric/types";
+import { type DepthDimension, type Dimension, type Level, RUBRIC } from "@allegoricallife/rubric";
 import { cn } from "@/lib/utils";
 
 interface DimensionCardProps {

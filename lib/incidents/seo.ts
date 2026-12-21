@@ -8,7 +8,7 @@ import {
   incidentPath,
   type Incident,
 } from "@/lib/incidents/incidents";
-import { getTier } from "@/lib/rubric/rubric";
+import { getTier } from "@allegoricallife/rubric";
 import { PERSON_REF, WEBSITE_ID, absoluteUrl } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 

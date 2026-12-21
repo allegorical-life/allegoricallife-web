@@ -4,7 +4,7 @@ import { BridgeBar } from "@/components/brand/bridge-bar";
 import { TierBadge, TierChip } from "@/components/rubric/tier-badge";
 import { TierCard } from "@/components/rubric/tier-card";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { TIER_ORDER } from "@/lib/rubric/rubric";
+import { TIER_ORDER } from "@allegoricallife/rubric";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {

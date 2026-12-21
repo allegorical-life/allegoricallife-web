@@ -26,7 +26,7 @@ Events where an AI system acted on its own: escaped limits, deceived overseers, 
 
 ## Scoring
 
-- Score all ten dimensions (H1 to H5, then V1 to V5) against the level text in `content/v1.3.1/rubric.json`, with one short reason each.
+- Score all ten dimensions (H1 to H5, then V1 to V5) against the level text in `packages/rubric/src/data/rubric-v1.3.1.json`, with one short reason each.
 - Set `rubricVersion` to `"1.3.1"`. Entries scored under `"1.2"` keep that version; do not relabel them.
 - The depth axis is optional and experimental. To record it, add `depth`: `d1` and `d2` (0 to 3, against the `depth` block of the same file), `status` (`held`, `untested`, `failed-test` or `failed-field`) and `reasons` (one for D1, one for D2). It is read as an incident review and never changes the tier.
 - Cues about being watched, evaluated or trained count only under V3: do not score them on D2, and a test that changes only such cues leaves `status` at `untested`.
