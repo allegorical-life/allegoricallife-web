@@ -4,14 +4,14 @@ import { join } from "node:path";
 import GithubSlugger from "github-slugger";
 
 /**
- * The paper's Markdown lives in content/v1.2/paper.md (synced from the
+ * The paper's Markdown lives in content/v1.3.1/paper.md (synced from the
  * provenance repo by scripts/sync-paper.mjs). It is read at build time.
  */
-const PAPER_PATH = join(process.cwd(), "content", "v1.2", "paper.md");
+const PAPER_PATH = join(process.cwd(), "content", "v1.3.1", "paper.md");
 const QUICK_START_HEADING = "## Policy and Practitioner Quick-Start";
 
 export const PAPER_PDF_URL =
-  "/paper/allegorical-life-and-allegorical-theology-conceptual-framework-v1.2.pdf";
+  "/paper/allegorical-life-and-allegorical-theology-conceptual-framework-v1.3.1.pdf";
 
 function readPaper(): string {
   return readFileSync(PAPER_PATH, "utf8").replace(/\r\n/g, "\n");

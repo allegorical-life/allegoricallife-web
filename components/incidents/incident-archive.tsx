@@ -188,7 +188,10 @@ function Card({ incident }: { incident: Incident }) {
       <p className="max-w-3xl text-sm leading-6">{incident.summary}</p>
       <p className="flex flex-wrap items-center gap-2">
         <TierBadge tier={result.tier} size="sm" />
-        <span className="text-sm font-medium">{getTier(result.tier).name}</span>
+        <span className="text-sm font-medium">
+          {getTier(result.tier, incident.rubricVersion).name}
+        </span>
+        <span className="text-xs text-muted-foreground">Rubric v{incident.rubricVersion}</span>
       </p>
     </article>
   );

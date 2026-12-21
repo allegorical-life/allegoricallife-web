@@ -1,4 +1,6 @@
 export type Level = 0 | 1 | 2 | 3;
+/** Rubric versions that links and archived scores can still name. */
+export type RubricVersion = "1.2" | "1.3.1";
 export type Axis = "horizontal" | "vertical";
 export type TierId = "1" | "2" | "3A" | "3B" | "4";
 
@@ -53,6 +55,40 @@ export interface FloorRuleDef {
   dimension: DimensionId;
   minimumTier: "3A" | "3B";
   text: string;
+}
+
+export type DepthId = "D1" | "D2";
+export type FeralStatus = "held" | "untested" | "failed-test" | "failed-field";
+export type DepthLabel = "domesticated" | "unverified" | "caged" | "tamed" | "feral";
+export type ScoringMode = "design" | "audit" | "incident";
+
+/** A (possibly incomplete) depth-axis reading. It never affects the tier. */
+export interface DepthState {
+  d1: Level | null;
+  d2: Level | null;
+  status: FeralStatus | null;
+}
+export type CompleteDepth = { [K in keyof DepthState]: NonNullable<DepthState[K]> };
+
+export interface DepthDimension {
+  id: DepthId;
+  axis: "depth";
+  number: number;
+  name: string;
+  question: string;
+  levels: [string, string, string, string];
+}
+
+export interface DepthData {
+  name: string;
+  subtitle: string;
+  plain: string;
+  note: string;
+  watchingNote: string;
+  dimensions: DepthDimension[];
+  statuses: { id: FeralStatus; code: string; label: string; definition: string }[];
+  labels: Record<DepthLabel, { label: string; definition: string }>;
+  modes: { id: ScoringMode; code: string; label: string; definition: string }[];
 }
 
 export interface RubricData {

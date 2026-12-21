@@ -1,6 +1,7 @@
-import { getTier, RUBRIC } from "@/lib/rubric/rubric";
+import { formatDepth, getMode, isDepthComplete } from "@/lib/rubric/depth";
+import { DEPTH, getCitation, getTier, RUBRIC } from "@/lib/rubric/rubric";
 import { scoreSystem } from "@/lib/rubric/score";
-import type { CompleteScores } from "@/lib/rubric/types";
+import type { CompleteScores, DepthState, RubricVersion, ScoringMode } from "@/lib/rubric/types";
 import { SITE } from "@/lib/site";
 
 interface PrintSnapshotProps {
@@ -8,6 +9,9 @@ interface PrintSnapshotProps {
   label: string;
   link: string;
   generatedAt: string;
+  version: RubricVersion;
+  depth: DepthState;
+  mode: ScoringMode | null;
 }
 
 /**
@@ -15,9 +19,18 @@ interface PrintSnapshotProps {
  * (the interactive UI is hidden with `print:hidden`). Plain black-on-white
  * with explicit text for every score, so it survives grayscale printing.
  */
-export function PrintSnapshot({ scores, label, link, generatedAt }: PrintSnapshotProps) {
+export function PrintSnapshot({
+  scores,
+  label,
+  link,
+  generatedAt,
+  version,
+  depth,
+  mode,
+}: PrintSnapshotProps) {
   const result = scoreSystem(scores);
-  const tier = getTier(result.tier);
+  const tier = getTier(result.tier, version);
+  const depthReading = version !== "1.2" && isDepthComplete(depth) ? depth : null;
   const triggered = result.floorRules.filter((r) => r.triggered);
 
   return (
@@ -28,8 +41,9 @@ export function PrintSnapshot({ scores, label, link, generatedAt }: PrintSnapsho
           {label || "Untitled system"}
         </h1>
         <p className="mt-1 text-[9pt]">
-          Generated {generatedAt} · Rubric v{RUBRIC.version} (Allegorical Life &amp; Allegorical
+          Generated {generatedAt} · Rubric v{version} (Allegorical Life &amp; Allegorical
           Theology, Appendix A)
+          {mode && version !== "1.2" ? ` · ${getMode(mode).label}` : null}
         </p>
       </header>
 
@@ -55,7 +69,7 @@ export function PrintSnapshot({ scores, label, link, generatedAt }: PrintSnapsho
             <tr>
               <th className="border border-black p-1 text-left">Tier by totals</th>
               <td className="border border-black p-1">
-                {getTier(result.tierByTotals).label}: {getTier(result.tierByTotals).name}
+                {getTier(result.tierByTotals, version).label}: {getTier(result.tierByTotals, version).name}
               </td>
             </tr>
           </tbody>
@@ -75,6 +89,13 @@ export function PrintSnapshot({ scores, label, link, generatedAt }: PrintSnapsho
           <strong>First-line response: </strong>
           {tier.response}
         </p>
+        {depthReading ? (
+          <p className="mt-1 text-[10pt]">
+            <strong>Depth (experimental; does not change the tier): </strong>
+            {formatDepth(depthReading)}. {DEPTH.dimensions[0].name} (D1) {depthReading.d1};{" "}
+            {DEPTH.dimensions[1].name} (D2) {depthReading.d2}.
+          </p>
+        ) : null}
       </section>
 
       {(["horizontal", "vertical"] as const).map((axis) => (
@@ -112,8 +133,8 @@ export function PrintSnapshot({ scores, label, link, generatedAt }: PrintSnapsho
       <footer className="mt-4 border-t border-black pt-2 text-[8pt]">
         <p>Reopen this exact scoring: {link}</p>
         <p>
-          Source: {SITE.author}, {SITE.paperTitle}, manuscript v{SITE.paperVersion} (preprint, not
-          peer reviewed). {SITE.paperDoiUrl} · {SITE.url}
+          Source: {SITE.author}, {SITE.paperTitle}, manuscript v{version} (preprint, not
+          peer reviewed). {getCitation(version).url} · {SITE.url}
         </p>
       </footer>
     </article>

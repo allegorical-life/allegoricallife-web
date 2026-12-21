@@ -1,0 +1,20 @@
+{
+  "canonicalRepository": "https://github.com/shenole/allegorical-life",
+  "note": "The PDF in the canonical repository is the canonical version; the Markdown is a rendering of it. Re-run `pnpm sync:paper` after the paper changes.",
+  "paperVersion": "1.3.1",
+  "syncedAt": "2026-12-21T20:05:32.930Z",
+  "files": {
+    "markdown": {
+      "source": "paper/allegorical-life-and-allegorical-theology-conceptual-framework.md",
+      "copiedTo": "content/v1.3.1/paper.md",
+      "bytes": 110361,
+      "sha256": "6560422b23b732f0771d00c0952ef93000f4d86922df35a93cecea5711473523"
+    },
+    "pdf": {
+      "source": "paper/allegorical-life-and-allegorical-theology-conceptual-framework.pdf",
+      "copiedTo": "public/paper/allegorical-life-and-allegorical-theology-conceptual-framework-v1.3.1.pdf",
+      "bytes": 172468,
+      "sha256": "96c055747c96e123943a1cd08982a1d086b4c4728c6085b72176d2422037c5ee"
+    }
+  }
+}

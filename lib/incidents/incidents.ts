@@ -1,15 +1,19 @@
 import data from "@/content/incidents/incidents.json";
 import allowed from "@/content/incidents/sources.json";
 import { PRESETS, getPreset } from "@/lib/rubric/presets";
-import { RUBRIC } from "@/lib/rubric/rubric";
+import { isDepthComplete } from "@/lib/rubric/depth";
+import { DEPTH, isSupportedVersion } from "@/lib/rubric/rubric";
 import { scoreSystem } from "@/lib/rubric/score";
-import type { CompleteScores, ScoreResult } from "@/lib/rubric/types";
+import type { CompleteDepth, CompleteScores, RubricVersion, ScoreResult } from "@/lib/rubric/types";
 import { DIMENSION_IDS } from "@/lib/rubric/types";
-import { decodeScores, encodeScores } from "@/lib/rubric/url-state";
+import { buildQuery, decodeScores } from "@/lib/rubric/url-state";
 
 export const SETTINGS = ["deployed", "evaluation", "research"] as const;
 export type Setting = (typeof SETTINGS)[number];
 export type Confidence = "low" | "medium" | "high";
+
+/** A depth reading with one reason each for D1 and D2. Entries scored under 1.3.1 or later only. */
+export type IncidentDepth = CompleteDepth & { reasons: readonly string[] };
 
 export interface Source {
   outlet: string;
@@ -38,9 +42,13 @@ export interface IncidentRecord {
   scores?: string;
   reasons?: string[];
   confidence?: Confidence;
+  /** Optional, and never for v1.2 entries. */
+  depth?: IncidentDepth;
 }
 
-export interface Incident extends Omit<IncidentRecord, "scores" | "reasons" | "confidence"> {
+export interface Incident extends Omit<IncidentRecord, "scores" | "reasons" | "confidence" | "depth" | "rubricVersion"> {
+  rubricVersion: RubricVersion;
+  depth: IncidentDepth | null;
   scores: CompleteScores;
   reasons: readonly string[];
   /** Null when the paper scored the case. */
@@ -77,7 +85,16 @@ export function validateRecords(records: readonly IncidentRecord[], lastReviewed
     if (r.updated && (!isDate(r.updated) || r.updated < r.published)) fail("bad updated date");
     if (!SETTINGS.includes(r.setting)) fail("unknown setting");
     if (!r.title || !r.summary) fail("title and summary are required");
-    if (r.rubricVersion !== RUBRIC.version) fail(`scored against rubric ${r.rubricVersion}`);
+    if (!isSupportedVersion(r.rubricVersion)) fail(`scored against rubric ${r.rubricVersion}`);
+    if (r.depth) {
+      const { d1, d2, status, reasons } = r.depth;
+      if (r.rubricVersion === "1.2") fail("a v1.2 entry has no depth reading");
+      const inRange = [d1, d2].every((v) => [0, 1, 2, 3].includes(v));
+      if (!isDepthComplete(r.depth) || !inRange || !DEPTH.statuses.some((s) => s.id === status)) {
+        fail("depth needs d1 and d2 from 0 to 3 and a known status");
+      }
+      if (reasons?.length !== 2 || reasons.some((x) => !x)) fail("depth needs two reasons");
+    }
     if (!r.sources.some((s) => s.kind === "news" && ACCEPTED_OUTLETS.includes(s.outlet))) {
       fail("needs a news source from an accepted outlet");
     }
@@ -88,7 +105,7 @@ export function validateRecords(records: readonly IncidentRecord[], lastReviewed
     }
     if (r.presetId) {
       if (!getPreset(r.presetId)) fail(`unknown presetId ${r.presetId}`);
-      if (r.scores || r.reasons || r.confidence) fail("a presetId entry takes its scores from the paper");
+      if (r.scores || r.reasons || r.confidence || r.depth) fail("a presetId entry takes its scores from the paper");
     } else {
       if (!completeScores(r.scores)) fail("scores must be ten digits from 0 to 3");
       if (r.reasons?.length !== DIMENSION_IDS.length || r.reasons.some((x) => !x)) {
@@ -104,8 +121,17 @@ function resolve(record: IncidentRecord): Incident {
   const preset = record.presetId ? PRESETS.find((p) => p.id === record.presetId) : undefined;
   const scores = preset?.scores ?? completeScores(record.scores);
   if (!scores) throw new Error(`Incident ${record.id} has no usable scores`);
+  const rubricVersion = record.rubricVersion as RubricVersion;
+  const depth =
+    rubricVersion === "1.2"
+      ? null
+      : preset
+        ? { ...preset.depth, reasons: preset.depthNotes }
+        : (record.depth ?? null);
   return {
     ...record,
+    rubricVersion,
+    depth,
     scores,
     reasons: preset?.notes ?? record.reasons ?? [],
     confidence: preset ? null : (record.confidence ?? null),
@@ -144,6 +170,11 @@ export function incidentPath(id: string): string {
 export const FEED_PATH = "/incidents/feed.xml";
 
 export function rubricHref(incident: Incident): string {
-  const name = encodeURIComponent(incident.title.slice(0, 60));
-  return `/rubric?v=${RUBRIC.version}&s=${encodeScores(incident.scores)}&n=${name}`;
+  return `/rubric?${buildQuery({
+    scores: incident.scores,
+    label: incident.title,
+    version: incident.rubricVersion,
+    depth: incident.depth ?? undefined,
+    mode: PRESETS.find((p) => p.id === incident.presetId)?.mode ?? "incident",
+  })}`;
 }

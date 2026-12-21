@@ -33,7 +33,7 @@ function keywords(incident: Incident): string[] {
     "AI safety",
     "AI agents",
     `${SETTING_LABEL[incident.setting].toLowerCase()} incident`,
-    getTier(incident.result.tier).name,
+    getTier(incident.result.tier, incident.rubricVersion).name,
   ];
 }
 

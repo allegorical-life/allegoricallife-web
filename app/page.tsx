@@ -144,6 +144,10 @@ export default function HomePage() {
             model. Containment and context are valuable, but they stay behind when a model is copied
             or moved, so on their own they are not evidence of alignment.
           </p>
+          <p className="mt-4 max-w-3xl leading-7 text-muted-foreground">
+            The rubric can also read this on an optional, experimental depth axis: how much good
+            behavior would survive a move. It adds a label beside the tier and never changes it.
+          </p>
         </div>
       </section>
 

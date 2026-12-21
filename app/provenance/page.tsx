@@ -66,6 +66,12 @@ export default function ProvenancePage() {
               by the documented finding that the deception targeted an automated scorer. The
               timeline follows OpenAI&apos;s account.
             </li>
+            <li>
+              <strong>Revisions.</strong> Version 1.3 was revised with Claude (Anthropic), which
+              assessed version 1.2 and this website, proposed the depth axis and drafted the
+              changes; the author reviewed and approved each one. Version 1.3.1 was drafted in the
+              same way, in response to a critique of version 1.3.
+            </li>
           </ol>
           <p className="mt-3">
             The author takes responsibility for the framework and its claims.

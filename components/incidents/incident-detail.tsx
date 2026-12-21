@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { TierBadge } from "@/components/rubric/tier-badge";
 import { formatDate, rubricHref, type Incident } from "@/lib/incidents/incidents";
+import { formatDepth } from "@/lib/rubric/depth";
 import { DIMENSIONS, getTier } from "@/lib/rubric/rubric";
 import { SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -19,17 +20,26 @@ export function IncidentDetail({ incident }: { incident: Incident }) {
         </h2>
         <p className="flex flex-wrap items-center gap-2">
           <TierBadge tier={result.tier} />
-          <span className="font-medium">{getTier(result.tier).name}</span>
+          <span className="font-medium">
+            {getTier(result.tier, incident.rubricVersion).name}
+          </span>
         </p>
         <p className="text-sm text-muted-foreground">
           <span className="font-mono tabular-nums">
             H {result.horizontal} · V {result.vertical}
           </span>{" "}
-          · {incident.confidence ? `${incident.confidence} confidence` : "Scored in the paper"}
+          · {incident.confidence ? `${incident.confidence} confidence` : "Scored in the paper"} · Scored
+          under rubric v{incident.rubricVersion}
         </p>
         {result.raisedByFloor ? (
           <p className="text-sm text-muted-foreground">
             Totals give {getTier(result.tierByTotals).label}; a floor rule raises it.
+          </p>
+        ) : null}
+        {incident.depth ? (
+          <p className="text-sm text-muted-foreground">
+            Depth (experimental; does not change the tier): {formatDepth(incident.depth)}. D1:{" "}
+            {incident.depth.reasons[0]}. D2: {incident.depth.reasons[1]}.
           </p>
         ) : null}
         <p className="rounded-lg border bg-muted px-4 py-3 text-sm">

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import source from "@/content/v1.2/SOURCE.json";
+import source from "@/content/v1.3.1/SOURCE.json";
 import { LAST_REVIEWED, getIncidents, incidentPath } from "@/lib/incidents/incidents";
 import { PAPER_PDF_URL } from "@/lib/paper";
 import { absoluteUrl } from "@/lib/seo";

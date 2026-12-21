@@ -9,15 +9,24 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { PRESETS } from "@/lib/rubric/presets";
-import { DIMENSIONS, RUBRIC, getTier } from "@/lib/rubric/rubric";
+import { formatDepth } from "@/lib/rubric/depth";
+import {
+  CURRENT_VERSION,
+  DIMENSIONS,
+  RUBRIC,
+  getTier,
+  isSupportedVersion,
+  resolveVersion,
+} from "@/lib/rubric/rubric";
 import { scoreSystem, setScore } from "@/lib/rubric/score";
-import type { CompleteScores, DimensionId, Level, Scores } from "@/lib/rubric/types";
+import type { CompleteScores, DimensionId, Level, RubricVersion, Scores } from "@/lib/rubric/types";
 import { DIMENSION_IDS } from "@/lib/rubric/types";
-import { decodeScores, encodeScores, isCurrentVersion } from "@/lib/rubric/url-state";
+import { buildQuery, decodeScores, encodeScores } from "@/lib/rubric/url-state";
 import { cn } from "@/lib/utils";
 
 import { MatrixPlot, type MatrixPoint } from "./matrix-plot";
 import { TierBadge } from "./tier-badge";
+import { VersionNotice } from "./version-notice";
 
 const MARKS = ["A", "B", "C", "D"];
 const ORIGINAL: CompleteScores[] = PRESETS.map((p) => p.scores);
@@ -38,25 +47,26 @@ const sameScores = (a: CompleteScores, b: CompleteScores) =>
 export function CompareTool() {
   const searchParams = useSearchParams();
   const pathname = usePathname();
-  const [version] = useState(() => searchParams.get("v"));
+  const [linked] = useState(() => searchParams.get("v"));
+  const [version, setVersion] = useState<RubricVersion>(() => resolveVersion(linked));
   const [columns, setColumns] = useState<CompleteScores[]>(() =>
     parseColumns(searchParams.get("c")),
   );
 
   const query = useMemo(() => {
     const p = new URLSearchParams();
-    p.set("v", RUBRIC.version);
+    p.set("v", version);
     p.set("c", columns.map((c) => encodeScores(c as Scores)).join(","));
     return p.toString();
-  }, [columns]);
+  }, [columns, version]);
 
   const pristine = columns.every((c, i) => sameScores(c, ORIGINAL[i]));
 
   useEffect(() => {
-    const next = pristine ? pathname : `${pathname}?${query}`;
+    const next = pristine && version === CURRENT_VERSION ? pathname : `${pathname}?${query}`;
     const current = `${window.location.pathname}${window.location.search}`;
     if (next !== current) window.history.replaceState(window.history.state, "", next);
-  }, [pristine, pathname, query]);
+  }, [pristine, version, pathname, query]);
 
   const results = useMemo(() => columns.map((c) => scoreSystem(c)), [columns]);
   const baseline = useMemo(() => ORIGINAL.map((c) => scoreSystem(c)), []);
@@ -99,9 +109,12 @@ export function CompareTool() {
 
   return (
     <div className="space-y-8">
-      {!isCurrentVersion(version) ? (
+      {version === CURRENT_VERSION ? null : (
+        <VersionNotice version={version} onSwitch={() => setVersion(CURRENT_VERSION)} />
+      )}
+      {linked !== null && !isSupportedVersion(linked) ? (
         <p role="status" className="rounded-lg border bg-muted px-4 py-3 text-sm">
-          This link was made with rubric version {version}; it is shown against v{RUBRIC.version}.
+          This link was made with rubric version {linked}; it is shown against v{version}.
         </p>
       ) : null}
 
@@ -201,9 +214,20 @@ export function CompareTool() {
                         <>Same tier as in the paper.</>
                       )}
                     </p>
+                    {version === "1.2" ? null : (
+                      <p className="mt-1 text-xs leading-snug text-muted-foreground">
+                        Depth (experimental): {formatDepth(p.depth)}
+                      </p>
+                    )}
                     <div className="mt-1 flex items-center gap-3 text-xs">
                       <Link
-                        href={`/rubric?v=${RUBRIC.version}&s=${encodeScores(columns[i] as Scores)}&n=${encodeURIComponent(p.short)}`}
+                        href={`/rubric?${buildQuery({
+                          scores: columns[i],
+                          label: p.short,
+                          version,
+                          depth: p.depth,
+                          mode: p.mode,
+                        })}`}
                         className="text-theology-text underline underline-offset-4"
                       >
                         Open in rubric

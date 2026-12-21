@@ -4,11 +4,11 @@ import { RadioGroup as RadioGroupPrimitive } from "radix-ui";
 import { useId } from "react";
 
 import { RUBRIC } from "@/lib/rubric/rubric";
-import type { Dimension, Level } from "@/lib/rubric/types";
+import type { DepthDimension, Dimension, Level } from "@/lib/rubric/types";
 import { cn } from "@/lib/utils";
 
 interface DimensionCardProps {
-  dimension: Dimension;
+  dimension: Dimension | DepthDimension;
   value: Level | null;
   onChange: (value: Level | null) => void;
 }
@@ -42,7 +42,8 @@ function LevelMeter({ level }: { level: Level }) {
  */
 export function DimensionCard({ dimension, value, onChange }: DimensionCardProps) {
   const labelId = useId();
-  const pillar = dimension.axis === "horizontal" ? "life" : "theology";
+  const pillar =
+    dimension.axis === "horizontal" ? "life" : dimension.axis === "vertical" ? "theology" : "depth";
 
   return (
     <section
@@ -57,9 +58,9 @@ export function DimensionCard({ dimension, value, onChange }: DimensionCardProps
           aria-hidden
           className={cn(
             "mt-0.5 inline-flex h-6 min-w-9 shrink-0 items-center justify-center rounded-md px-1.5 font-mono text-xs font-semibold",
-            pillar === "life"
-              ? "bg-life-fill text-life-on-fill"
-              : "bg-theology-fill text-theology-on-fill",
+            pillar === "life" && "bg-life-fill text-life-on-fill",
+            pillar === "theology" && "bg-theology-fill text-theology-on-fill",
+            pillar === "depth" && "bg-foreground text-background",
           )}
         >
           {dimension.id}
@@ -87,11 +88,10 @@ export function DimensionCard({ dimension, value, onChange }: DimensionCardProps
               className={cn(
                 "group flex flex-col gap-1.5 rounded-lg border p-3 text-left transition-colors outline-none",
                 "hover:bg-accent focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
-                selected
-                  ? pillar === "life"
-                    ? "border-life bg-life-tint"
-                    : "border-theology bg-theology-tint"
-                  : "border-input",
+                !selected && "border-input",
+                selected && pillar === "life" && "border-life bg-life-tint",
+                selected && pillar === "theology" && "border-theology bg-theology-tint",
+                selected && pillar === "depth" && "border-foreground bg-muted",
               )}
             >
               <span className="flex items-center gap-2 text-sm font-semibold">
@@ -99,11 +99,12 @@ export function DimensionCard({ dimension, value, onChange }: DimensionCardProps
                   aria-hidden
                   className={cn(
                     "inline-flex size-5 shrink-0 items-center justify-center rounded-full border text-xs",
-                    selected
-                      ? pillar === "life"
-                        ? "border-life-fill bg-life-fill text-life-on-fill"
-                        : "border-theology-fill bg-theology-fill text-theology-on-fill"
-                      : "border-muted-foreground text-muted-foreground",
+                    !selected && "border-muted-foreground text-muted-foreground",
+                    selected && pillar === "life" && "border-life-fill bg-life-fill text-life-on-fill",
+                    selected &&
+                      pillar === "theology" &&
+                      "border-theology-fill bg-theology-fill text-theology-on-fill",
+                    selected && pillar === "depth" && "border-foreground bg-foreground text-background",
                   )}
                 >
                   {level.value}
@@ -112,7 +113,8 @@ export function DimensionCard({ dimension, value, onChange }: DimensionCardProps
                 <span
                   className={cn(
                     "ml-auto",
-                    pillar === "life" ? "text-life-text" : "text-theology-text",
+                    pillar === "life" && "text-life-text",
+                    pillar === "theology" && "text-theology-text",
                   )}
                 >
                   <LevelMeter level={level.value} />

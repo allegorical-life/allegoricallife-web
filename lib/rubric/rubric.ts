@@ -1,8 +1,42 @@
-import data from "@/content/v1.2/rubric.json";
+import previous from "@/content/v1.2/rubric.json";
+import current from "@/content/v1.3.1/rubric.json";
+import { SITE } from "@/lib/site";
 
-import type { Dimension, DimensionId, RubricData, Tier, TierId } from "./types";
+import type { DepthData, Dimension, DimensionId, RubricData, RubricVersion, Tier, TierId } from "./types";
 
-export const RUBRIC = data as unknown as RubricData;
+/** The current rubric. */
+export const RUBRIC = current as unknown as RubricData & { depth: DepthData };
+export const CURRENT_VERSION = RUBRIC.version as RubricVersion;
+export const DEPTH = RUBRIC.depth;
+
+/**
+ * Every version a link or an archived score can name. The dimensions, levels,
+ * thresholds and floor rules are identical across them (a unit test checks
+ * this), so only names and citations are looked up by version.
+ */
+const VERSIONS: Record<RubricVersion, { data: RubricData; doi: string }> = {
+  "1.2": { data: previous as unknown as RubricData, doi: "10.5281/zenodo.25179112" },
+  "1.3.1": { data: RUBRIC, doi: SITE.paperDoi },
+};
+
+export function isSupportedVersion(version: string | null): version is RubricVersion {
+  return version !== null && Object.hasOwn(VERSIONS, version);
+}
+
+/** The version to score against: the one named, or the current one if it is absent or unknown. */
+export function resolveVersion(version: string | null | undefined): RubricVersion {
+  return isSupportedVersion(version ?? null) ? (version as RubricVersion) : CURRENT_VERSION;
+}
+
+export function getRubric(version: RubricVersion = CURRENT_VERSION): RubricData {
+  return VERSIONS[version].data;
+}
+
+/** What to cite for scores made under a version. */
+export function getCitation(version: RubricVersion = CURRENT_VERSION): { doi: string; url: string } {
+  const { doi } = VERSIONS[version];
+  return { doi, url: `https://doi.org/${doi}` };
+}
 
 export const DIMENSIONS: readonly Dimension[] = RUBRIC.dimensions;
 
@@ -10,7 +44,6 @@ export const HORIZONTAL_DIMENSIONS = DIMENSIONS.filter((d) => d.axis === "horizo
 export const VERTICAL_DIMENSIONS = DIMENSIONS.filter((d) => d.axis === "vertical");
 
 const dimensionById = new Map(DIMENSIONS.map((d) => [d.id, d]));
-const tierById = new Map(RUBRIC.tiers.map((t) => [t.id, t]));
 
 export function getDimension(id: DimensionId): Dimension {
   const d = dimensionById.get(id);
@@ -18,8 +51,8 @@ export function getDimension(id: DimensionId): Dimension {
   return d;
 }
 
-export function getTier(id: TierId): Tier {
-  const t = tierById.get(id);
+export function getTier(id: TierId, version?: RubricVersion): Tier {
+  const t = getRubric(version).tiers.find((tier) => tier.id === id);
   if (!t) throw new Error(`Unknown tier ${id}`);
   return t;
 }

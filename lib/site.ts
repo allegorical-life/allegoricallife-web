@@ -7,10 +7,10 @@ export const SITE = {
   author: "Shenole Latimer",
   copyrightStartYear: 2026,
   repo: "https://github.com/shenole/allegorical-life",
-  paperVersion: "1.2",
+  paperVersion: "1.3.1",
   /** Zenodo deposit of the paper. */
-  paperDoi: "10.5281/zenodo.25179112",
-  paperDoiUrl: "https://doi.org/10.5281/zenodo.25179112",
+  paperDoi: "10.5281/zenodo.25178637",
+  paperDoiUrl: "https://doi.org/10.5281/zenodo.25178637",
   paperTitle:
     "Allegorical Life and Allegorical Theology: A Two-Pillar Conceptual Framework for Analyzing Autonomous Artificial Intelligence Agents",
   /** Shown wherever the rubric or its output appears. */

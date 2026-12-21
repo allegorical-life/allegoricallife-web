@@ -14,9 +14,10 @@ import {
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { formatDepth, isDepthComplete, isDepthEmpty } from "@/lib/rubric/depth";
 import { getDimension, getTier } from "@/lib/rubric/rubric";
 import { answeredCount, isComplete, scoreSystem, totals } from "@/lib/rubric/score";
-import type { Scores } from "@/lib/rubric/types";
+import type { DepthState, RubricVersion, Scores } from "@/lib/rubric/types";
 import { DIMENSION_IDS } from "@/lib/rubric/types";
 import { cn } from "@/lib/utils";
 
@@ -26,6 +27,8 @@ import { TierBadge } from "./tier-badge";
 
 interface SummaryPanelProps {
   scores: Scores;
+  version: RubricVersion;
+  depth: DepthState;
   onCopyLink: () => void;
   onDownloadMarkdown: () => void;
   onDownloadJson: () => void;
@@ -36,6 +39,8 @@ interface SummaryPanelProps {
 
 export function SummaryPanel({
   scores,
+  version,
+  depth,
   onCopyLink,
   onDownloadMarkdown,
   onDownloadJson,
@@ -49,7 +54,7 @@ export function SummaryPanel({
   const partial = totals(scores);
   const horizontal = result?.horizontal ?? partial.horizontal;
   const vertical = result?.vertical ?? partial.vertical;
-  const tier = result ? getTier(result.tier) : null;
+  const tier = result ? getTier(result.tier, version) : null;
   const unanswered = DIMENSION_IDS.length - answered;
 
   const exportDisabledReason = complete ? null : `Score all ${DIMENSION_IDS.length} dimensions first`;
@@ -90,6 +95,18 @@ export function SummaryPanel({
               </p>
               <p className="mt-1 text-sm">{tier.response}</p>
             </div>
+            {version !== "1.2" && !isDepthEmpty(depth) ? (
+              <div className="mt-3 border-t pt-3">
+                <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+                  Depth (experimental; does not change the tier)
+                </p>
+                <p className="mt-1 text-sm">
+                  {isDepthComplete(depth)
+                    ? formatDepth(depth)
+                    : "Set D1, D2 and the feral-condition status to get a depth label."}
+                </p>
+              </div>
+            ) : null}
           </>
         ) : (
           <>

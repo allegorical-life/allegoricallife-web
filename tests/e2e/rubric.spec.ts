@@ -156,6 +156,39 @@ test.describe("rubric", () => {
   });
 });
 
+test.describe("rubric versions and depth", () => {
+  test("a v1.2 link stays v1.2 while edited, and upgrades only on request", async ({ page }) => {
+    await page.goto("/rubric?v=1.2&s=0000000000");
+    await expect(page.getByText("Scored under rubric v1.2.")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Domesticated utility" })).toBeVisible();
+    await expect(page.getByLabel("Scoring mode (optional)")).toHaveCount(0);
+    await expect(page.getByText("Depth axis: experimental and optional")).toHaveCount(0);
+    await expect(page.getByText("Appendix A · Rubric v1.2")).toBeVisible();
+    await expect(page.getByText("Optional: the depth axis")).toHaveCount(0);
+
+    await scoreAll(page, { H1: 1 });
+    await expect.poll(() => new URL(page.url()).searchParams.get("s")).toBe("1000000000");
+    expect(new URL(page.url()).searchParams.get("v")).toBe("1.2");
+
+    await page.getByRole("button", { name: "Switch to v1.3.1" }).click();
+    await expect(page.getByRole("heading", { name: "Contained utility" })).toBeVisible();
+    await expect.poll(() => new URL(page.url()).searchParams.get("v")).toBe("1.3.1");
+    await expect(page.getByText("Appendix A · Rubric v1.3.1")).toBeVisible();
+  });
+
+  test("the depth axis adds a label without changing the tier", async ({ page }) => {
+    await page.goto("/rubric?v=1.3.1&s=0000000000");
+    await page.getByText("Depth axis: experimental and optional").click();
+    for (const name of ["Enclosure dependence", "Context dependence"]) {
+      await page.getByRole("radiogroup", { name }).getByRole("radio", { name: /^Critical/ }).click();
+    }
+    await page.getByLabel("Feral-condition status").selectOption("untested");
+    await expect(page.getByText("Feral (feral score 6/6; untested)").first()).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Contained utility" })).toBeVisible();
+    await expect.poll(() => new URL(page.url()).searchParams.get("d")).toBe("33");
+  });
+});
+
 test.describe("rubric on a phone", () => {
   test.use({ viewport: { width: 390, height: 844 } });
 

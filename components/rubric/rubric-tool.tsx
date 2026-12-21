@@ -2,7 +2,7 @@
 
 import { InfoIcon, PanelBottomOpenIcon } from "lucide-react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { flushSync } from "react-dom";
 import { toast } from "sonner";
 
@@ -19,12 +19,16 @@ import {
 } from "@/components/ui/sheet";
 import { downloadText, fileStem } from "@/lib/download";
 import { buildSnapshotJson, buildSnapshotMarkdown } from "@/lib/rubric/export";
+import { EMPTY_DEPTH, formatDepth, isDepthComplete, isDepthEmpty } from "@/lib/rubric/depth";
 import { PRESETS, type Preset } from "@/lib/rubric/presets";
 import {
+  CURRENT_VERSION,
+  DEPTH,
   HORIZONTAL_DIMENSIONS,
   RUBRIC,
   VERTICAL_DIMENSIONS,
   getTier,
+  isSupportedVersion,
 } from "@/lib/rubric/rubric";
 import {
   answeredCount,
@@ -34,15 +38,18 @@ import {
   setScore,
   totals,
 } from "@/lib/rubric/score";
-import type { DimensionId, Level, Scores } from "@/lib/rubric/types";
+import type { DepthState, DimensionId, Level, RubricVersion, ScoringMode, Scores } from "@/lib/rubric/types";
 import { DIMENSION_IDS } from "@/lib/rubric/types";
-import { LABEL_MAX, buildQuery, isCurrentVersion, parseState, sanitizeLabel } from "@/lib/rubric/url-state";
+import { LABEL_MAX, buildQuery, parseState, sanitizeLabel } from "@/lib/rubric/url-state";
 import { cn } from "@/lib/utils";
 
+import { DepthSection } from "./depth-section";
 import { DimensionCard } from "./dimension-card";
 import { PrintSnapshot } from "./print-snapshot";
+import { RubricIntro } from "./rubric-intro";
 import { SummaryPanel } from "./summary-panel";
 import { TierBadge } from "./tier-badge";
+import { VersionNotice } from "./version-notice";
 
 function PillarSection({
   axis,
@@ -99,7 +106,7 @@ function PillarSection({
   );
 }
 
-export function RubricTool({ intro }: { intro?: ReactNode }) {
+export function RubricTool() {
   const searchParams = useSearchParams();
   const pathname = usePathname();
 
@@ -107,6 +114,12 @@ export function RubricTool({ intro }: { intro?: ReactNode }) {
   const [initial] = useState(() => parseState(searchParams));
   const [scores, setScores] = useState<Scores>(initial.scores);
   const [label, setLabel] = useState(initial.label);
+  const [version, setVersion] = useState<RubricVersion>(initial.rubricVersion);
+  const [depth, setDepth] = useState<DepthState>(initial.depth);
+  const [mode, setMode] = useState<ScoringMode | null>(initial.mode);
+  // Remounts the depth section so that it opens or closes with what was loaded.
+  const [depthKey, setDepthKey] = useState(0);
+  const hasDepth = version !== "1.2";
   const [sheetOpen, setSheetOpen] = useState(false);
   const [printMeta, setPrintMeta] = useState({ link: "", generatedAt: "" });
 
@@ -117,15 +130,23 @@ export function RubricTool({ intro }: { intro?: ReactNode }) {
 
   // Keep the address bar in sync so the page URL is always a shareable link.
   useEffect(() => {
-    const hasState = answered > 0 || label.length > 0;
-    const next = hasState ? `${pathname}?${buildQuery({ scores, label })}` : pathname;
+    const hasState =
+      answered > 0 ||
+      label.length > 0 ||
+      !isDepthEmpty(depth) ||
+      mode !== null ||
+      version !== CURRENT_VERSION;
+    const next = hasState
+      ? `${pathname}?${buildQuery({ scores, label, version, depth, mode })}`
+      : pathname;
     const current = `${window.location.pathname}${window.location.search}`;
     if (next !== current) window.history.replaceState(window.history.state, "", next);
-  }, [scores, label, answered, pathname]);
+  }, [scores, label, version, depth, mode, answered, pathname]);
 
   const shareUrl = useCallback(
-    () => `${window.location.origin}${pathname}?${buildQuery({ scores, label })}`,
-    [pathname, scores, label],
+    () =>
+      `${window.location.origin}${pathname}?${buildQuery({ scores, label, version, depth, mode })}`,
+    [pathname, scores, label, version, depth, mode],
   );
 
   const onChange = useCallback((id: DimensionId, value: Level | null) => {
@@ -135,6 +156,10 @@ export function RubricTool({ intro }: { intro?: ReactNode }) {
   const loadPreset = useCallback((preset: Preset) => {
     setScores(preset.scores);
     setLabel(preset.short);
+    setVersion(CURRENT_VERSION);
+    setDepth(preset.depth);
+    setMode(preset.mode);
+    setDepthKey((k) => k + 1);
     toast(`Loaded: ${preset.short}`, {
       description: "These are the paper's illustrative scores. Change any of them.",
     });
@@ -143,6 +168,10 @@ export function RubricTool({ intro }: { intro?: ReactNode }) {
   const reset = useCallback(() => {
     setScores(emptyScores());
     setLabel("");
+    setVersion(CURRENT_VERSION);
+    setDepth(EMPTY_DEPTH);
+    setMode(null);
+    setDepthKey((k) => k + 1);
   }, []);
 
   const copyLink = useCallback(async () => {
@@ -160,8 +189,8 @@ export function RubricTool({ intro }: { intro?: ReactNode }) {
 
   const snapshotInput = useCallback(() => {
     if (!isComplete(scores)) return null;
-    return { scores, label: sanitizeLabel(label), link: shareUrl() };
-  }, [scores, label, shareUrl]);
+    return { scores, label: sanitizeLabel(label), link: shareUrl(), version, depth, mode };
+  }, [scores, label, shareUrl, version, depth, mode]);
 
   const downloadMarkdown = useCallback(() => {
     const input = snapshotInput();
@@ -201,6 +230,8 @@ export function RubricTool({ intro }: { intro?: ReactNode }) {
 
   const summaryProps = {
     scores,
+    version,
+    depth,
     onCopyLink: copyLink,
     onDownloadMarkdown: downloadMarkdown,
     onDownloadJson: downloadJson,
@@ -211,7 +242,10 @@ export function RubricTool({ intro }: { intro?: ReactNode }) {
   return (
     <>
       <div className="print:hidden">
-        {!isCurrentVersion(initial.version) ? (
+        {hasDepth ? null : (
+          <VersionNotice version={version} onSwitch={() => setVersion(CURRENT_VERSION)} />
+        )}
+        {initial.version !== null && !isSupportedVersion(initial.version) ? (
           <p
             role="status"
             className="mb-6 flex items-start gap-2 rounded-lg border bg-muted px-4 py-3 text-sm"
@@ -225,7 +259,7 @@ export function RubricTool({ intro }: { intro?: ReactNode }) {
 
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_26rem] lg:items-start xl:gap-10">
           <div className="space-y-10 pb-28 lg:pb-0">
-            {intro}
+            <RubricIntro version={version} />
             {/* Label and examples */}
             <div className="space-y-4 rounded-xl border bg-card p-4 sm:p-5">
               <div className="grid gap-1.5">
@@ -241,6 +275,28 @@ export function RubricTool({ intro }: { intro?: ReactNode }) {
                   The name goes into the shareable link and exports. Avoid anything confidential.
                 </p>
               </div>
+              {hasDepth ? (
+                <div className="grid gap-1.5">
+                  <Label htmlFor="scoring-mode">Scoring mode (optional)</Label>
+                  <select
+                    id="scoring-mode"
+                    value={mode ?? ""}
+                    onChange={(e) => setMode((e.target.value || null) as ScoringMode | null)}
+                    className="h-9 w-full rounded-md border border-input bg-card px-2 text-sm sm:w-64"
+                  >
+                    <option value="">Not recorded</option>
+                    {DEPTH.modes.map((m) => (
+                      <option key={m.id} value={m.id}>
+                        {m.label}
+                      </option>
+                    ))}
+                  </select>
+                  <p className="text-xs text-muted-foreground">
+                    {DEPTH.modes.find((m) => m.id === mode)?.definition ??
+                      "The kind of evidence the scores rest on."}
+                  </p>
+                </div>
+              ) : null}
               <div>
                 <p className="mb-2 text-sm font-medium">Or start from a worked example</p>
                 <div className="flex flex-wrap gap-2">
@@ -265,6 +321,7 @@ export function RubricTool({ intro }: { intro?: ReactNode }) {
 
             <PillarSection axis="horizontal" scores={scores} onChange={onChange} />
             <PillarSection axis="vertical" scores={scores} onChange={onChange} />
+            {hasDepth ? <DepthSection key={depthKey} depth={depth} onChange={setDepth} /> : null}
           </div>
 
           {/* Desktop summary rail */}
@@ -284,7 +341,12 @@ export function RubricTool({ intro }: { intro?: ReactNode }) {
                 {result ? (
                   <div className="flex flex-wrap items-center gap-2">
                     <TierBadge tier={result.tier} />
-                    <span className="truncate text-sm font-medium">{getTier(result.tier).name}</span>
+                    <span className="truncate text-sm font-medium">
+                      {getTier(result.tier, version).name}
+                    </span>
+                    {hasDepth && isDepthComplete(depth) ? (
+                      <span className="text-xs text-muted-foreground">{formatDepth(depth)}</span>
+                    ) : null}
                   </div>
                 ) : (
                   <p className="text-sm font-medium">
@@ -322,6 +384,9 @@ export function RubricTool({ intro }: { intro?: ReactNode }) {
           scores={scores}
           label={sanitizeLabel(label)}
           link={printMeta.link}
+          version={version}
+          depth={depth}
+          mode={mode}
           generatedAt={printMeta.generatedAt}
         />
       ) : null}

@@ -4,6 +4,7 @@ const ROUTES = [
   "/",
   "/rubric",
   "/rubric?v=1.2&s=0100131311",
+  "/rubric?v=1.3.1&s=0100131311&d=21&fs=u&m=a",
   "/rubric/compare",
   "/incidents/sakana-ai-scientist",
   "/paper",

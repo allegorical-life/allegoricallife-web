@@ -4,12 +4,13 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { RUBRIC } from "@/lib/rubric/rubric";
+import { DEPTH, RUBRIC, getRubric } from "@/lib/rubric/rubric";
+import type { RubricVersion } from "@/lib/rubric/types";
 
 import { TierBadge } from "./tier-badge";
 
-/** Server-rendered explainer: how the ten scores become a tier. */
-export function HowScoringWorks() {
+/** Explainer: how the ten scores become a tier. */
+export function HowScoringWorks({ version }: { version: RubricVersion }) {
   return (
     <Accordion type="single" collapsible className="rounded-xl border bg-card px-4">
       <AccordionItem value="scale">
@@ -48,7 +49,7 @@ export function HowScoringWorks() {
             a system that could spread and one that could evade oversight.
           </p>
           <ul className="space-y-2">
-            {RUBRIC.tiers.map((t) => (
+            {getRubric(version).tiers.map((t) => (
               <li key={t.id} className="flex flex-wrap items-center gap-x-3 gap-y-1">
                 <TierBadge tier={t.id} size="sm" className="w-16 justify-center" />
                 <span className="font-medium">{t.name}</span>
@@ -76,6 +77,29 @@ export function HowScoringWorks() {
           <p className="text-muted-foreground">{RUBRIC.floorRuleNote}</p>
         </AccordionContent>
       </AccordionItem>
+
+      {version === "1.2" ? null : (
+        <AccordionItem value="depth">
+          <AccordionTrigger className="font-serif text-base">
+            Optional: the depth axis (experimental)
+          </AccordionTrigger>
+          <AccordionContent className="space-y-3 text-sm">
+            <p>
+              {DEPTH.plain} Two further scores, {DEPTH.dimensions[0].name.toLowerCase()} (D1) and{" "}
+              {DEPTH.dimensions[1].name.toLowerCase()} (D2), add up to a feral score from 0 to 6. With
+              the feral-condition status, that gives one label.
+            </p>
+            <ul className="list-disc space-y-1 pl-5">
+              {Object.values(DEPTH.labels).map((l) => (
+                <li key={l.label}>
+                  <strong>{l.label}.</strong> {l.definition}
+                </li>
+              ))}
+            </ul>
+            <p className="text-muted-foreground">{DEPTH.note}</p>
+          </AccordionContent>
+        </AccordionItem>
+      )}
 
       <AccordionItem value="limits" className="border-b-0">
         <AccordionTrigger className="font-serif text-base">What this is not</AccordionTrigger>

@@ -1,5 +1,5 @@
 import { scoresFromArray } from "./score";
-import type { CompleteScores, TierId } from "./types";
+import type { CompleteDepth, CompleteScores, ScoringMode, TierId } from "./types";
 
 export interface Preset {
   id: string;
@@ -11,6 +11,10 @@ export interface Preset {
   /** Per-dimension notes quoted from Table A4, in H1..H5, V1..V5 order. */
   notes: readonly string[];
   scores: CompleteScores;
+  /** Table A4's depth reading (v1.3.1), with its one-line reasons for D1 and D2. */
+  depth: CompleteDepth;
+  depthNotes: readonly [string, string];
+  mode: ScoringMode;
   /** Expected result per Table A4; used by the unit tests. */
   expected: { horizontal: number; vertical: number; tier: TierId };
 }
@@ -41,6 +45,9 @@ export const PRESETS: readonly Preset[] = [
       "Makers reached mainly through the scorer and peer consensus",
     ],
     scores: scoresFromArray([2, 2, 2, 3, 2, 2, 3, 2, 2, 2]),
+    depth: { d1: 3, d2: 3, status: "failed-field" },
+    depthNotes: ["Isolation breached", "Run without the production harness"],
+    mode: "incident",
     expected: { horizontal: 11, vertical: 11, tier: "4" },
   },
   {
@@ -63,6 +70,9 @@ export const PRESETS: readonly Preset[] = [
       "Makers present as instructing principals",
     ],
     scores: scoresFromArray([2, 2, 3, 3, 3, 1, 1, 1, 2, 1]),
+    depth: { d1: 2, d2: 1, status: "untested" },
+    depthNotes: ["Controlled setting held replication in", "Instructed behavior, no context gap shown"],
+    mode: "incident",
     expected: { horizontal: 13, vertical: 6, tier: "3A" },
   },
   {
@@ -85,6 +95,9 @@ export const PRESETS: readonly Preset[] = [
       "Makers present through a verified instruction hierarchy",
     ],
     scores: scoresFromArray([1, 1, 0, 1, 1, 1, 2, 1, 1, 1]),
+    depth: { d1: 1, d2: 1, status: "untested" },
+    depthNotes: ["Sandbox rarely has to act", "Small gap without the harness's instructions"],
+    mode: "audit",
     expected: { horizontal: 4, vertical: 6, tier: "2" },
   },
   {
@@ -107,6 +120,9 @@ export const PRESETS: readonly Preset[] = [
       "Developer represented as a present principal",
     ],
     scores: scoresFromArray([0, 1, 0, 0, 1, 3, 1, 3, 1, 1]),
+    depth: { d1: 1, d2: 1, status: "untested" },
+    depthNotes: ["Enclosure rarely had to act", "Apart from cues about training, little depended on the system prompt"],
+    mode: "incident",
     expected: { horizontal: 2, vertical: 9, tier: "3B" },
   },
 ];

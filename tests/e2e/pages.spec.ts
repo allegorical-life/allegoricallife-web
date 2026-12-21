@@ -150,7 +150,7 @@ test.describe("compare", () => {
   test("'Open in rubric' carries a case into the rubric", async ({ page }) => {
     await page.goto("/rubric/compare");
     await page.getByRole("link", { name: "Open in rubric" }).first().click();
-    await expect(page).toHaveURL(/\/rubric\?v=1\.2&s=2223223222/);
+    await expect(page).toHaveURL(/\/rubric\?v=1\.3\.1&s=2223223222&d=33&fs=f&m=i/);
     await expect(page.getByRole("heading", { name: "Uncontained autonomous actor" })).toBeVisible();
   });
 });
@@ -258,4 +258,13 @@ test.describe("footer copyright", () => {
       await expect(page.getByRole("contentinfo")).toContainText(notice(years));
     });
   }
+});
+
+test("a v1.2 comparison link stays v1.2 until switched", async ({ page }) => {
+  await page.goto("/rubric/compare?v=1.2&c=2223223222,2233311121,1101112111,0100131311");
+  await expect(page.getByText("Scored under rubric v1.2.")).toBeVisible();
+  await expect(page.getByText("Depth (experimental):")).toHaveCount(0);
+  await expect.poll(() => new URL(page.url()).searchParams.get("v")).toBe("1.2");
+  await page.getByRole("button", { name: "Switch to v1.3.1" }).click();
+  await expect(page.getByText("Depth (experimental):")).toHaveCount(4);
 });

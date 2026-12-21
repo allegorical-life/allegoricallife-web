@@ -14,7 +14,7 @@ export function generateStaticParams() {
 export default async function IncidentImage({ params }: { params: Promise<{ id: string }> }) {
   const incident = getIncident((await params).id);
   if (!incident) return new Response("Not found", { status: 404 });
-  const tier = getTier(incident.result.tier);
+  const tier = getTier(incident.result.tier, incident.rubricVersion);
 
   return new ImageResponse(
     (

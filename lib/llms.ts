@@ -6,7 +6,7 @@ import { NAV, SITE } from "@/lib/site";
 
 const SUMMARIES: Record<(typeof NAV)[number]["href"], string> = {
   "/": "Overview of the two questions, the two pillars and the five governance tiers.",
-  "/rubric": "Interactive ten-dimension diagnostic audit of an AI agent system.",
+  "/rubric": "Interactive ten-dimension diagnostic audit of an AI agent system, with an optional experimental depth axis.",
   "/rubric/compare": "The paper's four worked cases, and an archive of reported agentic AI incidents since 2024.",
   "/paper": "The full paper, with a PDF download.",
   "/quick-start": "Plain-language overview for policymakers and practitioners.",

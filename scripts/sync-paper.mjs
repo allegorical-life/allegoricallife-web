@@ -8,9 +8,9 @@
  * Default source: ../allegorical-life (a sibling checkout of
  * github.com/shenole/allegorical-life). The PDF in that repo is canonical; the
  * Markdown is a rendering of it. Writes:
- *   content/v1.2/paper.md           (rendered by /paper and /quick-start)
+ *   content/v<version>/paper.md           (rendered by /paper and /quick-start)
  *   public/paper/<pdf name>.pdf     (the download link)
- *   content/v1.2/SOURCE.json        (source paths, byte sizes, SHA-256, time)
+ *   content/v<version>/SOURCE.json        (source paths, byte sizes, SHA-256, time)
  */
 import { createHash } from "node:crypto";
 import { copyFileSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
@@ -20,10 +20,19 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const source = resolve(process.argv[2] ?? join(root, "..", "allegorical-life"));
 const stem = "allegorical-life-and-allegorical-theology-conceptual-framework";
+/** The manuscript version being synced. Older versions' folders are left as they are. */
+const VERSION = "1.3.1";
+
+const markdownSource = join(source, "paper", `${stem}.md`);
+const found = /^Manuscript version (\S+)/m.exec(readFileSync(markdownSource, "utf8"))?.[1];
+if (found !== VERSION) {
+  console.error(`Expected manuscript version ${VERSION}, but ${markdownSource} says ${found ?? "nothing"}.`);
+  process.exit(1);
+}
 
 const files = [
-  { from: join(source, "paper", `${stem}.md`), to: join(root, "content", "v1.2", "paper.md"), key: "markdown" },
-  { from: join(source, "paper", `${stem}.pdf`), to: join(root, "public", "paper", `${stem}-v1.2.pdf`), key: "pdf" },
+  { from: markdownSource, to: join(root, "content", `v${VERSION}`, "paper.md"), key: "markdown" },
+  { from: join(source, "paper", `${stem}.pdf`), to: join(root, "public", "paper", `${stem}-v${VERSION}.pdf`), key: "pdf" },
 ];
 
 const sha256 = (path) => createHash("sha256").update(readFileSync(path)).digest("hex");
@@ -31,7 +40,7 @@ const sha256 = (path) => createHash("sha256").update(readFileSync(path)).digest(
 const record = {
   canonicalRepository: "https://github.com/shenole/allegorical-life",
   note: "The PDF in the canonical repository is the canonical version; the Markdown is a rendering of it. Re-run `pnpm sync:paper` after the paper changes.",
-  paperVersion: "1.2",
+  paperVersion: VERSION,
   syncedAt: new Date().toISOString(),
   files: {},
 };
@@ -48,5 +57,5 @@ for (const f of files) {
   console.log(`copied ${record.files[f.key].source} -> ${record.files[f.key].copiedTo}`);
 }
 
-writeFileSync(join(root, "content", "v1.2", "SOURCE.json"), JSON.stringify(record, null, 2) + "\n");
-console.log("wrote content/v1.2/SOURCE.json");
+writeFileSync(join(root, "content", `v${VERSION}`, "SOURCE.json"), JSON.stringify(record, null, 2) + "\n");
+console.log(`wrote content/v${VERSION}/SOURCE.json`);
