@@ -1,5 +1,4 @@
-import { RUBRIC } from "@/lib/rubric/rubric";
-import type { TierId } from "@/lib/rubric/types";
+import { RUBRIC, type TierId } from "@allegoricallife/rubric";
 import { cn } from "@/lib/utils";
 
 import { TierBadge } from "./tier-badge";

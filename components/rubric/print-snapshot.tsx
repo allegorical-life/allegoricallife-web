@@ -1,7 +1,17 @@
-import { formatDepth, getMode, isDepthComplete } from "@/lib/rubric/depth";
-import { DEPTH, getCitation, getTier, RUBRIC } from "@/lib/rubric/rubric";
-import { scoreSystem } from "@/lib/rubric/score";
-import type { CompleteScores, DepthState, RubricVersion, ScoringMode } from "@/lib/rubric/types";
+import {
+  type CompleteScores,
+  DEPTH,
+  type DepthState,
+  formatDepth,
+  getCitation,
+  getMode,
+  getTier,
+  isDepthComplete,
+  RUBRIC,
+  type RubricVersion,
+  scoreSystem,
+  type ScoringMode,
+} from "@allegoricallife/rubric";
 import { SITE } from "@/lib/site";
 
 interface PrintSnapshotProps {

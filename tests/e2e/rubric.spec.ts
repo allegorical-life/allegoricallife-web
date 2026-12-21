@@ -2,9 +2,7 @@ import { readFile } from "node:fs/promises";
 
 import { expect, test, type Page } from "@playwright/test";
 
-import { PRESETS } from "../../lib/rubric/presets";
-import { DIMENSION_IDS } from "../../lib/rubric/types";
-import { DIMENSIONS } from "../../lib/rubric/rubric";
+import { DIMENSIONS, DIMENSION_IDS, PRESETS } from "@allegoricallife/rubric";
 
 const LEVEL_LABELS = ["Inert", "Controlled", "Elevated", "Critical"];
 

@@ -8,20 +8,27 @@ import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { PRESETS } from "@/lib/rubric/presets";
-import { formatDepth } from "@/lib/rubric/depth";
 import {
+  buildQuery,
+  type CompleteScores,
   CURRENT_VERSION,
+  decodeScores,
+  DIMENSION_IDS,
+  type DimensionId,
   DIMENSIONS,
-  RUBRIC,
+  encodeScores,
+  formatDepth,
   getTier,
   isSupportedVersion,
+  type Level,
+  PRESETS,
   resolveVersion,
-} from "@/lib/rubric/rubric";
-import { scoreSystem, setScore } from "@/lib/rubric/score";
-import type { CompleteScores, DimensionId, Level, RubricVersion, Scores } from "@/lib/rubric/types";
-import { DIMENSION_IDS } from "@/lib/rubric/types";
-import { buildQuery, decodeScores, encodeScores } from "@/lib/rubric/url-state";
+  RUBRIC,
+  type RubricVersion,
+  type Scores,
+  scoreSystem,
+  setScore,
+} from "@allegoricallife/rubric";
 import { cn } from "@/lib/utils";
 
 import { MatrixPlot, type MatrixPoint } from "./matrix-plot";

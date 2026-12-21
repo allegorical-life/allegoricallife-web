@@ -6,7 +6,7 @@ import { BridgeBar } from "@/components/brand/bridge-bar";
 import { HeroBackground } from "@/components/brand/hero-background";
 import { TierCard } from "@/components/rubric/tier-card";
 import { Button } from "@/components/ui/button";
-import { TIER_ORDER } from "@/lib/rubric/rubric";
+import { TIER_ORDER } from "@allegoricallife/rubric";
 import { pageMetadata } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 

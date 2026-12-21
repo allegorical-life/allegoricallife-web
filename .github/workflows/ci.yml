@@ -19,6 +19,8 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm lint
       - run: pnpm test
+      - run: pnpm --filter @allegoricallife/rubric build
+      - run: pnpm --filter @allegoricallife/cli build
       - run: pnpm check:contrast
       - run: pnpm build
       - run: pnpm exec playwright install --with-deps chromium

@@ -1,4 +1,4 @@
-import type { TierId } from "@/lib/rubric/types";
+import { type TierId } from "@allegoricallife/rubric";
 
 /**
  * Full class names per tier so Tailwind can see them statically. Colored text

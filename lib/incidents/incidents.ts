@@ -1,12 +1,20 @@
 import data from "@/content/incidents/incidents.json";
 import allowed from "@/content/incidents/sources.json";
-import { PRESETS, getPreset } from "@/lib/rubric/presets";
-import { isDepthComplete } from "@/lib/rubric/depth";
-import { DEPTH, isSupportedVersion } from "@/lib/rubric/rubric";
-import { scoreSystem } from "@/lib/rubric/score";
-import type { CompleteDepth, CompleteScores, RubricVersion, ScoreResult } from "@/lib/rubric/types";
-import { DIMENSION_IDS } from "@/lib/rubric/types";
-import { buildQuery, decodeScores } from "@/lib/rubric/url-state";
+import {
+  buildQuery,
+  type CompleteDepth,
+  type CompleteScores,
+  decodeScores,
+  DEPTH,
+  DIMENSION_IDS,
+  getPreset,
+  isDepthComplete,
+  isSupportedVersion,
+  PRESETS,
+  type RubricVersion,
+  type ScoreResult,
+  scoreSystem,
+} from "@allegoricallife/rubric";
 
 export const SETTINGS = ["deployed", "evaluation", "research"] as const;
 export type Setting = (typeof SETTINGS)[number];

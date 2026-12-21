@@ -1,5 +1,4 @@
-import { getTier } from "@/lib/rubric/rubric";
-import type { TierId } from "@/lib/rubric/types";
+import { getTier, type TierId } from "@allegoricallife/rubric";
 import { cn } from "@/lib/utils";
 
 import { TIER_STYLES } from "./tier-styles";

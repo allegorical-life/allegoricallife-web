@@ -14,11 +14,21 @@ import {
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { formatDepth, isDepthComplete, isDepthEmpty } from "@/lib/rubric/depth";
-import { getDimension, getTier } from "@/lib/rubric/rubric";
-import { answeredCount, isComplete, scoreSystem, totals } from "@/lib/rubric/score";
-import type { DepthState, RubricVersion, Scores } from "@/lib/rubric/types";
-import { DIMENSION_IDS } from "@/lib/rubric/types";
+import {
+  answeredCount,
+  type DepthState,
+  DIMENSION_IDS,
+  formatDepth,
+  getDimension,
+  getTier,
+  isComplete,
+  isDepthComplete,
+  isDepthEmpty,
+  type RubricVersion,
+  type Scores,
+  scoreSystem,
+  totals,
+} from "@allegoricallife/rubric";
 import { cn } from "@/lib/utils";
 
 import { Gauge } from "./gauge";

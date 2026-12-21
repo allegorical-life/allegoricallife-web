@@ -4,8 +4,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { DEPTH, RUBRIC, getRubric } from "@/lib/rubric/rubric";
-import type { RubricVersion } from "@/lib/rubric/types";
+import { DEPTH, getRubric, RUBRIC, type RubricVersion } from "@allegoricallife/rubric";
 
 import { TierBadge } from "./tier-badge";
 

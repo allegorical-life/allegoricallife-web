@@ -1,8 +1,7 @@
 import { InfoIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { CURRENT_VERSION } from "@/lib/rubric/rubric";
-import type { RubricVersion } from "@/lib/rubric/types";
+import { CURRENT_VERSION, type RubricVersion } from "@allegoricallife/rubric";
 
 /** Shown while an older link is being viewed under its own version. */
 export function VersionNotice({

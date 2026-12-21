@@ -1,6 +1,6 @@
-import previous from "@/content/v1.2/rubric.json";
-import current from "@/content/v1.3.1/rubric.json";
-import { SITE } from "@/lib/site";
+import previous from "./data/rubric-v1.2.json";
+import current from "./data/rubric-v1.3.1.json";
+import { DOIS } from "./citation";
 
 import type { DepthData, Dimension, DimensionId, RubricData, RubricVersion, Tier, TierId } from "./types";
 
@@ -15,9 +15,12 @@ export const DEPTH = RUBRIC.depth;
  * this), so only names and citations are looked up by version.
  */
 const VERSIONS: Record<RubricVersion, { data: RubricData; doi: string }> = {
-  "1.2": { data: previous as unknown as RubricData, doi: "10.5281/zenodo.25179112" },
-  "1.3.1": { data: RUBRIC, doi: SITE.paperDoi },
+  "1.2": { data: previous as unknown as RubricData, doi: DOIS["1.2"] },
+  "1.3.1": { data: RUBRIC, doi: DOIS["1.3.1"] },
 };
+
+/** Every version this package can score under, oldest first. */
+export const SUPPORTED_VERSIONS = Object.keys(VERSIONS) as RubricVersion[];
 
 export function isSupportedVersion(version: string | null): version is RubricVersion {
   return version !== null && Object.hasOwn(VERSIONS, version);

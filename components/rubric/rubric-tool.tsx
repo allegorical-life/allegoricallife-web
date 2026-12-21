@@ -18,29 +18,40 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { downloadText, fileStem } from "@/lib/download";
-import { buildSnapshotJson, buildSnapshotMarkdown } from "@/lib/rubric/export";
-import { EMPTY_DEPTH, formatDepth, isDepthComplete, isDepthEmpty } from "@/lib/rubric/depth";
-import { PRESETS, type Preset } from "@/lib/rubric/presets";
-import {
-  CURRENT_VERSION,
-  DEPTH,
-  HORIZONTAL_DIMENSIONS,
-  RUBRIC,
-  VERTICAL_DIMENSIONS,
-  getTier,
-  isSupportedVersion,
-} from "@/lib/rubric/rubric";
 import {
   answeredCount,
+  buildQuery,
+  buildSnapshotJson,
+  buildSnapshotMarkdown,
+  CURRENT_VERSION,
+  DEPTH,
+  type DepthState,
+  DIMENSION_IDS,
+  type DimensionId,
+  EMPTY_DEPTH,
   emptyScores,
+  formatDepth,
+  getTier,
+  HORIZONTAL_DIMENSIONS,
   isComplete,
+  isDepthComplete,
+  isDepthEmpty,
+  isSupportedVersion,
+  LABEL_MAX,
+  type Level,
+  parseState,
+  type Preset,
+  PRESETS,
+  RUBRIC,
+  type RubricVersion,
+  sanitizeLabel,
+  type Scores,
   scoreSystem,
+  type ScoringMode,
   setScore,
   totals,
-} from "@/lib/rubric/score";
-import type { DepthState, DimensionId, Level, RubricVersion, ScoringMode, Scores } from "@/lib/rubric/types";
-import { DIMENSION_IDS } from "@/lib/rubric/types";
-import { LABEL_MAX, buildQuery, parseState, sanitizeLabel } from "@/lib/rubric/url-state";
+  VERTICAL_DIMENSIONS,
+} from "@allegoricallife/rubric";
 import { cn } from "@/lib/utils";
 
 import { DepthSection } from "./depth-section";

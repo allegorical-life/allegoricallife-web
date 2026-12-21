@@ -1,0 +1,31 @@
+{
+  "name": "@allegoricallife/cli",
+  "version": "0.1.0",
+  "description": "Score an AI agent or project on the Allegorical Life rubric from your terminal or CI. You supply the judgments; it computes the tier and depth label.",
+  "license": "MIT",
+  "author": "Shenole Latimer",
+  "homepage": "https://allegoricallife.org",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shenole/allegoricallife-web.git",
+    "directory": "packages/cli"
+  },
+  "keywords": ["ai-agents", "ai-safety", "risk-assessment", "rubric", "cli"],
+  "type": "module",
+  "bin": { "allegorical-life": "./dist/cli.js" },
+  "files": ["dist", "schema", "examples", "README.md", "LICENSE"],
+  "engines": { "node": ">=20.9.0" },
+  "publishConfig": { "access": "public", "provenance": true },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@allegoricallife/rubric": "workspace:*",
+    "@types/node": "24.19.5",
+    "esbuild": "0.25.12",
+    "typescript": "6.0.3",
+    "vitest": "^5.1.2"
+  }
+}
