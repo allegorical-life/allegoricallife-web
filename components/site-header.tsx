@@ -31,14 +31,19 @@ export function SiteHeader() {
       <div className="mx-auto flex h-14 max-w-7xl items-center gap-4 px-4 sm:px-6">
         <Link
           href="/"
-          className="font-serif text-lg font-semibold tracking-tight"
+          className="font-serif text-base leading-tight font-semibold tracking-tight sm:text-lg"
         >
-          Allegorical <span className="text-life-text">Life</span>
-          <span className="text-muted-foreground"> &amp; </span>
-          <span className="text-theology-text">Theology</span>
+          {/* Each half stays whole, so a narrow screen breaks between them. */}
+          <span className="whitespace-nowrap">
+            Allegorical <span className="text-life-text">Life</span>
+            <span className="text-muted-foreground"> &amp;</span>
+          </span>{" "}
+          <span className="whitespace-nowrap">
+            Allegorical <span className="text-theology-text">Theology</span>
+          </span>
         </Link>
 
-        <nav aria-label="Main" className="ml-auto hidden items-center gap-1 lg:flex">
+        <nav aria-label="Main" className="ml-auto hidden items-center gap-1 xl:flex">
           {NAV.map((item) => {
             const active = isActive(pathname, item.href);
             return (
@@ -57,11 +62,11 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <div className="ml-auto flex items-center gap-1 lg:ml-2">
+        <div className="ml-auto flex items-center gap-1 xl:ml-2">
           <ThemeToggle />
           <Sheet>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open menu">
+              <Button variant="ghost" size="icon" className="xl:hidden" aria-label="Open menu">
                 <MenuIcon className="size-5" />
               </Button>
             </SheetTrigger>
