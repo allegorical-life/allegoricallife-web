@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/developers",
   title: "For developers",
   description:
-    "Open-source tools for scoring an AI agent or project on the Allegorical Life rubric: a scoring package, a command-line tool and, later, a GitHub Action. Coming soon.",
+    "Open-source tools for scoring an AI agent or project on the Allegorical Life rubric: a scoring package, a command-line tool and, planned, a GitHub Action.",
 });
 
 function Code({ label, children }: { label: string; children: string }) {
@@ -55,26 +55,6 @@ export default function DevelopersPage() {
         </p>
       </header>
 
-      <div
-        role="note"
-        className="mb-10 rounded-lg border bg-muted/50 p-4 leading-7"
-      >
-        <p className="font-semibold">Coming soon</p>
-        <p>
-          The tools below are built and tested, but they are not yet published, so the install
-          commands will not work today. The code is in the{" "}
-          <a
-            href={SITE.repo}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-theology-text underline underline-offset-4"
-          >
-            project repository<span className="sr-only"> (opens in a new tab)</span>
-          </a>
-          . This page will be updated with working commands when they are released.
-        </p>
-      </div>
-
       <div className="space-y-10 [&_h2]:mb-3 [&_h2]:font-serif [&_h2]:text-2xl [&_h2]:font-semibold [&_p]:leading-7">
         <section aria-labelledby="caveat">
           <h2 id="caveat">What these tools do, and do not do</h2>
@@ -100,7 +80,7 @@ export default function DevelopersPage() {
             a score file, and prints the tier, totals, any floor rule, the depth label, a share
             link to this site and the citation.
           </p>
-          <Code label="Command-line usage, available after release">{`npx @allegoricallife/cli init     # answer the questions, writes allegorical-life.json
+          <Code label="Command-line usage">{`npx @allegoricallife/cli init     # answer the questions, writes allegorical-life.json
 npx @allegoricallife/cli score    # tier, totals, depth label, share link
 
 # or pass the scores directly (H1..H5, then V1..V5)
@@ -138,6 +118,9 @@ allegorical-life score --scores 2223223222 --depth 33 --status failed-field --mo
             tiers, the depth axis, share links and exports, both rubric versions included. It
             has no dependencies and works in Node and browsers.
           </p>
+          <div className="mt-3">
+            <Code label="Install the scoring package">{`npm install @allegoricallife/rubric`}</Code>
+          </div>
         </section>
 
         <section aria-labelledby="licenses">

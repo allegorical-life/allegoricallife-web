@@ -58,10 +58,11 @@ test("quick-start shows the two questions and the five tiers", async ({ page }) 
   await expect(page.getByRole("link", { name: /Score a system with the rubric/ })).toBeVisible();
 });
 
-test("developers page says the tools are coming soon", async ({ page }) => {
+test("developers page shows the install command", async ({ page }) => {
   await page.goto("/developers");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Use the rubric");
-  await expect(page.getByText("Coming soon")).toBeVisible();
+  await expect(page.getByText("npx @allegoricallife/cli init")).toBeVisible();
+  await expect(page.getByText("Coming soon")).toHaveCount(0);
 });
 
 test("provenance links to the public archive", async ({ page }) => {
