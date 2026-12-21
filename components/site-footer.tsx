@@ -22,9 +22,10 @@ export function SiteFooter() {
             <a
               className="break-all underline underline-offset-4"
               href={SITE.paperDoiUrl}
+              target="_blank"
               rel="noopener noreferrer"
             >
-              {SITE.paperDoi}
+              {SITE.paperDoi}<span className="sr-only"> (opens in a new tab)</span>
             </a>
           </p>
         </div>
@@ -48,9 +49,10 @@ export function SiteFooter() {
             <a
               className="underline-offset-4 hover:underline"
               href={SITE.repo}
+              target="_blank"
               rel="noopener noreferrer"
             >
-              Source and transcript on GitHub
+              Source and transcript on GitHub<span className="sr-only"> (opens in a new tab)</span>
             </a>
           </li>
           <li>

@@ -65,10 +65,11 @@ export default function DevelopersPage() {
           commands will not work today. The code is in the{" "}
           <a
             href={SITE.repo}
+            target="_blank"
             rel="noopener noreferrer"
             className="text-theology-text underline underline-offset-4"
           >
-            project repository
+            project repository<span className="sr-only"> (opens in a new tab)</span>
           </a>
           . This page will be updated with working commands when they are released.
         </p>
@@ -147,8 +148,8 @@ allegorical-life score --scores 2223223222 --depth 33 --status failed-field --mo
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
             <Button asChild>
-              <a href={SITE.repo} rel="noopener noreferrer">
-                <ExternalLinkIcon /> View the code
+              <a href={SITE.repo} target="_blank" rel="noopener noreferrer">
+                <ExternalLinkIcon /> View the code<span className="sr-only"> (opens in a new tab)</span>
               </a>
             </Button>
             <Button asChild variant="outline">
