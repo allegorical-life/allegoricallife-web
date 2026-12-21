@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/developers",
   title: "For developers",
   description:
-    "Open-source tools for scoring an AI agent or project on the Allegorical Life rubric: a scoring package, a command-line tool and, planned, a GitHub Action.",
+    "Open-source tools for scoring an AI agent or project on the Allegorical Life rubric: a scoring package, a command-line tool and a GitHub Action.",
 });
 
 function Code({ label, children }: { label: string; children: string }) {
@@ -104,10 +104,27 @@ allegorical-life score --scores 2223223222 --depth 33 --status failed-field --mo
 
         <section aria-labelledby="action">
           <h2 id="action">GitHub Action</h2>
-          <p>
-            A GitHub Action is planned. It will read the same score file, write the result to the
-            job summary and report only by default. Failing a build on a tier will be opt-in. It
-            has not been built yet.
+          <p className="mb-3">
+            The Action reads the same score file, writes the result to the job summary and sets
+            outputs for the tier, totals and depth label. It only reports by default. Failing a
+            build on a tier is opt-in.
+          </p>
+          <Code label="GitHub workflow using the Action">{`- uses: actions/checkout@v4
+- uses: allegorical-life/rubric-action@v1
+  with:
+    file: allegorical-life.json
+    # fail-on-tier: 3A   # optional: fail the build at this tier or worse`}</Code>
+          <p className="mt-3">
+            The Action installs a pinned version of the command-line tool from npm when it runs.{" "}
+            <a
+              href="https://github.com/allegorical-life/rubric-action"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-theology-text underline underline-offset-4"
+            >
+              See the Action&apos;s repository<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            .
           </p>
         </section>
 
