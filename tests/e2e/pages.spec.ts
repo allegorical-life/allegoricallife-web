@@ -69,7 +69,7 @@ test("provenance links to the public archive", async ({ page }) => {
   await page.goto("/provenance");
   await expect(page.getByRole("link", { name: "Read the transcript" })).toHaveAttribute(
     "href",
-    /github\.com\/shenole\/allegorical-life\/blob\/main\/research\/allegorical-life\/provenance\/transcript\.md/,
+    /github\.com\/allegorical-life\/allegoricallife-paper\/blob\/main\/research\/allegorical-life\/provenance\/transcript\.md/,
   );
   await expect(page.getByText("not a trained, professional scientist")).toBeVisible();
 });

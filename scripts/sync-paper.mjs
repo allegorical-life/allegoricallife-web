@@ -6,7 +6,7 @@
  *   node scripts/sync-paper.mjs [path-to-allegorical-life-repo]
  *
  * Default source: ../allegorical-life (a sibling checkout of
- * github.com/shenole/allegorical-life). The PDF in that repo is canonical; the
+ * github.com/allegorical-life/allegoricallife-paper). The PDF in that repo is canonical; the
  * Markdown is a rendering of it. Writes:
  *   content/v<version>/paper.md           (rendered by /paper and /quick-start)
  *   public/paper/<pdf name>.pdf     (the download link)
@@ -38,7 +38,7 @@ const files = [
 const sha256 = (path) => createHash("sha256").update(readFileSync(path)).digest("hex");
 
 const record = {
-  canonicalRepository: "https://github.com/shenole/allegorical-life",
+  canonicalRepository: "https://github.com/allegorical-life/allegoricallife-paper",
   note: "The PDF in the canonical repository is the canonical version; the Markdown is a rendering of it. Re-run `pnpm sync:paper` after the paper changes.",
   paperVersion: VERSION,
   syncedAt: new Date().toISOString(),

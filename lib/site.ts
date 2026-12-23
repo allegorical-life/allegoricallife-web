@@ -8,7 +8,7 @@ export const SITE = {
     "A two-pillar conceptual framework for analyzing autonomous AI agents: Allegorical Life (how agents persist and spread) and Allegorical Theology (how they relate to their makers' intent), with an interactive diagnostic audit rubric.",
   author: PAPER.author,
   copyrightStartYear: 2026,
-  repo: "https://github.com/shenole/allegorical-life",
+  repo: "https://github.com/allegorical-life/allegoricallife-paper",
   paperVersion: CURRENT_VERSION,
   /** Zenodo deposit of the paper. */
   paperDoi: DOIS[CURRENT_VERSION],
