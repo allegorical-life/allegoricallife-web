@@ -1,6 +1,6 @@
 {
   "name": "@allegoricallife/cli",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Score an AI agent or project on the Allegorical Life rubric from your terminal or CI. You supply the judgments; it computes the tier and depth label.",
   "license": "MIT",
   "author": "Shenole Latimer",
