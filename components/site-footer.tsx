@@ -64,8 +64,8 @@ export function SiteFooter() {
       </div>
       <div className="border-t">
         <p className="mx-auto max-w-7xl px-4 py-5 text-center text-sm text-muted-foreground sm:px-6">
-          &copy; <CopyrightYears startYear={SITE.copyrightStartYear} /> {SITE.author}, doing business
-          as AllegoricalLife.org. All rights reserved.
+          &copy; <CopyrightYears startYear={SITE.copyrightStartYear} /> AllegoricalLife.org. All rights
+          reserved.
         </p>
       </div>
     </footer>
