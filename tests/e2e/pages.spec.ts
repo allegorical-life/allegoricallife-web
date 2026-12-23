@@ -252,7 +252,7 @@ test("sitemap and robots are served", async ({ request }) => {
 
 test.describe("footer copyright", () => {
   const notice = (years: string) =>
-    `© ${years} Shenole Latimer, doing business as AllegoricalLife.org. All rights reserved.`;
+    `© ${years} AllegoricalLife.org. All rights reserved.`;
 
   for (const [year, years] of [
     [2026, "2026"],
