@@ -6,7 +6,7 @@ DOI: [10.5281/zenodo.25178637](https://doi.org/10.5281/zenodo.25178637)
 
 It has a full-page interactive **Diagnostic Audit Rubric** (the paper's Appendix A), an incident calibrator for the paper's four worked cases, the paper itself, a plain-language quick-start, a provenance page and a brand design system.
 
-The paper, its PDF and the archived ideation transcript live in the public provenance repository, [shenole/allegorical-life](https://github.com/shenole/allegorical-life). The PDF there is canonical; this site renders it.
+The paper, its PDF and the archived ideation transcript live in the public provenance repository, [allegorical-life/allegoricallife-paper](https://github.com/allegorical-life/allegoricallife-paper). The PDF there is canonical; this site renders it.
 
 ## Stack
 
