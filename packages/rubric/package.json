@@ -1,6 +1,6 @@
 {
   "name": "@allegoricallife/rubric",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The Allegorical Life diagnostic audit rubric for autonomous AI agents: scoring, tiers, depth axis, share links and exports.",
   "license": "MIT",
   "author": "Shenole Latimer",

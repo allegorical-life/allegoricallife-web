@@ -169,6 +169,6 @@ describe("built binary", () => {
     expect(JSON.parse(ok.stdout).tier).toBe("2");
     expect(spawnSync(process.execPath, [bin, "score", "--scores", "3333333333", "--fail-on-tier", "4"]).status).toBe(1);
     expect(spawnSync(process.execPath, [bin, "score", "--scores", "bad"]).status).toBe(2);
-    expect(spawnSync(process.execPath, [bin, "--version"], { encoding: "utf8" }).stdout.trim()).toBe("0.1.0");
+    expect(spawnSync(process.execPath, [bin, "--version"], { encoding: "utf8" }).stdout.trim()).toBe("0.1.1");
   });
 });
