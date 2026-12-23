@@ -11,8 +11,8 @@
     "directory": "packages/cli"
   },
   "bugs": {
-      "url": "https://github.com/allegorical-life/allegoricallife-web/issues"
-  },  
+    "url": "https://github.com/allegorical-life/allegoricallife-web/issues"
+  },
   "keywords": ["ai-agents", "ai-safety", "risk-assessment", "rubric", "cli"],
   "type": "module",
   "bin": { "allegorical-life": "./dist/cli.js" },

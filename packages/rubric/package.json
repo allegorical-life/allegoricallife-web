@@ -7,7 +7,7 @@
   "homepage": "https://allegoricallife.org",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/allegorical-life/allegoricallife-web",
+    "url": "git+https://github.com/allegorical-life/allegoricallife-web.git",
     "directory": "packages/rubric"
   },
   "bugs": {
