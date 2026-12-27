@@ -79,7 +79,7 @@ export function IncidentDetail({ incident }: { incident: Incident }) {
           <Link href={rubricHref(incident)} className="text-theology-text underline underline-offset-4">
             Open in rubric
           </Link>
-          <a href={`${SITE.repo}/issues/new`} className="underline underline-offset-4">
+          <a href={`${SITE.codeRepo}/issues/new`} className="underline underline-offset-4">
             Report a correction
           </a>
         </p>
