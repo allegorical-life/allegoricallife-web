@@ -148,7 +148,7 @@ allegorical-life score --scores 2223223222 --depth 33 --status failed-field --mo
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
             <Button asChild>
-              <a href={SITE.repo} target="_blank" rel="noopener noreferrer">
+              <a href={SITE.codeRepo} target="_blank" rel="noopener noreferrer">
                 <ExternalLinkIcon /> View the code<span className="sr-only"> (opens in a new tab)</span>
               </a>
             </Button>

@@ -252,7 +252,7 @@ test("sitemap and robots are served", async ({ request }) => {
 
 test.describe("footer copyright", () => {
   const notice = (years: string) =>
-    `© ${years} AllegoricalLife.org. All rights reserved.`;
+    `© ${years} AllegoricalLife.org. Paper and rubric text:`;
 
   for (const [year, years] of [
     [2026, "2026"],
@@ -265,6 +265,33 @@ test.describe("footer copyright", () => {
       await expect(page.getByRole("contentinfo")).toContainText(notice(years));
     });
   }
+});
+
+test("the footer links each license and no longer reserves all rights", async ({ page }) => {
+  await page.goto("/");
+  const footer = page.getByRole("contentinfo");
+  await expect(footer).not.toContainText("All rights reserved");
+  await expect(footer.getByRole("link", { name: "CC BY 4.0" })).toHaveAttribute(
+    "href",
+    "https://creativecommons.org/licenses/by/4.0/",
+  );
+  await expect(footer.getByRole("link", { name: "MIT" })).toHaveAttribute(
+    "href",
+    "https://github.com/allegorical-life/allegoricallife-web/blob/master/LICENSE",
+  );
+});
+
+test("code and correction links go to the website repository", async ({ page }) => {
+  await page.goto("/developers");
+  await expect(page.getByRole("link", { name: "View the code" })).toHaveAttribute(
+    "href",
+    "https://github.com/allegorical-life/allegoricallife-web",
+  );
+  await page.goto("/incidents/sakana-ai-scientist");
+  await expect(page.getByRole("link", { name: "Report a correction" })).toHaveAttribute(
+    "href",
+    "https://github.com/allegorical-life/allegoricallife-web/issues/new",
+  );
 });
 
 test("a v1.2 comparison link stays v1.2 until switched", async ({ page }) => {

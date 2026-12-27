@@ -64,8 +64,26 @@ export function SiteFooter() {
       </div>
       <div className="border-t">
         <p className="mx-auto max-w-7xl px-4 py-5 text-center text-sm text-muted-foreground sm:px-6">
-          &copy; <CopyrightYears startYear={SITE.copyrightStartYear} /> AllegoricalLife.org. All rights
-          reserved.
+          &copy; <CopyrightYears startYear={SITE.copyrightStartYear} /> AllegoricalLife.org.
+          Paper and rubric text:{" "}
+          <a
+            className="underline underline-offset-4"
+            href={SITE.textLicenseUrl}
+            target="_blank"
+            rel="license noopener noreferrer"
+          >
+            CC BY 4.0<span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          . Code:{" "}
+          <a
+            className="underline underline-offset-4"
+            href={SITE.codeLicenseUrl}
+            target="_blank"
+            rel="license noopener noreferrer"
+          >
+            MIT<span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          .
         </p>
       </div>
     </footer>
