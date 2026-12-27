@@ -153,7 +153,7 @@ allegorical-life score --scores 2223223222 --depth 33 --status failed-field --mo
           <div className="mt-4 flex flex-wrap gap-3">
             <Button asChild>
               <a href={SITE.contributingPdf} download>
-                <DownloadIcon /> Download the contributing guide (PDF)
+                <DownloadIcon /> Download the guide (PDF)
               </a>
             </Button>
             <Button asChild variant="outline">

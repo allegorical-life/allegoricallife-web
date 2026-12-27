@@ -71,7 +71,7 @@ test("the footer leads to the contributing guide, which downloads as a PDF", asy
   await page.getByRole("contentinfo").getByRole("link", { name: "How to contribute" }).click();
   await expect(page).toHaveURL(/\/developers#contribute$/);
   await expect(page.getByRole("heading", { name: "Contribute", exact: true })).toBeInViewport();
-  const link = page.getByRole("link", { name: "Download the contributing guide (PDF)" });
+  const link = page.getByRole("link", { name: "Download the guide (PDF)" });
   await expect(link).toHaveAttribute("href", SITE.contributingPdf);
   const res = await request.get(SITE.contributingPdf);
   expect(res.status()).toBe(200);
