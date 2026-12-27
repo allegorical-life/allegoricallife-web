@@ -14,6 +14,7 @@
     "check": "pnpm typecheck && pnpm lint && pnpm test && pnpm check:contrast",
     "test:e2e": "playwright test",
     "build:test": "pnpm build && pnpm test:e2e",
+    "build:contributing": "node scripts/build-contributing-pdf.mjs",
     "sync:paper": "node scripts/sync-paper.mjs"
   },
   "dependencies": {

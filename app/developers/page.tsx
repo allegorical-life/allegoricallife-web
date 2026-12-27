@@ -1,4 +1,4 @@
-import { ExternalLinkIcon } from "lucide-react";
+import { DownloadIcon, ExternalLinkIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -137,6 +137,31 @@ allegorical-life score --scores 2223223222 --depth 33 --status failed-field --mo
           </p>
           <div className="mt-3">
             <Code label="Install the scoring package">{`npm install @allegoricallife/rubric`}</Code>
+          </div>
+        </section>
+
+        <section aria-labelledby="contribute">
+          <h2 id="contribute" className="scroll-mt-24">
+            Contribute
+          </h2>
+          <p>
+            Independent scores are what the project needs most: pick an incident, score it before
+            you look at the archive&apos;s scores, and give a reason for each one. You don&apos;t
+            need to write code. Incident suggestions, corrections, bug fixes, examples and
+            documentation are welcome too. The guide explains how to send each one.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <Button asChild>
+              <a href={SITE.contributingPdf} download>
+                <DownloadIcon /> Download the contributing guide (PDF)
+              </a>
+            </Button>
+            <Button asChild variant="outline">
+              <a href={SITE.contributingUrl} target="_blank" rel="noopener noreferrer">
+                <ExternalLinkIcon /> Read it on GitHub
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </Button>
           </div>
         </section>
 

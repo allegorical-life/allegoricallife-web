@@ -32,6 +32,7 @@ pnpm dev                 # http://localhost:3000
 | `pnpm test` | Vitest unit tests (rubric engine, URL state, exports) |
 | `pnpm check:contrast` | WCAG AA check of every brand token pairing, both themes |
 | `pnpm build && pnpm test:e2e` | Playwright against the production server: functional, axe accessibility (every route, light and dark) and no-horizontal-scroll at 320/375/768px |
+| `pnpm build:contributing` | Rebuild the downloadable PDF in `public/contributing/` after changing `CONTRIBUTING.md` |
 | `pnpm sync:paper` | Copy the paper's Markdown and PDF from `../allegorical-life` and record SHA-256s in `content/v1.3.1/SOURCE.json` (the version is set in `scripts/sync-paper.mjs`) |
 
 Stop any server on port 3100 before `pnpm test:e2e`; Playwright reuses a running one, and a stale server serves stale assets.
@@ -82,6 +83,10 @@ Content is already versioned under `content/v<version>/` and shareable links car
 ## Deploy
 
 Intended for Vercel at `allegoricallife.org`. No environment variables are required.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Independent scores of archived incidents are the most useful contribution, and need no code.
 
 ## Licenses
 

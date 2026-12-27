@@ -46,6 +46,11 @@ export function SiteFooter() {
             </Link>
           </li>
           <li>
+            <Link className="underline-offset-4 hover:underline" href="/developers#contribute">
+              How to contribute
+            </Link>
+          </li>
+          <li>
             <a
               className="underline-offset-4 hover:underline"
               href={SITE.repo}

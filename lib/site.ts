@@ -12,6 +12,9 @@ export const SITE = {
   repo: "https://github.com/allegorical-life/allegoricallife-paper",
   /** This website, the rubric package and the command-line tool. */
   codeRepo: "https://github.com/allegorical-life/allegoricallife-web",
+  /** Built from CONTRIBUTING.md by scripts/build-contributing-pdf.mjs. */
+  contributingPdf: "/contributing/allegorical-life-contributing-guide.pdf",
+  contributingUrl: "https://github.com/allegorical-life/allegoricallife-web/blob/master/CONTRIBUTING.md",
   codeLicenseUrl: "https://github.com/allegorical-life/allegoricallife-web/blob/master/LICENSE",
   textLicenseUrl: "https://creativecommons.org/licenses/by/4.0/",
   paperVersion: CURRENT_VERSION,
