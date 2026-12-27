@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 import { PAPER_PDF_URL } from "../../lib/paper";
+import { SITE } from "../../lib/site";
 
 test.describe("home", () => {
   test("has the hero, both pillars and a path into the rubric", async ({ page }) => {
@@ -63,6 +64,19 @@ test("developers page shows the install command", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Use the rubric");
   await expect(page.getByText("npx @allegoricallife/cli init")).toBeVisible();
   await expect(page.getByText("Coming soon")).toHaveCount(0);
+});
+
+test("the footer leads to the contributing guide, which downloads as a PDF", async ({ page, request }) => {
+  await page.goto("/");
+  await page.getByRole("contentinfo").getByRole("link", { name: "How to contribute" }).click();
+  await expect(page).toHaveURL(/\/developers#contribute$/);
+  await expect(page.getByRole("heading", { name: "Contribute", exact: true })).toBeInViewport();
+  const link = page.getByRole("link", { name: "Download the guide (PDF)" });
+  await expect(link).toHaveAttribute("href", SITE.contributingPdf);
+  const res = await request.get(SITE.contributingPdf);
+  expect(res.status()).toBe(200);
+  expect(res.headers()["content-type"]).toContain("pdf");
+  expect((await res.body()).subarray(0, 5).toString()).toBe("%PDF-");
 });
 
 test("provenance links to the public archive", async ({ page }) => {
