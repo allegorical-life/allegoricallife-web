@@ -21,7 +21,7 @@ Suggestions, scores and corrections are sent as GitHub issues, which are public 
 
 The aim is to compare your judgment with other people's. Disagreement is useful, so there is no right answer to match.
 
-**Score first, then look.** Please don't open the incident's page on allegoricallife.org or look at its tier until you have finished. If you have already seen a score, you can still take part. Just say so.
+**Score first, then look.** Please don't open the incident's page on allegoricallife.org or look at its tier until you have finished, and don't read other people's submissions first. If you have already seen a score, you can still take part. Just say so.
 
 ### 1. Choose an incident
 
@@ -56,7 +56,7 @@ The depth reading is optional and experimental. You can skip it.
 
 ### 3. Send it
 
-[Open an issue](https://github.com/allegorical-life/allegoricallife-web/issues/new) titled "Independent score: " followed by the incident's name. Include:
+Fill in the [independent score form](https://github.com/allegorical-life/allegoricallife-web/issues/new?template=independent-score.yml), and add the incident's name to the title. It asks for:
 
 - your share link or the contents of your score file
 - a one-line reason for each of the ten scores
@@ -64,6 +64,7 @@ The depth reading is optional and experimental. You can skip it.
 - whether you had already seen any score for this incident
 - any connection you have to the organizations involved
 - whether you used AI, and how
+- anything that was unclear or hard to score (optional)
 
 The judgments should be your own. Scores produced by an AI model can't show whether people agree.
 

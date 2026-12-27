@@ -1,0 +1,101 @@
+name: Independent score
+description: Score an archived incident before looking at anyone else's scores. No code needed.
+title: "Independent score: "
+labels: ["independent score"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for scoring an incident. Disagreement is useful, so there is no right answer to match.
+
+        Please finish scoring before you look at the archive's scores or other people's submissions. The [contributing guide](https://github.com/allegorical-life/allegoricallife-web/blob/master/CONTRIBUTING.md#score-an-incident-independently) lists the sources and explains how to score.
+
+        Everything you enter here will be public.
+  - type: dropdown
+    id: incident
+    attributes:
+      label: Which incident did you score?
+      description: Please add its name to the title above as well.
+      options:
+        - Sakana's AI Scientist, August 2024
+        - Hacking campaign using Claude Code, November 2025
+        - Claude models in cybersecurity tests, July 2026
+        - UK AI Security Institute cyber test, August 2026
+        - OpenAI internal research agents, December 2026
+        - Another incident (name it in the title)
+    validations:
+      required: true
+  - type: textarea
+    id: scores
+    attributes:
+      label: Your scores
+      description: Paste the share link from the website's rubric, or the contents of the score file from the command-line tool.
+      placeholder: https://allegoricallife.org/rubric?v=1.3.1&s=...
+    validations:
+      required: true
+  - type: textarea
+    id: reasons
+    attributes:
+      label: Your reason for each score
+      description: One line each. If the sources say nothing about a dimension, write "Not reported." If your score file already has all ten reasons, write "In the score file."
+      value: |
+        H1 Metabolic autonomy:
+        H2 Digital-skin integrity:
+        H3 Replication vector:
+        H4 Horizontal transfer:
+        H5 Habitat and entrenchment:
+        V1 Corrigibility:
+        V2 Letter vs. spirit:
+        V3 Observability and deceptive modeling:
+        V4 Supervision coupling:
+        V5 Representation of the makers:
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Which sources did you read?
+      description: Paste the links.
+    validations:
+      required: true
+  - type: dropdown
+    id: seen
+    attributes:
+      label: Had you already seen any scores or a tier for this incident?
+      description: You can take part either way. This only affects how your scores are compared.
+      options:
+        - "No"
+        - Yes, on allegoricallife.org
+        - Yes, in another person's submission
+        - Yes, somewhere else
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: connections
+    attributes:
+      label: Do you have any connection to the organizations involved?
+      description: For example, you work for one, are funded by one or invest in one. If not, write "None."
+    validations:
+      required: true
+  - type: input
+    id: ai-use
+    attributes:
+      label: Did you use AI, and how?
+      description: For example, "To summarize one article." If not, write "No."
+    validations:
+      required: true
+  - type: textarea
+    id: comments
+    attributes:
+      label: Was anything unclear or hard to score?
+      description: Optional, and very useful. Tell us which wording gave you trouble.
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Please confirm
+      options:
+        - label: These scores are my own judgment.
+          required: true
+        - label: I agree to share them under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+          required: true
