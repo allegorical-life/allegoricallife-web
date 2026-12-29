@@ -136,6 +136,31 @@ describe("--fail-on-tier", () => {
 });
 
 describe("init", () => {
+  it("reprompts for an invalid scoring mode and scores the corrected file", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "al-init-"));
+    const file = join(dir, "s.json");
+    const answers = ["Synthetic agent", ...Array(10).fill(["2", ""]).flat(), "invalid", "audit", "n", ""].join("\n");
+    const init = await run(["init", file], answers);
+    expect(init.code).toBe(0);
+    expect(init.out.match(/Scoring mode \(/g)).toHaveLength(2);
+    expect(init.out).toContain("Please choose one of the listed values.");
+    expect(JSON.parse(readFileSync(file, "utf8")).mode).toBe("audit");
+    const scored = await run(["score", file, "--format", "json"]);
+    expect(scored.code).toBe(0);
+    expect(JSON.parse(scored.out).tier).toBe("2");
+  });
+  it("accepts a blank scoring mode and scores the file", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "al-init-"));
+    const file = join(dir, "s.json");
+    const answers = ["Synthetic agent", ...Array(10).fill(["2", ""]).flat(), "", "n", ""].join("\n");
+    const init = await run(["init", file], answers);
+    expect(init.code).toBe(0);
+    expect(init.out.match(/Scoring mode \(/g)).toHaveLength(1);
+    expect(JSON.parse(readFileSync(file, "utf8"))).not.toHaveProperty("mode");
+    const scored = await run(["score", file, "--format", "json"]);
+    expect(scored.code).toBe(0);
+    expect(JSON.parse(scored.out).tier).toBe("2");
+  });
   it("writes a file that score can read", async () => {
     const dir = mkdtempSync(join(tmpdir(), "al-init-"));
     const file = join(dir, "s.json");

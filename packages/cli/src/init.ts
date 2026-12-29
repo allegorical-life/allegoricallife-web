@@ -48,8 +48,14 @@ export async function runInit(opts: {
       scores,
     };
     if (opts.version !== "1.2") {
-      const mode = await ask(`\nScoring mode (${DEPTH.modes.map((m) => m.id).join(", ")}; Enter to skip): `);
-      if (mode) file.mode = mode;
+      for (;;) {
+        const mode = await ask(`\nScoring mode (${DEPTH.modes.map((m) => m.id).join(", ")}; Enter to skip): `);
+        if (!mode || DEPTH.modes.some((m) => m.id === mode)) {
+          if (mode) file.mode = mode;
+          break;
+        }
+        opts.out("  Please choose one of the listed values.\n");
+      }
       const want = await ask("Add the experimental depth reading? (y/N) ");
       if (/^y/i.test(want)) {
         const depth: Record<string, unknown> = {};
