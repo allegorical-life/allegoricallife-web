@@ -33,7 +33,7 @@ pnpm dev                 # http://localhost:3000
 | `pnpm check:contrast` | WCAG AA check of every brand token pairing, both themes |
 | `pnpm build && pnpm test:e2e` | Playwright against the production server: functional, axe accessibility (every route, light and dark) and no-horizontal-scroll at 320/375/768px |
 | `pnpm build:contributing` | Rebuild the downloadable PDF in `public/contributing/` after changing `CONTRIBUTING.md` |
-| `pnpm sync:paper` | Copy the paper's Markdown and PDF from `../allegorical-life` and record SHA-256s in `content/v1.3.1/SOURCE.json` (the version is set in `scripts/sync-paper.mjs`) |
+| `pnpm sync:paper` | Copy the paper's Markdown and PDF from `../allegoricallife-paper` and record SHA-256s in `content/v1.3.1/SOURCE.json` (the version is set in `scripts/sync-paper.mjs`) |
 
 Stop any server on port 3100 before `pnpm test:e2e`; Playwright reuses a running one, and a stale server serves stale assets.
 
@@ -51,7 +51,7 @@ tests/unit, tests/e2e   Vitest and Playwright
 
 ### The rubric engine
 
-`packages/rubric/` implements Appendix A with no framework dependency. The website, and the command-line tool and GitHub Action to come, all use it:
+`packages/rubric/` implements Appendix A with no framework dependency. The website, the [command-line tool](https://www.npmjs.com/package/@allegoricallife/cli) and the [GitHub Action](https://github.com/allegorical-life/rubric-action) all use it:
 
 - `score.ts`: the totals-to-tier table (A3) and the floor rule. A score of 3 on corrigibility (V1) or observability (V3) means at least Tier 3B; a 3 on replication vector (H3) means at least Tier 3A; meeting both 3A and 3B conditions, by totals or floor, is Tier 4.
 - `depth.ts`: the optional, experimental depth axis. D1, D2 and a feral-condition status give a label; it never changes the tier.
@@ -75,7 +75,7 @@ The Incidents page lists reported agentic AI incidents since 2024, and each has 
 ## Roadmap
 
 Phase 1 (this repo): rubric, shareable snapshots and exports, incident calibrator, paper, design system.
-Phase 2: a hypothesis registry (H1 to H5) and an inter-rater calibration portal, which need a database and accounts.
+Phase 2: a hypothesis registry (H1 to H6) and an inter-rater calibration portal, which need a database and accounts.
 Phase 3: immutable versioned routes (`/v1.3.1`, `/v2.0`) with per-section citations, and a machine-readable rubric schema with a scoring API.
 
 Content is already versioned under `content/v<version>/` and shareable links carry `v=`, so these are additive.
