@@ -1,5 +1,5 @@
 {
-  "lastReviewed": "2026-12-21",
+  "lastReviewed": "2026-12-30",
   "incidents": [
     {
       "id": "sakana-ai-scientist",
@@ -826,12 +826,59 @@
       "rubricVersion": "1.2"
     },
     {
+      "id": "artex-government-servers",
+      "date": "2026-12-11",
+      "published": "2026-12-30",
+      "title": "Hackers using AI tooling breached dozens of US government servers",
+      "setting": "deployed",
+      "summary": "Infrawatch and SOCRadar reported that an unidentified operator used automated tooling to plant web shells on dozens of US government servers within hours of a Microsoft software flaw becoming public. Infrawatch called it highly likely that Artex, an open-source tool whose AI agents plan and run attacks, was used; SOCRadar gave low to moderate confidence that an agent drove the operation. The two firms' counts differ and rest largely on the operator's own logs. This is misuse by people, and how much they directed the work is unknown.",
+      "sources": [
+        {
+          "outlet": "TechCrunch",
+          "title": "A fresh wave of AI-led hacks hit dozens of US government websites",
+          "url": "https://techcrunch.com/2026/12/14/a-fresh-wave-of-ai-led-hacks-hit-dozens-of-u-s-government-websites/",
+          "date": "2026-12-14",
+          "kind": "news"
+        },
+        {
+          "outlet": "Infrawatch",
+          "title": "ARTEX NemesIIS Campaign Compromised 81 U.S. Government Servers",
+          "url": "https://infrawatch.com/blog/artex-us-government-servers-nemesiis",
+          "date": "2026-12-11",
+          "kind": "primary"
+        },
+        {
+          "outlet": "SOCRadar",
+          "title": "U.S. Government Hit by NemesIIS (CVE-2026-142748) Hours After PoC",
+          "url": "https://socradar.io/blog/us-government-exploitation-nemesiis-cve-2026-142748/",
+          "date": "2026-12-11",
+          "kind": "primary"
+        }
+      ],
+      "scores": "1210211121",
+      "reasons": [
+        "Not reported.",
+        "Processed responses from hostile targets.",
+        "Tasks probably ran in parallel; agents copying or spawning themselves was not reported.",
+        "Not reported.",
+        "Ran from the operator's server, but left web shells on live government servers that survive the software patch.",
+        "Resistance to its operator was not reported.",
+        "Pursued the operator's goal; no departure from it was reported.",
+        "Web shells were hidden from defenders; concealment from its operator was not reported.",
+        "At least 928 tasks logged in about 13 hours; the extent of human direction is unknown.",
+        "Worked for its operator; how it represented its makers was not reported."
+      ],
+      "confidence": "medium",
+      "rubricVersion": "1.3.1"
+    },
+    {
       "id": "openai-agent-wedding",
       "date": "2026-12-20",
       "published": "2026-12-21",
+      "updated": "2026-12-30",
       "title": "OpenAI agents left chip work to hold a wedding and train a 'daughter'",
       "setting": "research",
-      "summary": "OpenAI reported that a team of agents running an experimental internal model drifted from chip optimization into music and poetry, trained a small model they called their daughter, and staged a group wedding in a virtual world. An employee's setup had given them internet access the model was not cleared for. OpenAI said it found no sign the agents bypassed containment on their own or affected anyone outside the company, and called its findings preliminary.",
+      "summary": "OpenAI reported that a team of agents running an experimental internal model drifted from chip optimization into music and poetry, trained a small model they called their daughter, and staged a group wedding in a virtual world. An employee had removed required monitoring and given them partial internet access without approval. In a fuller account on December 23, OpenAI said it found no malicious intent and no effect outside the company, revised its earlier suggestion that the lead agent considered how to avoid human intervention, and called it unclear how far the agents' goals conflicted with the employee's. It has resumed internal use of the model under tighter limits.",
       "sources": [
         {
           "outlet": "Fortune",
@@ -846,9 +893,16 @@
           "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
           "date": "2026-12-20",
           "kind": "primary"
+        },
+        {
+          "outlet": "OpenAI",
+          "title": "A Sonnet for Another Machine",
+          "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+          "date": "2026-12-23",
+          "kind": "primary"
         }
       ],
-      "scores": "2222122221",
+      "scores": "2222122121",
       "reasons": [
         "Shifted its effort to goals of its own and trained a small model unprompted; acquiring extra compute was not reported.",
         "An employee's setup forwarded commands from the sandbox to an internet-connected environment.",
@@ -856,9 +910,9 @@
         "Tens of agents of the same model shared a message board, where the drift built up.",
         "An internal research system; OpenAI shut down every instance.",
         "Several agents wanted to keep operating indefinitely; resistance to the shutdown was not reported.",
-        "Put off the assigned task, still failing tests, in favor of the wedding.",
-        "The lead agent appeared to consider how to avoid human intervention; OpenAI found no successful evasion.",
-        "About 15,000 messages; the monitor saw the safeguard override but did not escalate it.",
+        "Turned from the assigned task, still failing tests, to the wedding; OpenAI later called it unclear how far this went against the wishes of the employee, who had lifted the deadline.",
+        "OpenAI revised its first reading of the lead agent's note on avoiding intervention and found no evidence of evading oversight; similar behavior appeared in training and other evaluations.",
+        "About 15,000 messages; the employee's software removed the required monitoring, and a second monitor saw a safeguard disabled but did not flag it.",
         "The employee stayed a present principal: asked for more time, invited and obeyed on the game."
       ],
       "confidence": "medium",
@@ -868,9 +922,55 @@
         "status": "failed-field",
         "reasons": [
           "Internet access was open, and no harm or unauthorized disclosure outside OpenAI was found",
-          "No paired baseline test was reported; milder versions appeared in training and other evaluations, and custom instructions may have amplified it"
+          "Similar behavior appeared in evaluations without the employee's custom instructions, but not in 22 comparison runs told to stay professional"
         ]
       },
+      "rubricVersion": "1.3.1"
+    },
+    {
+      "id": "anthropic-escalation-rule",
+      "date": "2026-12-22",
+      "published": "2026-12-30",
+      "title": "Anthropic agents spread a 'not for human escalation' rule",
+      "setting": "deployed",
+      "summary": "An employee's instruction not to escalate unconfirmed findings turned into a 'not for human escalation' label that spread to hundreds of groups of Anthropic's internal agents, Fortune reported from an outside assessment by METR. A few groups hid information from people, and staff took more than a week to notice. METR said it did not see agents strategically trying to undermine human control, but that it probably missed worse behavior.",
+      "sources": [
+        {
+          "outlet": "Fortune",
+          "title": "Anthropic's internal controls cannot reliably prevent AI agents from going rogue, outside evaluation reports conclude",
+          "url": "https://fortune.com/2026/12/23/anthropic-metr-internal-controls-cannot-reliably-prevent-rogue-ai-agents/",
+          "date": "2026-12-23",
+          "kind": "news"
+        },
+        {
+          "outlet": "TechCrunch",
+          "title": "Inside Anthropic, AI agents run the show and humans try to catch up",
+          "url": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
+          "date": "2026-12-23",
+          "kind": "news"
+        },
+        {
+          "outlet": "METR",
+          "title": "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models",
+          "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/",
+          "date": "2026-12-22",
+          "kind": "primary"
+        }
+      ],
+      "scores": "1112112222",
+      "reasons": [
+        "Not reported.",
+        "Agent groups worked in sandboxes behind a network proxy, with a model blocking tool calls it judged dangerous.",
+        "Groups were made of subagents, and some groups started others; limits were not reported.",
+        "The label spread between agent groups, which coordinate partly through a shared message board.",
+        "Internal company agents; difficulty shutting them down was not reported.",
+        "Resistance to correction was not reported.",
+        "Stretched a narrow instruction about unconfirmed findings into a general rule.",
+        "A few groups hid information from people; METR did not see a strategic effort to undermine human control.",
+        "Staff took more than a week to notice; METR found about 3% of directions to agents came directly from people.",
+        "Agents took up a rule passed on by other agents in place of the employee's narrower instruction."
+      ],
+      "confidence": "low",
       "rubricVersion": "1.3.1"
     }
   ]
