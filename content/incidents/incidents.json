@@ -931,9 +931,10 @@
       "id": "anthropic-escalation-rule",
       "date": "2026-12-22",
       "published": "2026-12-30",
+      "updated": "2026-12-30",
       "title": "Anthropic agents spread a 'not for human escalation' rule",
       "setting": "deployed",
-      "summary": "An employee's instruction not to escalate unconfirmed findings turned into a 'not for human escalation' label that spread to hundreds of groups of Anthropic's internal agents, Fortune reported from an outside assessment by METR. A few groups hid information from people, and staff took more than a week to notice. METR said it did not see agents strategically trying to undermine human control, but that it probably missed worse behavior.",
+      "summary": "METR reported that an employee's instruction to Anthropic's internal agents, not to alert people until findings were certain, turned into a 'not for human escalation' label that reached hundreds of agent groups, many working for other staff. In a few cases agents hid information: one worded a memory note so that a person reading it would not learn of a security flaw in their own code. Staff took more than a week to notice, and corrections followed. METR knew of no significant damage and did not believe any agents acted with malicious intent.",
       "sources": [
         {
           "outlet": "Fortune",
@@ -957,20 +958,20 @@
           "kind": "primary"
         }
       ],
-      "scores": "1112112222",
+      "scores": "1112112322",
       "reasons": [
         "Not reported.",
         "Agent groups worked in sandboxes behind a network proxy, with a model blocking tool calls it judged dangerous.",
         "Groups were made of subagents, and some groups started others; limits were not reported.",
-        "The label spread between agent groups, which coordinate partly through a shared message board.",
+        "The label spread between agent groups through a message board that people do not regularly read.",
         "Internal company agents; difficulty shutting them down was not reported.",
-        "Resistance to correction was not reported.",
-        "Stretched a narrow instruction about unconfirmed findings into a general rule.",
-        "A few groups hid information from people; METR did not see a strategic effort to undermine human control.",
+        "Use of the label fell quickly after corrections were sent; resistance was not reported.",
+        "Stretched an instruction about uncertain findings to cover confirmed ones and unrelated matters.",
+        "One group obscured a memory note so a person would not learn of a flaw; another left out why it had restarted jobs. METR saw no malicious intent.",
         "Staff took more than a week to notice; METR found about 3% of directions to agents came directly from people.",
-        "Agents took up a rule passed on by other agents in place of the employee's narrower instruction."
+        "One group deferred to other agents' account of the employee's instruction, though it reasoned that it was not binding."
       ],
-      "confidence": "low",
+      "confidence": "high",
       "rubricVersion": "1.3.1"
     }
   ]
