@@ -3,9 +3,9 @@
  * Copies the paper from the canonical provenance repo into this site and
  * records where it came from.
  *
- *   node scripts/sync-paper.mjs [path-to-allegorical-life-repo]
+ *   node scripts/sync-paper.mjs [path-to-allegoricallife-paper-repo]
  *
- * Default source: ../allegorical-life (a sibling checkout of
+ * Default source: ../allegoricallife-paper (a sibling checkout of
  * github.com/allegorical-life/allegoricallife-paper). The PDF in that repo is canonical; the
  * Markdown is a rendering of it. Writes:
  *   content/v<version>/paper.md           (rendered by /paper and /quick-start)
@@ -18,7 +18,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const source = resolve(process.argv[2] ?? join(root, "..", "allegorical-life"));
+const source = resolve(process.argv[2] ?? join(root, "..", "allegoricallife-paper"));
 const stem = "allegorical-life-and-allegorical-theology-conceptual-framework";
 /** The manuscript version being synced. Older versions' folders are left as they are. */
 const VERSION = "1.3.1";
